@@ -49,9 +49,12 @@ for (const name of BOOK_NAMES) {
   for (const [n, draw] of Object.entries(await load(`./books/${name}/draw.js`) || {})) add(ART, n, draw, "drawings", `src/books/${name}/draw.js`);
 }
 // A book's `date` is when the review was written, if not the day it went on the site (`added`); a full review shares
-// its card stack's slug, author, date and cover unless it sets its own.
+// its card stack's slug, author, date, cover and writer unless it sets its own.
 for (const b of BOOKS) {
   b.date ||= b.added;
-  if (b.full) for (const k of ["slug", "author", "date", "cover"]) b.full[k] ??= b[k];
+  if (b.full) for (const k of ["slug", "author", "date", "cover", "by"]) b.full[k] ??= b[k];
 }
+// `by`: who wrote a collection, standalone idea or book, set only when it isn't Duy: a name, or { name, url } with a
+// link to their site. A name on its own becomes { name } here.
+for (const item of [...SHELF, ...BOOKS, ...BOOKS.map(b => b.full).filter(Boolean)]) if (typeof item.by === "string") item.by = { name: item.by };
 export const [en, vi] = LANGS;

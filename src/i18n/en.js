@@ -31,6 +31,8 @@ export default {
     startReading: "Start reading →",
     quickLink: n => `← Quick version: ${n} cards`,
     date: iso => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }),
+    by: name => `By ${name}`,
+    reviewBy: name => `Review by ${name}`,
     published: date => `Published ${date}`,
     publishedOn: (site, date) => `First published on ${site}, ${date}`,
     readTime: n => `${n} min read`,
@@ -48,7 +50,6 @@ export default {
     related: "Related",
     new: "New",
     followTitle: "Follow Minideas",
-    madeBy: "Made by Duy Thai",
     // under the Suggest form, for writers who'd rather add their article on GitHub than send its link through the form
     writeGit: ["Use GitHub?", "You can add your article to the site’s code yourself."],
     writeHow: "Read the guide",

@@ -31,6 +31,8 @@ export default {
     startReading: "Bắt đầu đọc →",
     quickLink: n => `← Bản đọc nhanh: ${n} hình`,
     date: iso => iso.split("-").reverse().map(Number).join("/"),
+    by: name => `Người viết: ${name}`,
+    reviewBy: name => `Người review: ${name}`,
     published: date => `Đăng ngày ${date}`,
     publishedOn: (site, date) => `Đăng lần đầu trên ${site} ngày ${date}`,
     readTime: n => `${n} phút đọc`,
@@ -48,7 +50,6 @@ export default {
     related: "Liên quan",
     new: "Mới",
     followTitle: "Theo dõi Minideas",
-    madeBy: "Thực hiện: Duy Thai",
     // under the Suggest form, for writers who'd rather add their article on GitHub than send its link through the form
     writeGit: ["Quen dùng GitHub?", "Bạn có thể tự thêm bài vào code của trang."],
     writeHow: "Xem hướng dẫn (tiếng Anh)",

@@ -2,8 +2,8 @@
 import { E } from "../draw.js";
 import { LANGS } from "../content.js";
 import { join } from "node:path";
-import { ROOT, SITE_URL } from "./config.js";
-import { feedTitle } from "./layout.js";
+import { ROOT, SITE_URL, OWNER } from "./config.js";
+import { feedTitle, writer } from "./layout.js";
 import { shelfIn, booksIn } from "./shelves.js";
 import { ogUrl, ideaImage, bookImage, collectionImage } from "./pictures.js";
 
@@ -11,9 +11,9 @@ import { ogUrl, ideaImage, bookImage, collectionImage } from "./pictures.js";
 function newsItems(t) {
   return [
     ...shelfIn(t).map(item => item.ideas
-      ? { name: item.id, date: item.date, title: t.collections[item.id].title, text: t.collections[item.id].lede, og: collectionImage(t, item) }
-      : { name: item.slug, date: item.date, title: t.ideas[item.slug].title, text: t.ideas[item.slug].gist, og: ideaImage(t, item) }),
-    ...booksIn(t).map(b => ({ name: b.slug, date: b.added, book: true, title: b[t.lang].title, text: b[t.lang].abstract.replace(/\*/g, ""), og: bookImage(t, b) })),
+      ? { name: item.id, date: item.date, by: item.by, title: t.collections[item.id].title, text: t.collections[item.id].lede, og: collectionImage(t, item) }
+      : { name: item.slug, date: item.date, by: item.by, title: t.ideas[item.slug].title, text: t.ideas[item.slug].gist, og: ideaImage(t, item) }),
+    ...booksIn(t).map(b => ({ name: b.slug, date: b.added, by: b.by, book: true, title: b[t.lang].title, text: b[t.lang].abstract.replace(/\*/g, ""), og: bookImage(t, b) })),
   ].sort((a, b) => b.date.localeCompare(a.date));
 }
 // RSS, one feed per language, each item with its preview image. The channel names the bulb icon twice: RSS's own
@@ -22,7 +22,7 @@ export function feed(t) {
   const items = newsItems(t);
   const home = `${SITE_URL}/${t.lang}/`;
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:webfeeds="http://webfeeds.org/rss/1.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:webfeeds="http://webfeeds.org/rss/1.0">
 <channel>
 <title>${E(feedTitle(t))}</title>
 <link>${home}</link>
@@ -38,6 +38,7 @@ ${items.map(x => `<item>
   <link>${home}${x.name}/</link>
   <guid isPermaLink="true">${home}${x.name}/</guid>
   <pubDate>${new Date(`${x.date}T00:00:00Z`).toUTCString()}</pubDate>
+  <dc:creator>${E(x.by?.name || OWNER)}</dc:creator>
   <description>${E(`<p><img src="${ogUrl(x.og)}" alt="" width="1200" height="630"></p><p>${E(x.text)}</p>`)}</description>
 </item>`).join("\n")}
 </channel>
@@ -55,7 +56,7 @@ export function newsletterPage() {
     const url = `${SITE_URL}/${t.lang}/${x.name}/`, id = `mail${++n}`;
     const subject = x.book ? t.ui.emailBookSubject(x.title) : x.title;
     const html = `<p><a href="${url}"><img src="${ogUrl(x.og)}" alt="${E(x.title)}" width="600" style="max-width:100%;height:auto;border-radius:8px"></a></p>
-<h2><a href="${url}">${E(x.title)}</a></h2>
+<h2><a href="${url}">${E(x.title)}</a></h2>${x.by ? `\n<p><em>${writer(x.book ? t.ui.reviewBy : t.ui.by, x.by)}</em></p>` : ""}
 <p>${E(x.text)}</p>
 <p><a href="${url}"><strong>${E(t.ui.emailRead)}</strong></a></p>
 <p>${E(t.ui.emailSignOff)}<br>Duy, Minideas</p>`;
@@ -64,7 +65,7 @@ export function newsletterPage() {
   <h3>${E(x.title)} <small>${x.date}</small></h3>
   ${field("Subject", subject)}
   ${field("Preview text", x.text)}
-  <div class="field"><span>Email</span><button type="button" data-html="${id}" data-plain="${E(`${x.title}\n\n${x.text}\n\n${url}\n\n${t.ui.emailSignOff}\nDuy, Minideas`)}">Copy email</button></div>
+  <div class="field"><span>Email</span><button type="button" data-html="${id}" data-plain="${E(`${x.title}\n\n${x.by ? `${(x.book ? t.ui.reviewBy : t.ui.by)(x.by.name)}\n\n` : ""}${x.text}\n\n${url}\n\n${t.ui.emailSignOff}\nDuy, Minideas`)}">Copy email</button></div>
   <template id="${id}">${html}</template>
   <div class="mail">${html.replace(`${SITE_URL}/og/`, "/og/")}</div>
 </article>`;

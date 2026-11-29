@@ -28,14 +28,14 @@ Ask about anything below you can't tell from the request. Ask everything in one 
 **B. A new review someone wrote.** Get the full text, then confirm:
 
 - they wrote it themselves (their own blog is fine; a review copied from another site isn't);
-- the name to credit (see "Credit" below);
+- the name to credit, and a link to their site if they want one (see "Credit" below);
 - which languages they wrote, and whether to translate the other now;
 - their photos, and that they took them or have the right to use them;
 - card stack only, or a full review too. If the text is long or has its own sections, keep all of it as the full review (`full.js`) so nothing they wrote is lost, with the card stack condensing it. A short review can be card-stack only.
 
 **Fiction** is welcome. The card stack covers what the book made the reviewer think or feel, not the plot, and leaves out the ending. If the full text gives the ending away, ask the reviewer whether to add a warning before that part (their words, at that spot) or cut it.
 
-**Credit.** The site has no byline yet: the `by` field is parked on the `bylines` branch. A review by anyone other than Duy must not go live until it has one, so before committing it, tell the owner the byline needs to land first.
+**Credit.** A review by anyone other than Duy sets `by` in `book.js`: their name, or `{ name, url }` to link their site (https). It shows as "Review by …" on the page, the share image and the newsletter draft, and the full review shares it. Duy's own reviews leave `by` out. A review sent through the Suggest form comes with an email but no name, so ask for the name they want shown.
 
 ## 2. Pick the slug
 
@@ -68,7 +68,7 @@ One panel per idea of the review, in the review's order, usually 5–10. Show a 
 
 ## 6. Write `book.js`
 
-- `slug`, `author` (the book's author), `cover`, `related` (optional: suggest one stack to read next), `full` (if any).
+- `slug`, `author` (the book's author), `by` (the reviewer, unless it's Duy), `cover`, `related` (optional: suggest one stack to read next), `full` (if any).
 - `added`: the day it goes on Minideas (today; tell the owner to change it if it goes live later). `date`: when the review was written (A: `full.date`, from Sâu Sách; B: ask, or leave it out to use `added`).
 - Per language: `title`, `abstract` (one or two sentences in the reviewer's words), `panels` (`[heading, text]`, 2–3 sentences each), `labels` for the drawings and `captions`. With a full review, reuse its title, labels and captions as `outliers/book.js` does.
 - A rating only if the reviewer gave one, kept in their words in the text.
@@ -94,4 +94,4 @@ Add the slug to the front of `BOOKS` in `src/books/index.js`, unless the owner w
 - **For the owner:** one commit on `dev` that says what the book is and what's in it. Don't merge into `main`.
 - **For a contributor:** commit on their branch, push to their fork and open a pull request into `dev` (`gh pr create --repo duyhthai/minideas --base dev`).
 
-Then report: what was added, what still needs a decision (photos left out, typos found, credit), and that the Vietnamese should be read by a native speaker before it goes live.
+Then report: what was added, what still needs a decision (photos left out, typos found), and that the Vietnamese should be read by a native speaker before it goes live.

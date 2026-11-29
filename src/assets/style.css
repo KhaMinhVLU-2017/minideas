@@ -98,6 +98,8 @@ a:focus-visible, button:focus-visible, .track:focus-visible { outline: 3px solid
 .edition { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
 .dateline { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
 .gist + .dateline { margin-top: 8px; }
+.dateline a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.dateline a:hover { text-decoration-color: currentColor; }
 .hero .lede + .dateline { margin-top: 10px; }
 
 /* book review: one article in the reviewer's words */

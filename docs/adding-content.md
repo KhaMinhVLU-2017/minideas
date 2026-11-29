@@ -36,6 +36,7 @@ The easiest start is to copy a small topic, such as `src/tech/graph-databases/`,
 export default {
   slug: "how-qr-payments-work",       // the same as the folder's name
   date: "2026-12-01",                  // the day it goes on the site
+  by: { name: "Your Name", url: "https://your.site" },  // you: "By Your Name", linked (url is optional)
   related: "graph-databases",          // optional: one stack to read next
   panels: [["qrScan"], ["qrBank", 1], ["qrBank", 2]],
   resources: [                         // "Go deeper" links; pages must open without an account
@@ -169,6 +170,7 @@ Put your photos in `src/books/<slug>/photos/` as JPEGs, with their metadata remo
 export default {
   slug: "atomic-habits",
   author: "James Clear",                 // the book's author
+  by: { name: "Your Name", url: "https://your.site" },  // you: "Review by Your Name", linked (url is optional)
   added: "2026-12-01",                   // the day it goes on the site
   date: "2026-11-20",                    // optional: when you wrote it, if earlier
   cover: "cover.jpg",                    // optional: the tile and preview picture

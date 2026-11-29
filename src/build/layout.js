@@ -2,7 +2,7 @@
 // from: links, tiles, the share button, "Go deeper", datelines and text formatting.
 import { E } from "../draw.js";
 import { BOOKS, LANGS, en } from "../content.js";
-import { INDEX, SITE_URL, REPO_URL } from "./config.js";
+import { INDEX, SITE_URL, REPO_URL, OWNER } from "./config.js";
 import { BRAND_MARK, THEME_ICONS, SHARE_ICONS, MAIL_ICON, SUGGEST_ICON, GITHUB_ICON, SHARE_ICON } from "./icons.js";
 import { COLLECTIONS, siteDate, LAUNCH, NEW_DAYS } from "./shelves.js";
 import { ogUrl } from "./pictures.js";
@@ -93,7 +93,7 @@ ${body}
 </aside>
 <footer class="site-foot">
   <a class="foot-link" href="${REPO_URL}" target="_blank" rel="noopener">${GITHUB_ICON}<span>GitHub</span></a>
-  <p>© ${new Date().getUTCFullYear()} ${E(t.ui.site)} · ${E(t.ui.madeBy)}</p>
+  <p>© ${new Date().getUTCFullYear()} ${E(t.ui.site)} · by ${E(OWNER)}</p>
 </footer>
 </div>
 </body>
@@ -134,11 +134,14 @@ export const linked = (s, t) => E(s).replace(/`([^`]+)`/g, "<code>$1</code>")
   .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>')
   .replace(/\[([^\]]+)\]\(([a-z0-9-]+)\)/g, (_, words, slug) => { siteLinks.push([t.lang, slug]); return `<a href="${linker(2)(t.lang, slug)}">${words}</a>`; });
 
-// "Published 8 November 2026" (or where a review first appeared), plus any extras such as reading time.
-// item: a collection, standalone idea or book, with its date and, for a book, any `source`.
-export function dateline(t, { date, source }, ...extra) {
+// "By Anna Nguyen" (say: t.ui.by), with the name linked to the writer's site if `by` has one
+export const writer = (say, by) => E(say("\0")).replace("\0", by.url ? `<a href="${E(by.url)}" rel="author">${E(by.name)}</a>` : E(by.name));
+// "By Anna Nguyen · Published 8 November 2026" (or where a review first appeared), plus any extras such as reading time.
+// item: a collection, standalone idea or book, with its date, its writer (`by`, set only when it isn't Duy; "Review by"
+// for a book, so it isn't mistaken for the book's author) and, for a book, any `source`.
+export function dateline(t, { date, by, author, source }, ...extra) {
   const line = E(source ? t.ui.publishedOn(source, "\0") : t.ui.published("\0")).replace("\0", `<time datetime="${date}">${E(t.ui.date(date))}</time>`);
-  return `<p class="dateline">${[line, ...extra.map(E)].join(" · ")}</p>`;
+  return `<p class="dateline">${[...(by ? [writer(author ? t.ui.reviewBy : t.ui.by, by)] : []), line, ...extra.map(E)].join(" · ")}</p>`;
 }
 // minutes to read an article, at the language's reading speed in words per minute
 export function readMinutes(t, bl) {

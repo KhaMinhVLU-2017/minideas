@@ -61,7 +61,8 @@ export const ogUrl = path => `${SITE_URL}/${path}?v=${ogKey(images[path]).slice(
 const brand = t => ({ mark: BRAND_MARK, site: t.ui.site });
 export function ideaImage(t, idea) {
   const path = `og/${t.lang}/${idea.slug}.png`, c = SHELF.find(item => item.ideas?.includes(idea));
-  const where = c ? [...(c.ideas.length > 1 ? [t.ui.ideaOf(c.ideas.indexOf(idea) + 1, c.ideas.length)] : []), t.collections[c.id].title].join(" · ") : "";
+  const by = (c || idea).by;
+  const where = [...(c ? [...(c.ideas.length > 1 ? [t.ui.ideaOf(c.ideas.indexOf(idea) + 1, c.ideas.length)] : []), t.collections[c.id].title] : []), ...(by ? [t.ui.by(by.name)] : [])].join(" · ");
   images[path] ??= { title: t.ideas[idea.slug].title, footer: where, drawing: art(t, idea.panels[0], path), ...brand(t) };
   return path;
 }
@@ -73,7 +74,7 @@ export function bookArt(t, b, spec, where) {
 // tile and share image: the title with the reviewer's photo of the book, else the first section drawing
 export function bookImage(t, b, name = b.slug) {
   const path = `og/${t.lang}/${name}.png`, first = firstDrawing(b);
-  images[path] ??= { title: b[t.lang].title, footer: b.author, ...brand(t),
+  images[path] ??= { title: b[t.lang].title, footer: [b.author, ...(b.by ? [t.ui.reviewBy(b.by.name)] : [])].join(" · "), ...brand(t),
     ...(b.cover ? { photo: { file: photoSource(b, b.cover), ...sizeOf(photoSource(b, b.cover)) } }
       : { drawing: first ? bookArt(t, b, b.art.sections[first], path) : "" }) };
   return path;
@@ -88,7 +89,7 @@ export function homePreviewTile(t, name, where) {
 }
 export function collectionImage(t, c) {
   const path = `og/${t.lang}/${c.id}.png`;
-  images[path] ??= { title: t.collections[c.id].title, footer: t.ui.ideaCount(c.ideas.length), drawing: art(t, c.ideas[0].panels[0], path), ...brand(t) };
+  images[path] ??= { title: t.collections[c.id].title, footer: [t.ui.ideaCount(c.ideas.length), ...(c.by ? [t.ui.by(c.by.name)] : [])].join(" · "), drawing: art(t, c.ideas[0].panels[0], path), ...brand(t) };
   return path;
 }
 // cropped to what is drawn, so the drawing shows as large as the tile allows

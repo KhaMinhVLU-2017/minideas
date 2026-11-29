@@ -121,7 +121,9 @@ export function renderOg({ title, footer, drawing, photo, mark, site }) {
   let y = 34, out = "";
   if (mark) { out += brandRow(mark, site, y, 30); y += 52; }
   if (footer) {
-    out += `<text x="${CX}" y="${y + 30}" text-anchor="middle" font-family="Lexend" font-weight="700" font-size="19" letter-spacing="1.5" fill="${C.ink2}">${E(footer.toLocaleUpperCase("vi"))}</text>`;
+    // smaller when it's long (a book's author and its reviewer), so it stays clear of the stacks at the sides
+    const fs = Math.min(19, (740 / footer.length - 1.5) / .68).toFixed(1);
+    out += `<text x="${CX}" y="${y + 30}" text-anchor="middle" font-family="Lexend" font-weight="700" font-size="${fs}" letter-spacing="1.5" fill="${C.ink2}">${E(footer.toLocaleUpperCase("vi"))}</text>`;
     y += 38;
   }
   // the largest size that fits the title in two lines, else three smaller ones

@@ -59,6 +59,13 @@ export function checkContent() {
   for (const b of BOOKS) if (!ISO_DATE.test(b.added || "")) problems.push(`book "${b.slug}": no added date (YYYY-MM-DD) for when it went on the site`);
   // `related`: one stack worth reading next (an idea, a collection or a book, on either shelf), shown at the end of a
   // standalone idea or a book, and after a collection's last idea
+  // `by` (set only for writers other than Duy): a name, and optionally an https link to their site
+  for (const item of [...SHELF, ...BOOK_PARTS].filter(item => item.by != null)) {
+    const { name, url, ...rest } = item.by, what = `"${item.id || item.slug}"${item.intro ? " (full review)" : ""}`;
+    if (typeof name !== "string" || !name.trim()) problems.push(`${what}: by should be the writer's name, or { name, url }`);
+    if (url != null && !/^https:\/\/\S+$/.test(url)) problems.push(`${what}: by.url should be a link starting with https://`);
+    if (Object.keys(rest).length) problems.push(`${what}: by takes only name and url, not ${Object.keys(rest).join(", ")}`);
+  }
   for (const name of HOME_PREVIEW) if (!seen.has(name)) problems.push(`HOME_PREVIEW: "${name}" isn't a collection, idea or book`);
   for (const item of [...SHELF, ...BOOKS]) if (item.related && !seen.has(item.related)) problems.push(`"${item.id || item.slug}": related "${item.related}" isn't a collection, idea or book`);
 }

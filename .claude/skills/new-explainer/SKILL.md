@@ -23,6 +23,7 @@ Ask about anything below you can't tell from the request. Ask everything in one 
 
 - **The topic** and the source material: none, the owner's slides or notes, a course, or a contributor's draft. Read all of it.
 - **Its form.** Most new explainers are a *standalone idea* (3–12 panels). A *collection* (several stacks that build on each other, in chapters) needs the owner's agreement; a contributor talks to the owner in an issue first. A *new idea in an existing collection* goes in that topic's folder, and needs text in every language the collection already has, because a collection in a language needs all its ideas in it.
+- **Credit.** A contributor's collection or standalone idea sets `by` in `stack.js`: their name, or `{ name, url }` to link their site (https). Duy's own leave it out. A draft sent through the Suggest form comes with an email but no name, so ask for the name they want shown.
 - **Languages.** The owner's stacks go out in both. A contributor can write one, and the other is translated later.
 - **A contributor's draft:** keep their explanations and examples, reshape them into panels, and list every change of substance for them.
 
@@ -49,7 +50,7 @@ Wait for an OK (or changes) before going on.
 
 Copy `src/tech/graph-databases/` to `src/tech/<slug>/` (a new topic) or work in the existing folder (a new idea).
 
-- `stack.js`: `slug`, `date` (the day it goes on the site: today; tell the owner to change it if it goes live later), `panels`, `resources`, optional `related` (suggest one stack to read next). For a collection: `id`, `chapters` and `ideas` instead (see `ai-fundamentals`).
+- `stack.js`: `slug`, `date` (the day it goes on the site: today; tell the owner to change it if it goes live later), `by` (a contributor's name), `panels`, `resources`, optional `related` (suggest one stack to read next). For a collection: `id`, `chapters` and `ideas` instead (see `ai-fundamentals`).
 - `en.js` / `vi.js`: `ideas[slug]` with `title`, `gist`, one `[heading, text]` per panel and `links` (one description per resource), plus `art` for the drawing labels and, for a collection, `collections[id]`. Keep the two files line-aligned so they read side by side.
 - Vietnamese follows "Vietnamese text" in CLAUDE.md, written as a Vietnamese tech writer would rather than translated word for word, titles especially.
 - **Go deeper links:** every page must open without an account. Fetch each URL to confirm it loads and says what the description claims. No vendor training portals behind a login.
@@ -73,6 +74,6 @@ A new topic goes at the front of `SHELF` in `src/tech/index.js`, unless the owne
 ## 8. Finish
 
 - **For the owner:** one commit on `dev` that says what the explainer covers. Don't merge into `main`.
-- **For a contributor:** commit on their branch, push to their fork and open a pull request into `dev` (`gh pr create --repo duyhthai/minideas --base dev`). Contributors don't have a byline yet (it's parked on the `bylines` branch), so tell the owner before a contributor's stack goes live.
+- **For a contributor:** commit on their branch, push to their fork and open a pull request into `dev` (`gh pr create --repo duyhthai/minideas --base dev`).
 
 Then report: what was added, any choices to revisit, and that the Vietnamese should be read by a native speaker before it goes live.

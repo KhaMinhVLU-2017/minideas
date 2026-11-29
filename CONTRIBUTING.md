@@ -2,7 +2,7 @@
 
 <img src="brand/minideas-icon.svg" alt="" width="64" align="right">
 
-Thanks for helping! Minideas is a bilingual (English / Vietnamese) site of illustrated explainers and book reviews. You can write in English, Vietnamese or both: a page in one language appears on that language's site, and we can translate it later.
+Thanks for helping! Minideas is a bilingual (English / Vietnamese) site of illustrated explainers and book reviews. You can write in English, Vietnamese or both: a page in one language appears on that language's site, and we can translate it later. Your name goes on what you write, with a link to your site if you like.
 
 ## Ways to help
 
