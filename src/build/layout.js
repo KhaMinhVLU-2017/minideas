@@ -136,12 +136,24 @@ export const linked = (s, t) => E(s).replace(/`([^`]+)`/g, "<code>$1</code>")
 
 // "By Anna Nguyen" (say: t.ui.by), with the name linked to the writer's site if `by` has one
 export const writer = (say, by) => E(say("\0")).replace("\0", by.url ? `<a href="${E(by.url)}" rel="author">${E(by.name)}</a>` : E(by.name));
-// "By Anna Nguyen · Published 8 November 2026" (or where a review first appeared), plus any extras such as reading time.
+// "Published 8 November 2026" (or where a review first appeared), plus any extras such as reading time, after the
+// writer's byline when a contributor wrote it.
 // item: a collection, standalone idea or book, with its date, its writer (`by`, set only when it isn't Duy; "Review by"
 // for a book, so it isn't mistaken for the book's author) and, for a book, any `source`.
 export function dateline(t, { date, by, author, source }, ...extra) {
   const line = E(source ? t.ui.publishedOn(source, "\0") : t.ui.published("\0")).replace("\0", `<time datetime="${date}">${E(t.ui.date(date))}</time>`);
-  return `<p class="dateline">${[...(by ? [writer(author ? t.ui.reviewBy : t.ui.by, by)] : []), line, ...extra.map(E)].join(" · ")}</p>`;
+  return (by ? byline(author ? t.ui.reviewBy : t.ui.by, by) : "") + `<p class="dateline">${[line, ...extra.map(E)].join(" · ")}</p>`;
+}
+// "By Anna Nguyen" with small initials, in a tile's caption: an idea someone else wrote in a collection
+export const tileBy = (t, by) => `<span class="tile-by">${avatar(by)}${E(t.ui.by(by.name))}</span>`;
+// a circle with a contributor's initials (of their name's first and last word)
+function avatar(by) {
+  const words = by.name.trim().split(/\s+/), initials = [words[0], ...(words.length > 1 ? [words.at(-1)] : [])].map(w => Array.from(w)[0]).join("");
+  return `<span class="avatar" aria-hidden="true">${E(initials.toLocaleUpperCase("vi"))}</span>`;
+}
+// A contributor's name on its own line (above the date, if there is one), after their initials
+export function byline(say, by) {
+  return `<p class="byline">${avatar(by)}<span>${by.url ? writer(say, by) : E(say("\0")).replace("\0", `<b>${E(by.name)}</b>`)}</span></p>`;
 }
 // minutes to read an article, at the language's reading speed in words per minute
 export function readMinutes(t, bl) {

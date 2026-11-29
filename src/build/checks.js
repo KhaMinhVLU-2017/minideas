@@ -60,7 +60,7 @@ export function checkContent() {
   // `related`: one stack worth reading next (an idea, a collection or a book, on either shelf), shown at the end of a
   // standalone idea or a book, and after a collection's last idea
   // `by` (set only for writers other than Duy): a name, and optionally an https link to their site
-  for (const item of [...SHELF, ...BOOK_PARTS].filter(item => item.by != null)) {
+  for (const item of [...SHELF, ...SHELF.flatMap(c => c.ideas || []), ...BOOK_PARTS].filter(item => item.by != null)) {
     const { name, url, ...rest } = item.by, what = `"${item.id || item.slug}"${item.intro ? " (full review)" : ""}`;
     if (typeof name !== "string" || !name.trim()) problems.push(`${what}: by should be the writer's name, or { name, url }`);
     if (url != null && !/^https:\/\/\S+$/.test(url)) problems.push(`${what}: by.url should be a link starting with https://`);

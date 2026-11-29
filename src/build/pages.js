@@ -2,7 +2,7 @@
 import { E } from "../draw.js";
 import { LANGS } from "../content.js";
 import { HOME_PREVIEW } from "./config.js";
-import { tile, newMark, relatedCard, linker, shell, shareButton, deeper, rich, linked, dateline, readMinutes } from "./layout.js";
+import { tile, tileBy, newMark, relatedCard, linker, shell, shareButton, deeper, rich, linked, dateline, byline, readMinutes } from "./layout.js";
 import { BRAND_MARK, SHELF_ICONS, SERIES_ICON } from "./icons.js";
 import { shelfIn, langsOf, photoSource, jpegSize, booksIn } from "./shelves.js";
 import { art, sketchPicture, drawing, images, ideaImage, bookArt, bookImage, homePreviewTile, collectionImage, tileDrawing, bookTileArt } from "./pictures.js";
@@ -54,7 +54,7 @@ export function collectionPage(t, c) {
   const ct = t.collections[c.id], to = linker(2);
   const grid = ideas => `<ol class="tile-grid">${ideas.map(idea =>
     tile(to(t.lang, idea.slug), tileDrawing(art(t, idea.panels[0], `${t.lang}/${idea.slug} tile`)), titleIn(t, t.ideas[idea.slug].title, ct.chapters?.[idea.chapter]),
-      `<span class="tile-caption">${E(t.ideas[idea.slug].gist)}</span>`)).join("")}</ol>`;
+      `<span class="tile-caption">${E(t.ideas[idea.slug].gist)}</span>${idea.by && idea.by !== c.by ? tileBy(t, idea.by) : ""}`)).join("")}</ol>`;
   const groups = c.chapters
     ? c.chapters.map((ch, k) => `<h2 class="chapter-label"><span class="chapter-num">${k + 1}</span>${E(ct.chapters[ch])}</h2>${grid(c.ideas.filter(idea => idea.chapter === ch))}`).join("\n")
     : grid(c.ideas);
@@ -155,7 +155,7 @@ export function ideaPage(t, idea, c = null, i = 0) {
   const eyebrow = !c ? "" : total > 1 ? [t.ui.ideaOf(i + 1, total), ...(c.chapters ? [ct.chapters[idea.chapter]] : [])].map(E).join(" · ") : E(ct.title);
   const top = c ? `<p class="eyebrow">${eyebrow}</p>` : `<a class="back" href="${to(t.lang)}">← ${E(t.ui.allTopics)}</a>`;
   const body = `<div class="layout${c ? "" : " solo"}">
-${cardStack({ t, slides, data, top, title: total > 1 ? titleIn(t, it.title, ct.chapters?.[idea.chapter]) : it.title, gist: it.gist, meta: c ? "" : dateline(t, idea), pager: pager && `<nav class="pager">${pager}</nav>` })}
+${cardStack({ t, slides, data, top, title: total > 1 ? titleIn(t, it.title, ct.chapters?.[idea.chapter]) : it.title, gist: it.gist, meta: !c ? dateline(t, idea) : (idea.by || c.by) ? byline(t.ui.by, idea.by || c.by) : "", pager: pager && `<nav class="pager">${pager}</nav>` })}
 ${toc}
 </div>
 ${c ? deeper(t, c.resources, ct) : idea.resources?.length ? deeper(t, idea.resources, it) : ""}`;

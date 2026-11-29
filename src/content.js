@@ -54,7 +54,7 @@ for (const b of BOOKS) {
   b.date ||= b.added;
   if (b.full) for (const k of ["slug", "author", "date", "cover", "by"]) b.full[k] ??= b[k];
 }
-// `by`: who wrote a collection, standalone idea or book, set only when it isn't Duy: a name, or { name, url } with a
-// link to their site. A name on its own becomes { name } here.
-for (const item of [...SHELF, ...BOOKS, ...BOOKS.map(b => b.full).filter(Boolean)]) if (typeof item.by === "string") item.by = { name: item.by };
+// `by`: who wrote a collection, an idea (standalone, or one in someone else's collection) or a book, set only when it
+// isn't Duy: a name, or { name, url } with a link to their site. A name on its own becomes { name } here.
+for (const item of [...SHELF, ...SHELF.flatMap(c => c.ideas || []), ...BOOKS, ...BOOKS.map(b => b.full).filter(Boolean)]) if (typeof item.by === "string") item.by = { name: item.by };
 export const [en, vi] = LANGS;

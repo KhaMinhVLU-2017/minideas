@@ -61,7 +61,7 @@ export const ogUrl = path => `${SITE_URL}/${path}?v=${ogKey(images[path]).slice(
 const brand = t => ({ mark: BRAND_MARK, site: t.ui.site });
 export function ideaImage(t, idea) {
   const path = `og/${t.lang}/${idea.slug}.png`, c = SHELF.find(item => item.ideas?.includes(idea));
-  const by = (c || idea).by;
+  const by = idea.by || c?.by; // an idea someone else wrote in a collection, or the collection's writer
   const where = [...(c ? [...(c.ideas.length > 1 ? [t.ui.ideaOf(c.ideas.indexOf(idea) + 1, c.ideas.length)] : []), t.collections[c.id].title] : []), ...(by ? [t.ui.by(by.name)] : [])].join(" · ");
   images[path] ??= { title: t.ideas[idea.slug].title, footer: where, drawing: art(t, idea.panels[0], path), ...brand(t) };
   return path;

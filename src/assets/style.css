@@ -98,8 +98,13 @@ a:focus-visible, button:focus-visible, .track:focus-visible { outline: 3px solid
 .edition { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
 .dateline { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
 .gist + .dateline { margin-top: 8px; }
-.dateline a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-.dateline a:hover { text-decoration-color: currentColor; }
+/* a contributor's name, above the date, after a circle with their initials */
+.byline { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; font-size: 15px; color: var(--ink-2); }
+.avatar { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--f-blue); color: var(--on); font: 700 13px/36px var(--body); text-align: center; letter-spacing: .03em; }
+.byline a, .byline b { color: var(--ink); font-weight: 700; font-size: 16px; }
+.byline a { text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.byline a:hover { text-decoration-color: currentColor; }
+.byline + .dateline { margin-top: 8px; }
 .hero .lede + .dateline { margin-top: 10px; }
 
 /* book review: one article in the reviewer's words */
@@ -176,6 +181,8 @@ figure.book-photo img { display: block; width: 100%; height: auto; border-radius
 .tile-body { display: block; padding: 12px 14px 14px; }
 .tile-title { margin: 0; font: 700 19px/1.2 var(--display); color: var(--ink); text-wrap: balance; }
 .tile-caption { display: block; margin-top: 6px; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.tile-by { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.tile-by .avatar { width: 24px; height: 24px; font-size: 10px; line-height: 24px; }
 .tile-caption .count { display: block; margin: 0 0 2px; font-family: var(--hand); font-size: 17px; color: var(--ink); }
 /* home shelves: when the last row would hold one tile alone, the first (newest) tile takes the whole row instead, with
    its picture beside the words. The column counts follow .tile-grid: 3 across from 928px, 2 from 614px */
