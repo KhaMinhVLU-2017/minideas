@@ -189,7 +189,7 @@ export default {
 };
 ```
 
-Write it your way: your opinions, your structure, a rating if you want to give one (put it in the text).
+Write it your way: your opinions, your structure, a rating if you want to give one (put it in the text). Any book is welcome, fiction or non-fiction. For a novel, write about what it made you think or feel rather than retelling the plot, and warn readers before you give away the ending.
 
 The book's drawings go in `draw.js` next to it, written like an explainer's (prefix their names with the book, e.g. `habitLoop`). They read their labels from `lb.book`, which holds your `labels` plus the book's `title`, `author` and `facts`.
 

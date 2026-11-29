@@ -11,7 +11,7 @@ Thanks for helping! Minideas is a bilingual (English / Vietnamese) site of illus
 | ✏️ | **Fix something:** a typo, awkward Vietnamese or English, a broken link, a drawing that looks wrong | Open an issue, or send the fix as a pull request |
 | 💡 | **Suggest a topic** | Open an issue, or use the [Suggest or send an article](https://minideas.com/en/suggest/) page |
 | 🧩 | **Write a tech explainer:** a short illustrated stack on one idea | [Without GitHub](#writing-without-github) or [with GitHub](#writing-with-github) |
-| 📚 | **Write a book review**, in your own structure and voice (a rating is fine if you want one) | [Without GitHub](#writing-without-github) or [with GitHub](#writing-with-github) |
+| 📚 | **Write a book review**, fiction or non-fiction, in your own structure and voice (a rating is fine if you want one) | [Without GitHub](#writing-without-github) or [with GitHub](#writing-with-github) |
 
 ## Writing without GitHub
 
@@ -19,7 +19,7 @@ No code needed. Write your draft anywhere (Google Docs, a blog, a note), then se
 
 ## Writing with GitHub
 
-**Start with [docs/adding-content.md](docs/adding-content.md).** It walks through adding an explainer or a book review, with examples to copy. [CLAUDE.md](CLAUDE.md) goes deeper into how the site is built; it is written for AI coding assistants but works for people too.
+**Start with [docs/adding-content.md](docs/adding-content.md).** It walks through adding an explainer or a book review, with examples to copy. [CLAUDE.md](CLAUDE.md) goes deeper into how the site is built; it is written for AI coding assistants but works for people too. If you use [Claude Code](https://claude.com/claude-code), `/new-explainer` and `/new-book-review` walk you through it.
 
 You need [Node 22](https://nodejs.org/), [git](https://git-scm.com/) and a GitHub account. No accounts or keys for the site's services: the build works offline with what's in the repo.
 
@@ -85,6 +85,7 @@ Read "Writing explainers" and "Vietnamese text" in [CLAUDE.md](CLAUDE.md) first.
 ### 📚 Book reviews
 
 - ✅ Your own writing
+- ✅ Any book, fiction or non-fiction. For a novel, write about what it made you think or feel rather than retelling the plot, and warn readers before you give away the ending
 - ✅ Photos you took or have the right to use, with a caption in each language you write
 - 🚫 Reviews pasted from other sites
 - The reviews from Sâu Sách, Duy's old book site, stay as he wrote them; typo reports are welcome.

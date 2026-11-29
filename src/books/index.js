@@ -4,5 +4,5 @@
 //   draw.js    its drawings (optional), built from the helpers in src/draw.js
 //   photos/    the reviewer's photos
 export const BOOKS = ["the-shallows", "outliers", "steal-like-an-artist"];
-// Ready but not shown: the-second-world-war (later), the-hobbit (fiction; the shelf is non-fiction only).
+// Ready but not shown: the-second-world-war (later), the-hobbit (fiction is welcome; the owner hasn't decided on this one).
 // Add one to BOOKS to publish it.
