@@ -24,7 +24,7 @@ export default {
     let s = L(160, 16, 160, 206, "dash thin faint") + editor(32, 16, 5) + person(80, 132, "fy");
     s += editor(192, 16) + person(218, 120, "fm", 10) + person(262, 120, "fc", 10) + person(196, 132, "fb") + person(240, 132, "fy") + person(284, 132, "fb");
     return s + T(80, 190, t.once, { c: "b", max: 140 }) + T(80, 208, "×1", { c: "sm mut" }) +
-      T(240, 190, t.many, { c: "b blu", max: 150 }) + T(240, 208, t.later, { c: "sm mut", max: 150 });
+      T(240, 190, t.many, { c: "b blu", max: 140 }) + T(240, 208, t.later, { c: "sm mut", max: 136 });
   },
   goodNames(lb) {
     const t = lb.clean;

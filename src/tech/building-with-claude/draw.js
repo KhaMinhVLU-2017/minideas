@@ -178,7 +178,7 @@ export default {
     // in the document the line sits under its heading; cut out, it loses it; Claude adds it back
     let s = T(80, 14, t.inDoc, { c: "sm mut", size: 11, max: 140 }) + R(8, 20, 144, 54, "fk", "", 8) + T(16, 40, t.heading, { a: "start", c: "b", size: 11.5, max: 118 }) + T(16, 60, t.bare, { a: "start", size: 11, max: 130 });
     s += A(156, 47, 170, 47, "thin", 6) + T(240, 14, t.cutOut, { c: "sm mut", size: 11, max: 140 }) + R(174, 30, 138, 34, "fk", "coral-s dash", 8) + T(182, 51, t.bare, { a: "start", size: 11, max: 124 });
-    s += T(243, 80, t.whatIt, { c: "sm b cor", max: 140 });
+    s += T(243, 80, t.whatIt, { c: "sm b cor", max: 126 });
     s += A(243, 88, 243, 104, "thin", 6) + T(236, 98, t.addLine, { a: "end", c: "sm mut", size: 11, max: 150 });
     s += R(64, 108, 248, 58, "fk", "", 8) + R(64, 108, 248, 24, "fy", "", 8) + T(74, 125, t.ctx, { a: "start", c: "on b", size: 11.5, max: 230 }) + T(74, 152, t.bare, { a: "start", size: 11.5, max: 230 });
     s += tick(34, 120) + T(34, 150, t.findable, { c: "sm b blu", size: 11, max: 56 });
@@ -646,7 +646,7 @@ export default {
       L(x + 10, y + h - 20, x + w - 10, y + h - 20, "thin faint") + L(x + 10, y + h - 11, x + w - 24, y + h - 11, "thin faint") + T(x + w / 2, y + 22, lab, { c: "sm b", size: 12.5, max: w - 20 }) + "</g>";
     let s = R(14, 12, 196, 160, "ft", "", 10);
     s += sheet(24, 22, 86, 62, -3, t.desk[0]) + sheet(116, 24, 84, 62, 2.5, t.desk[1]) + sheet(26, 98, 86, 62, 2, t.desk[2]) + sheet(118, 96, 82, 62, -2, t.desk[3]);
-    s += `<g transform="rotate(16 214 156)">` + R(186, 134, 56, 44, "fk", "coral-s dash", 4) + "</g>";
+    s += `<g transform="rotate(16 214 156)">` + R(188, 128, 52, 38, "fk", "coral-s dash", 4) + "</g>";
     s += A(220, 74, 238, 74, "thin") + R(242, 36, 66, 76, "fy", "", 6) + T(275, 58, t.summary, { c: "on b", size: 13, max: 58 });
     s += [72, 84, 96].map((y, i) => L(252, y, 298 - i * 10, y, "thin")).join("");
     return s + T(160, 192, t.deskCap, { c: "sm b", max: 300 }) + T(160, 210, t.full, { c: "sm mut", max: 300 });

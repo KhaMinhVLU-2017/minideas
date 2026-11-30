@@ -47,7 +47,7 @@ export default {
     const t = lb.rules, xs = [42, 120, 200, 278], poses = ["walk", "run", "bike", "golf"];
     let s = "";
     xs.forEach((x, i) => {
-      s += fig(x, 140, poses[i]) + T(x, 168, t.names[i], { c: "b", max: 74 }) + T(x, 188, t.speeds[i], { max: 74, c: `sm ${i === 3 ? "cor b" : "mut"}`, size: 12.5 });
+      s += fig(x, 140, poses[i]) + T(x, 168, t.names[i], { c: "b", max: 74 }) + T(x, 188, t.speeds[i], { max: 66, c: `sm ${i === 3 ? "cor b" : "mut"}`, size: 12.5 });
     });
     return s + T(304, 66, "?", { size: 32, c: "cor b" });
   },

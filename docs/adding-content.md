@@ -121,9 +121,11 @@ The helpers, from `src/draw.js`:
 
 Fills are coloured pencil: `fy` yellow, `fb` blue, `fm` mint, `fc` coral, `ft` a pale tint, `fk` plain paper, `fi` solid ink. Lines take `thin`, `w3` (thick), `dash`, `faint`, `blue-s` or `coral-s`. Labels take `b` (bold), `sm` (small), `mut` (grey), `blu`, `cor`, `on` (for text on a coloured fill) and `halo` (for text that sits on a line, so the line doesn't strike through it).
 
+What to draw, and the colours, characters and layouts the site reuses, are in [drawing-style.md](drawing-style.md).
+
 💡 Tips:
 
-- Vietnamese labels run longer. Give any label that might not fit a `max` width.
+- Vietnamese labels run longer. Give any label that might not fit a `max` width, and leave some room: `max` only estimates, and bold or Vietnamese text runs wider.
 - The drawing font has no ← → arrows or other unusual symbols; draw arrows with `A()`.
 - Copy a drawing you like: `readMore`, `goodNames` and the `graph…` drawings are short and readable.
 - The first panel is also the home-page tile and the link preview, so it should make sense on its own.

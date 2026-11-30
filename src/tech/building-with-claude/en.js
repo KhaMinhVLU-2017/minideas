@@ -212,7 +212,7 @@ export default {
       found2: "Error codes: E-1042",
       merged: "best of both",
       bare: "Wait 30 seconds, then check the cable.",
-      whatIt: "which error? a search for E-1042 misses it",
+      whatIt: "which error? E-1042 not found",
       addLine: "Claude adds a line",
       ctx: "Error codes, E-1042 (connection timed out):",
       findable: "now\nfindable",

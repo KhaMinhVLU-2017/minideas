@@ -76,7 +76,7 @@ One panel per idea of the review, in the review's order, usually 5–10. Show a 
 
 ## 7. Drawings
 
-In `src/books/<slug>/draw.js`, names starting with the book's prefix. Every drawing is a 320×220 SVG fragment reading its labels from `lb.book`. Follow "Drawing pitfalls" in CLAUDE.md: `max` on any label that can run long in Vietnamese, `halo` on labels over lines, `on` for text on coloured fills. A section of the full review without a photo may get a drawing in `art.sections`.
+Read `docs/drawing-style.md` first: draw the reviewer's own images and the book's own numbers, and use the author's illustrations as photos rather than redrawing them. In `src/books/<slug>/draw.js`, names starting with the book's prefix. Every drawing is a 320×220 SVG fragment reading its labels from `lb.book`. Follow "Drawing pitfalls" in CLAUDE.md: `max` on any label that can run long in Vietnamese, `halo` on labels over lines, `on` for text on coloured fills. A section of the full review without a photo may get a drawing in `art.sections`.
 
 ## 8. Put it on the shelf
 
@@ -89,9 +89,15 @@ Add the slug to the front of `BOOKS` in `src/books/index.js`, unless the owner w
 3. Screenshot the card stack, the full review and the home page at about 1100px and 390px wide, in Vietnamese too.
 4. Re-read each panel against the source: every sentence should come from something the reviewer wrote.
 
-## 10. Finish
+## 10. Get a review
+
+Run the `review-stack` skill once, with the slug and the choices the owner made along the way, so it doesn't flag them again: `review-stack <slug> decisions: <…>` (add `source: <path>` when the review's text isn't in the repo; save a pasted one to a scratch file first). It runs in its own context and sees only the files, not this conversation.
+
+Fix what's clear-cut (a label that overflows, a missing caption, a panel sentence the reviewer didn't write) and rebuild. Leave judgment calls (which ideas get a panel, retitling) for the owner. Don't run it again on your fixes; the owner can.
+
+## 11. Finish
 
 - **For the owner:** one commit on `dev` that says what the book is and what's in it. Don't merge into `main`.
 - **For a contributor:** commit on their branch, push to their fork and open a pull request into `dev` (`gh pr create --repo duyhthai/minideas --base dev`).
 
-Then report: what was added, what still needs a decision (photos left out, typos found), and that the Vietnamese should be read by a native speaker before it goes live.
+Then report: what was added, what the review found and what you fixed, what still needs a decision (the review's judgment calls, photos left out, typos found), and that the Vietnamese should be read by a native speaker before it goes live.

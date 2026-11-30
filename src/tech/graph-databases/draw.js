@@ -52,9 +52,10 @@ export default {
   },
   graphPattern(lb) {
     const t = lb.graph;
-    let s = codeChip(54, 26, "(p:Person)", 96) + codeChip(160, 26, "-[:ACTED_IN]->", 108) + codeChip(266, 26, "(m:Movie)", 92);
-    s += L(54, 40, 54, 66, "thin dash") + L(160, 40, 160, 86, "thin dash") + L(266, 40, 266, 64, "thin dash");
-    s += C(54, 94, 26, "fb") + T(54, 102, "?", { c: "on b", size: 22 }) + A(82, 94, 234, 94) + gNode(266, 94, 28, "fy", G.toy);
+    let s = codeChip(46, 32, "(p:Person)", 84) + codeChip(140, 32, "-[:ACTED_IN]->", 100);
+    s += R(194, 8, 122, 48, "ft", "thin", 6) + T(255, 28, "(m:Movie", { size: 13 }) + T(255, 47, '{title:"Toy Story"})', { size: 13, max: 112 });
+    s += L(46, 46, 46, 66, "thin dash") + L(140, 46, 140, 86, "thin dash") + L(255, 56, 255, 64, "thin dash");
+    s += C(46, 94, 26, "fb") + T(46, 102, "?", { c: "on b", size: 22 }) + A(74, 94, 223, 94) + gNode(255, 94, 28, "fy", G.toy);
     s += T(16, 146, t.found, { a: "start", c: "sm mut", max: 120 });
     let x = 16;
     for (const name of ["Tom Hanks", "Tim Allen", "Don Rickles", "…"]) {

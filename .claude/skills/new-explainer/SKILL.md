@@ -37,6 +37,7 @@ Before writing any panel, show an outline: for each panel, a heading, the one po
 - No vendor catalogues, logo lists or a vendor's own frameworks; no claims that date.
 - One scene per panel rather than a list of definitions; each piece of jargon introduced once, plain words first.
 - The first panel stands on its own: it's also the home tile and the share image.
+- Each drawing idea follows `docs/drawing-style.md`: one point, shown as a scene or the real thing, not a list.
 - Chapters are balanced; a chapter with a single idea usually means the grouping came from the source.
 
 Wait for an OK (or changes) before going on.
@@ -58,7 +59,7 @@ Copy `src/tech/graph-databases/` to `src/tech/<slug>/` (a new topic) or work in 
 
 ## 5. Drawings
 
-In `draw.js`, built from the helpers in `src/draw.js` (a helper only this topic needs stays in this file). Every drawing is a 320×220 SVG fragment that receives the language's labels as `lb`. Follow "Drawing pitfalls" in CLAUDE.md: `max` on any label that can run long in Vietnamese, `halo` on labels over lines, `on` for text on coloured fills, word chips as `R(..., 6)` plus `T` at about 0.52em per character, no ← → in labels.
+Read `docs/drawing-style.md` first: what a drawing shows, the colours, the cast and the layouts the site reuses. Where the idea walks through the stages of one thing, consider one drawing that builds up over its panels. In `draw.js`, built from the helpers in `src/draw.js` (a helper only this topic needs stays in this file). Every drawing is a 320×220 SVG fragment that receives the language's labels as `lb`. Follow "Drawing pitfalls" in CLAUDE.md: `max` on any label that can run long in Vietnamese, `halo` on labels over lines, `on` for text on coloured fills, word chips as `R(..., 6)` plus `T` at about 0.52em per character, no ← → in labels.
 
 ## 6. Put it on the shelf
 
@@ -71,9 +72,15 @@ A new topic goes at the front of `SHELF` in `src/tech/index.js`, unless the owne
 3. Screenshot the stack and the home page at about 1100px and 390px wide, in Vietnamese too.
 4. Read the stack start to finish as a newcomer would: does each panel make sense with only what came before?
 
-## 8. Finish
+## 8. Get a review
+
+Run the `review-stack` skill once, with the slug and the choices the owner made along the way, so it doesn't flag them again: `review-stack <slug> decisions: <…>` (add `source: <path>` for a contributor's draft). It runs in its own context and sees only the files, not this conversation.
+
+Fix what's clear-cut (a label that overflows, a word from the Vietnamese list, a stale cross-reference) and rebuild. Leave judgment calls (reordering, cutting a panel, retitling) for the owner. Don't run it again on your fixes; the owner can.
+
+## 9. Finish
 
 - **For the owner:** one commit on `dev` that says what the explainer covers. Don't merge into `main`.
 - **For a contributor:** commit on their branch, push to their fork and open a pull request into `dev` (`gh pr create --repo duyhthai/minideas --base dev`).
 
-Then report: what was added, any choices to revisit, and that the Vietnamese should be read by a native speaker before it goes live.
+Then report: what was added, what the review found and what you fixed, the judgment calls it left for the owner, any other choices to revisit, and that the Vietnamese should be read by a native speaker before it goes live.
