@@ -75,6 +75,15 @@ a:focus-visible, button:focus-visible, .track:focus-visible { outline: 3px solid
 .lang { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 999px; overflow: hidden; }
 .lang a { display: flex; align-items: center; min-height: 36px; padding: 0 14px; font-size: 13.5px; font-weight: 700; color: var(--ink); text-decoration: none; }
 .lang a[aria-current="true"] { background: var(--ink); color: var(--card); }
+/* "This page is also in English": under the header when the page exists in the reader's language (site.js) */
+.also-in { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 0 0 16px; padding: 10px 8px 10px 16px; border: 1.5px solid var(--blue); border-radius: 14px; background: var(--chip); color: var(--ink); font-size: 15px; font-weight: 600; }
+.also-in svg { flex: none; color: var(--blue); }
+.also-in span { flex: 1 1 12em; }
+.also-in .btn { min-height: 38px; font-size: 14px; text-decoration: none; }
+.also-in .close { flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink-2); font-size: 22px; line-height: 1; cursor: pointer; }
+.also-in .close:hover { background: var(--card); color: var(--ink); }
+/* phones: the button on its own row under the sentence, the × staying top right */
+@media (max-width: 560px) { .also-in .btn { order: 1; margin-left: 32px; } }
 /* phones: short language codes so the logo, theme button and switch fit on one row */
 .lang-short { display: none; }
 @media (max-width: 480px) {

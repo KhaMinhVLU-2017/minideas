@@ -41,7 +41,8 @@ export function relatedCard(t, item, to, cls = "related") {
 // path segments ("en", "ai-family") → a link relative to the current page's depth
 export const linker = depth => (...seg) => "../".repeat(depth) + (seg.length ? seg.join("/") + "/" + INDEX : INDEX || "./");
 
-// langs: the languages this page exists in (the switcher sends the others to their home page)
+// langs: the languages this page exists in (the switcher sends the others to their home page; the links to this
+// same page in another language carry that language's "Also in English" line, which site.js shows to its readers)
 // segs: the page's path below /<lang>/ (the same in every language)
 // Every page ends with two cards, Follow (by email) and Suggest, each with its one-line pitch, then the footer: a small
 // link to the code on GitHub and the small print. The RSS feed has no footer link: the Follow page gives its address,
@@ -51,7 +52,8 @@ export function shell({ t, depth, segs, title, desc, body, og, langs = LANGS, no
   const to = linker(depth);
   const alternates = SITE_URL ? langs.map(o => `<link rel="alternate" hreflang="${o.lang}" href="${SITE_URL}/${[o.lang, ...segs].join("/")}/">`).join("\n") +
     `\n<link rel="alternate" hreflang="x-default" href="${SITE_URL}/">\n<link rel="canonical" href="${SITE_URL}/${[t.lang, ...segs].join("/")}/">` : "";
-  const switcher = LANGS.map(o => `<a href="${langs.includes(o) ? to(o.lang, ...segs) : to(o.lang)}" hreflang="${o.lang}" lang="${o.lang}" aria-current="${o === t}"><span class="lang-long">${o.name}</span><span class="lang-short" aria-hidden="true">${o.lang.toUpperCase()}</span></a>`).join("");
+  const also = o => (o !== t && langs.includes(o) ? ` data-also="${E(o.ui.alsoIn)}" data-also-read="${E(o.ui.alsoRead)}" data-close="${E(o.ui.close)}"` : "");
+  const switcher = LANGS.map(o => `<a href="${langs.includes(o) ? to(o.lang, ...segs) : to(o.lang)}"${also(o)} hreflang="${o.lang}" lang="${o.lang}" aria-current="${o === t}"><span class="lang-long">${o.name}</span><span class="lang-short" aria-hidden="true">${o.lang.toUpperCase()}</span></a>`).join("");
   return `<!doctype html>
 <html lang="${t.lang}">
 <head>

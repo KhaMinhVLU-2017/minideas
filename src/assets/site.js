@@ -2,9 +2,41 @@
 // Pages are fully rendered at build time; without this script the panels still scroll sideways.
 (() => {
   const store = {
-    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    get(k, s = localStorage) { try { return s.getItem(k); } catch (e) { return null; } },
+    set(k, v, s = localStorage) { try { s.setItem(k, v); } catch (e) {} },
   };
-  store.set("lang", document.documentElement.lang);
+
+  // The reader's language is only what they chose with the switcher: opening a link someone shared in the other
+  // language doesn't change it. Without a choice, the same guess as the root page (rootPage in site-pages.js).
+  const pageLang = document.documentElement.lang;
+  let lang = store.get("lang");
+  if (!lang) {
+    let zone = "";
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    const prefs = navigator.languages || [navigator.language || ""];
+    lang = /^Asia\/(Ho_Chi_Minh|Saigon)$/.test(zone) || prefs.some(p => String(p).slice(0, 2).toLowerCase() === "vi") ? "vi" : "en";
+  }
+
+  // Reading a page in the other language when it exists in yours: one line under the header pointing to it, in your
+  // language, until you close it (for the rest of the visit). A link, never a redirect: shared links open as sent.
+  const mine = document.querySelector(`.lang a[hreflang="${lang}"][data-also]`);
+  if (mine && lang !== pageLang && !store.get("also-off", sessionStorage)) {
+    const bar = document.createElement("p");
+    bar.className = "also-in";
+    bar.lang = lang;
+    bar.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5s1.3-6.9 3.9-9.5z"/></svg><span></span><a class="btn primary" hreflang="${lang}"></a><button class="close" type="button">×</button>`;
+    const go = bar.querySelector("a"), x = bar.querySelector(".close");
+    bar.querySelector("span").textContent = mine.dataset.also;
+    go.textContent = mine.dataset.alsoRead + " →";
+    go.href = mine.href;
+    go.addEventListener("click", () => {
+      store.set("lang", lang);
+      if (/^#p\d+$/.test(location.hash)) go.href = mine.href.split("#")[0] + location.hash;
+    });
+    x.setAttribute("aria-label", mine.dataset.close);
+    x.addEventListener("click", () => { bar.remove(); store.set("also-off", "1", sessionStorage); });
+    document.querySelector(".topbar").after(bar);
+  }
 
   // Light by default; the sun/moon button switches theme and remembers it (the page head applies it before paint).
   const themeBtn = document.getElementById("theme");
