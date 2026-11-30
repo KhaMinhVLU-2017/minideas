@@ -36,7 +36,7 @@ export default {
     "overfitting": { title: "Học hiểu hay học vẹt", gist: "Mô hình tốt nắm được xu hướng chung, chứ không học vẹt từng chi tiết của dữ liệu luyện tập.", panels: [
       ["Quá đơn giản: chưa khớp (underfitting)", "Một đường thẳng không thể đi theo một đường cong. Giống như học sinh chỉ học một công thức rồi dùng cho mọi câu hỏi. Giới chuyên môn gọi đây là độ chệch cao (high bias)."],
       ["Học vẹt: quá khớp (overfitting)", "Đường này chạm mọi chấm luyện tập nhưng lại ngoằn ngoèo lung tung. Giống học sinh học thuộc lòng đề ôn tập, vào thi thật thì trượt. Giới chuyên môn gọi đây là phương sai cao (high variance)."],
-      ["Vừa khéo: biết khái quát", "Một đường cong mượt đi theo xu hướng thật và bỏ qua nhiễu. Nhờ vậy nó đoán tốt cả với dữ liệu chưa từng thấy."],
+      ["Học hiểu: biết khái quát", "Một đường cong mượt đi theo xu hướng thật và bỏ qua nhiễu. Nhờ vậy nó đoán tốt cả với dữ liệu chưa từng thấy."],
       ["Phép thử thật là dữ liệu mới", "Luôn kiểm tra mô hình bằng những ví dụ nó chưa được học. Đường cong mượt vẫn khớp với các chấm vàng mới. Đường ngoằn ngoèo thì trượt."],
     ]},
     "clean-data": { title: "Làm sạch dữ liệu trước", gist: "Dữ liệu tệ thì mô hình cũng tệ: rác vào, rác ra.", panels: [
@@ -119,7 +119,7 @@ export default {
       tags: ["ĐI BỘ", "CHẠY", "ĐẠP XE", "GOLF"], sensor: "dữ liệu cảm biến + đáp án đúng",
     },
     error: { x: "diện tích nhà →", y: "giá", real: "nhà thật", guess: "dự đoán của mô hình", off: "lệch bao nhiêu", mse: "sai số MSE", mseSub: "= trung bình các ô vuông" },
-    fit: { under: "quá đơn giản", over: "học vẹt", right: "vừa khéo", test: "phép thử thật", newData: "dữ liệu mới" },
+    fit: { under: "quá đơn giản", over: "học vẹt", right: "học hiểu", test: "phép thử thật", newData: "dữ liệu mới" },
     data: { headers: ["Tuổi", "Thu nhập", "Bang"], sep: ".", yr: "năm", mo: "tháng", unknown: "không rõ", typo: "thật, hay gõ nhầm?" },
     types: {
       spam: "spam", notSpam: "hợp lệ", model: "mô hình", spamQ: "spam?", examples: "ví dụ + đáp án",

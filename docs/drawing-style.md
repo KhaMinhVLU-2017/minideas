@@ -52,7 +52,7 @@ In a comparison, the worse side's label is coral and the better side's blue ("d�
 - **A picture that builds up:** one drawing with a step argument, used for every panel of an idea; each panel highlights its step and leaves the rest dashed or pale, so the eye goes to what changed (`nested`, `errPlot`, `fitPlot`, `table`, `mlLoop`, `pyramid`). Use it when an idea walks through the stages of one thing.
 
 ![The same house-price plot four times: the points, then the model's line, then the errors as red segments, then the errors as squares](drawing-style/build-up.webp)
-- **Verdicts:** a coloured chip in a corner ("học vẹt", "vừa khéo" in `fitPlot`), a tilted stamp ("bịa ra" in `madeUp`), a strikethrough for what's rejected (the last `table`).
+- **Verdicts:** a coloured chip in a corner ("học vẹt", "học hiểu" in `fitPlot`), a tilted stamp ("bịa ra" in `madeUp`), a strikethrough for what's rejected (the last `table`).
 
 ![A wiggly fit tagged too fussy, a chatbot's made-up book recommendation stamped made up, and a data table with a doubtful row struck through](drawing-style/verdicts.webp)
 
