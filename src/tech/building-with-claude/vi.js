@@ -103,11 +103,12 @@ export default {
       ["Dòng mô tả kích hoạt skill", "Claude chọn skill chỉ dựa vào dòng mô tả, nên hãy nói rõ nó làm gì và khi nào dùng, bằng chính những từ mọi người hay gõ. “Hỗ trợ phát hành” thì quá mơ hồ. “Dùng khi phát hành phiên bản mới: chạy kiểm thử, cập nhật ghi chú phiên bản, gắn tag” thì sẽ được chọn đúng."],
       ["Files phụ, chỉ nạp khi cần", "Khi skill cần nhiều tài liệu, như đặc tả API dài, nhiều ví dụ hay scripts, đừng nhồi hết vào SKILL.md (nên dưới 500 dòng). Hãy tách thành files riêng và trỏ tới từ SKILL.md: Claude chỉ đọc khi việc cần đến, còn scripts thì chạy mà không nạp code vào ngữ cảnh. Cách này gọi là progressive disclosure (nạp dần)."],
     ]},
-    "sharing-agent-skills": { title: "Skills: chọn đúng chỗ và chia sẻ", gist: "Khi nào dùng skill thay vì CLAUDE.md, hook hay subagent, cách chia sẻ, và cách sửa khi skill trục trặc.", panels: [
+    "sharing-agent-skills": { title: "Skills: khi nào dùng và cách chia sẻ", gist: "Khi nào dùng skill thay vì CLAUDE.md, hook hay subagent, cách chia sẻ, cách sửa khi skill trục trặc, và một skill thật đang chạy.", panels: [
       ["Skill, CLAUDE.md, hook hay subagent?", "CLAUDE.md chứa những điều cần biết trong mọi phiên. Skill chứa một quy trình thỉnh thoảng mới cần. Hook dành cho những việc lần nào cũng phải xảy ra. Subagent, như trong bài “[Claude Code: giao việc cho subagents](claude-code-subagents)”, làm việc riêng với cửa sổ ngữ cảnh của riêng nó, và có thể được trao skills riêng."],
       ["Skill hay subagent?", "Cần thấy chi tiết, hay chỉ cần kết quả? Skill chạy ngay trong ngữ cảnh chính, nên bạn thấy từng bước; subagent làm trong ngữ cảnh riêng và chỉ trả về bản tóm tắt. Hai thứ kết hợp được: subagent có thể nạp sẵn skills, và skill có `context: fork` sẽ chạy trong một subagent, chỉ thấy nội dung skill chứ không thấy ngữ cảnh của bạn."],
       ["Chia sẻ: repo, plugin, cả công ty", "Skill được commit vào thư mục `.claude/skills` của dự án sẽ đến tay mọi người clone repo. Gộp skills với subagents, hooks và MCP servers (chương sau) thành plugin để dùng cho nhiều dự án, và cài plugins người khác làm bằng `/plugin`. Công ty có thể cấp skills cho mọi người qua managed settings (cài đặt do tổ chức quản lý)."],
       ["Khi skill trục trặc", "Nếu nó không bao giờ được dùng, thường là do dòng mô tả quá mơ hồ: thêm những từ mọi người thật sự hay gõ. Nếu skill khác bị chọn nhầm, hãy viết hai dòng mô tả thật khác nhau. Nếu nó hỏng giữa chừng, hãy tự chạy thử các scripts của nó và kiểm tra đường dẫn và quyền truy cập."],
+      ["Một skill thật: skill của chính trang này", "Repo của trang này có sẵn skill `/new-explainer`. Hãy đưa cho nó ý tưởng của bạn, nói càng rõ càng tốt, hoặc bài bạn đã viết: nó dựng bài từ chính lời của bạn, nên yêu cầu mơ hồ thì bài cũng mơ hồ. Claude đọc hướng dẫn viết, đề xuất dàn ý và chờ bạn đồng ý, rồi mới viết, vẽ hình và chạy build của trang để kiểm tra. Ai clone repo về cũng dùng được skill này: xem [hướng dẫn đóng góp bài](https://github.com/duyhthai/minideas/blob/main/CONTRIBUTING.md)."],
     ]},
   },
 
@@ -324,6 +325,13 @@ export default {
       whichCap: "chọn đúng loại cho đúng việc",
       fixes: [["không bao giờ chạy", "viết rõ dòng mô tả"], ["chạy nhầm skill", "viết mô tả khác nhau"], ["hỏng giữa chừng", "tự chạy thử scripts"]],
       fixesCap: "phần lớn trục trặc bắt đầu từ dòng mô tả",
+      realRead: "Đang đọc hướng dẫn viết…",
+      realOutline: "Dàn ý: 5 thẻ, mỗi thẻ một hình",
+      realAsk: "Viết luôn nhé?",
+      realYes: "đồng ý",
+      realYou: "bạn quyết định",
+      realDone: "Build đạt: sẵn sàng để bạn đọc lại",
+      realCap: "nằm trong repo: ai clone về cũng dùng được",
     },
     agent: {
       showMe: "Cho xem bằng chứng:",

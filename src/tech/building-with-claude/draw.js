@@ -526,6 +526,19 @@ export default {
     });
     return s + T(160, 210, t.fixesCap, { c: "sm mut", max: 300 });
   },
+  // this site's own skill at work in a terminal: your draft goes in, it stops at the outline for your OK, the build checks the result
+  skillReal(lb) {
+    const t = lb.skill, a = lb.agent;
+    let s = R(10, 8, 300, 182, "fk", "", 10) + R(10, 8, 300, 24, "ft", "", 10) + L(10, 32, 310, 32, "thin");
+    s += C(26, 20, 4.5, "fc", "thin") + C(40, 20, 4.5, "fy", "thin") + C(54, 20, 4.5, "fm", "thin") + T(160, 25, a.terminal, { c: "sm b mut", size: 12 });
+    s += T(22, 58, ">", { a: "start", c: "b blu", size: 14 }) + T(36, 58, "/new-explainer my-draft.md", { a: "start", c: "b", size: 13.5, max: 262 });
+    s += spark8(27, 79, 4) + T(38, 84, t.realRead, { a: "start", c: "sm mut", size: 12.5, max: 260 });
+    s += spark8(27, 116, 4) + R(36, 94, 262, 44, "fy", "", 6) + T(46, 112, t.realOutline, { a: "start", c: "on", size: 12.5, max: 244 }) + T(46, 129, t.realAsk, { a: "start", c: "on b", size: 12.5, max: 244 });
+    s += T(22, 158, ">", { a: "start", c: "b blu", size: 14 }) + T(36, 158, t.realYes, { a: "start", c: "b blu", size: 13.5, max: 100 });
+    s += A(206, 153, 158, 153, "thin coral-s", 7) + T(212, 158, t.realYou, { a: "start", c: "sm b cor", size: 12, max: 90 });
+    s += tick(30, 176) + T(46, 180, t.realDone, { a: "start", c: "sm", size: 12.5, max: 252 });
+    return s + T(160, 208, t.realCap, { c: "sm mut", max: 300 });
+  },
   skillWhich(lb) {
     const t = lb.skill;
     const icons = [

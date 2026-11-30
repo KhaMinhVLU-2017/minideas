@@ -16,7 +16,7 @@ export default {
     { slug: "claude-code-rules", chapter: "code", panels: [["agRules"], ["agAllow"], ["ccHookFlow"], ["ccHookJson"]] },
     { slug: "claude-code-unattended", chapter: "code", panels: [["agAway"], ["ccPipe"], ["ccReview"], ["agProof"]] },
     { slug: "agent-skills", chapter: "skills", panels: [["agSkills"], ["skillFile"], ["skillUse"], ["skillDesc"], ["skillFiles"]] },
-    { slug: "sharing-agent-skills", chapter: "skills", panels: [["skillWhich"], ["skillVsAgent"], ["agPlugin"], ["ccSkillFix"]] },
+    { slug: "sharing-agent-skills", chapter: "skills", panels: [["skillWhich"], ["skillVsAgent"], ["agPlugin"], ["ccSkillFix"], ["skillReal"]] },
     { slug: "mcp-basics", chapter: "mcp", panels: [["agPlug"], ["mcpClientServer"], ["mcpAdd"], ["agTool", "mcpuse"]] },
     { slug: "building-mcp-servers", chapter: "mcp", panels: [["mcpBuild"], ["mcpResources"], ["mcpPrompts"], ["mcpThree"]] },
     { slug: "claude-api-basics", chapter: "api", panels: [["apiRequest"], ["apiMemory"], ["apiSystem"], ["apiTemp"], ["apiShape"]] },

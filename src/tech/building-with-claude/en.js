@@ -103,11 +103,12 @@ export default {
       ["The description triggers it", "Claude picks a skill by its description alone, so say what it does and when to use it, in the words people actually type. “Helps with releases” is too vague. “Use when shipping a new version: runs the tests, updates the changelog, tags the release” gets matched."],
       ["Supporting files, loaded on demand", "When a skill needs lots of material, like a long API spec, many examples or scripts, don’t cram it into SKILL.md (keep that under 500 lines). Put it in files SKILL.md points to: Claude reads them only when needed, and runs scripts without loading their code. This is progressive disclosure."],
     ]},
-    "sharing-agent-skills": { title: "Skills: choosing and sharing", gist: "When to use a skill rather than CLAUDE.md, a hook or a subagent, how to share one, and how to fix one.", panels: [
+    "sharing-agent-skills": { title: "Skills: when to use them, how to share them", gist: "When to use a skill rather than CLAUDE.md, a hook or a subagent, how to share one, how to fix one, and a real one at work.", panels: [
       ["Skill, CLAUDE.md, hook or subagent?", "CLAUDE.md holds facts needed in every session. A skill holds a procedure needed now and then. A hook is for what must happen every single time. A subagent, as in “[Claude Code: handing off to subagents](claude-code-subagents)”, works apart in its own context window, and it can be given skills of its own."],
       ["Skill or subagent?", "Need the details, or only the result? A skill runs in your conversation, so you see every step; a subagent works apart and returns a summary. They combine: a subagent can preload skills, and a skill with `context: fork` runs in one, seeing only the skill, not your chat."],
       ["Sharing: repo, plugin, company", "A skill committed to the project’s `.claude/skills` folder reaches everyone who clones the repo. Bundle skills with subagents, hooks and MCP servers (next chapter) into a plugin to share them across projects, and install plugins others made with `/plugin`. Companies can push skills to everyone through managed settings."],
       ["When a skill misbehaves", "If it never triggers, the description is usually too vague: add the words people really use. If the wrong skill fires, make the two descriptions clearly different. If it fails partway, run its scripts yourself and check the paths and permissions."],
+      ["A real one: this site’s skill", "This site keeps a `/new-explainer` skill in its repo. Give it your idea as clearly as you can, or your own draft: it builds from your words, so a vague ask gets a vague stack. Claude reads the writing guide, proposes an outline and waits for your OK, then writes the panels, draws them and checks them with the site’s build. Anyone who clones the repo can use it: see [how to contribute](https://github.com/duyhthai/minideas/blob/main/CONTRIBUTING.md)."],
     ]},
   },
 
@@ -324,6 +325,13 @@ export default {
       whichCap: "pick the one that fits the job",
       fixes: [["never triggers", "sharpen the description"], ["wrong one fires", "make them differ"], ["fails partway", "run its scripts yourself"]],
       fixesCap: "most problems start with the description",
+      realRead: "Reading the writing guide…",
+      realOutline: "Outline: 5 panels, a drawing for each",
+      realAsk: "Write them?",
+      realYes: "yes",
+      realYou: "you decide",
+      realDone: "Build passed: ready for you to read",
+      realCap: "in the repo: anyone who clones it can use it",
     },
     agent: {
       showMe: "Show me the proof:",
