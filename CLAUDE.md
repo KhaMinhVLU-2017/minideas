@@ -11,6 +11,7 @@ Static, bilingual (English / Vietnamese) site of illustrated explainers and book
 - `node build.mjs --explicit-index`: links end in `index.html`, for hosts without directory indexes.
 - Newsletter drafts: the build also writes `node_modules/.cache/newsletter.html` (outside `dist/`, never deployed), ready-to-paste Kit emails for the newest stacks in each language; the dev server shows it at http://localhost:4321/newsletter/.
 - `node tools/import-review.mjs <id> <slug>`: turns a Sâu Sách review into `src/books/<slug>/full.js`.
+- `node tools/drawing-examples.mjs`: renders the example pictures in `docs/drawing-style.md` (into `docs/drawing-style/`) from the real drawings. Re-run it after changing one of the drawings it lists.
 
 There are no tests. The build is the check: it stops and lists problems (missing text in a language, panel or section counts that don't match, drawings that output `undefined`/`NaN`, missing photos or captions, duplicate names). Never edit `dist/`; it is deleted on every build.
 

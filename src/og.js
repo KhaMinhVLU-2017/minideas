@@ -156,6 +156,19 @@ ${picture}
   return new Resvg(svg, { font: { fontFiles: FONTS, loadSystemFonts: false, defaultFontFamily: "Lexend" } }).render().asPng();
 }
 
+// Drawings side by side as light-theme pencil sketches with their labels, on the page's paper: the examples in
+// docs/drawing-style.md (tools/drawing-examples.mjs). scale: pixels per drawing unit.
+export function renderStrip(drawings, scale = 1.5) {
+  const gap = 12, w = drawings.length * 320 + (drawings.length + 1) * gap, h = 220 + 2 * gap;
+  const panels = drawings.map((d, i) => {
+    const x = gap + i * (320 + gap);
+    return `<rect x="${x - 1}" y="${gap - 1}" width="322" height="222" rx="12" fill="${C.card}" stroke="${C.line}" stroke-width="2"/>${sketchPanel(d, x, gap, 320, 220, `art${i}`)}`;
+  }).join("");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><style>${DRAWING_CSS}</style></defs>` +
+    `<rect width="${w}" height="${h}" fill="${C.paper}"/>${panels}</svg>`;
+  return new Resvg(svg, { fitTo: { mode: "zoom", value: scale }, font: { fontFiles: FONTS, loadSystemFonts: false, defaultFontFamily: "Lexend" } }).render().asPng();
+}
+
 // Light-theme values of the CSS tokens the header logo uses (assets/style.css)
 const TOKENS = { ink: C.ink, on: C.ink, fk: "#ffffff", "f-blue": "#8da6ff", "f-yellow": "#ffc531", "f-mint": "#5ccca8" };
 // the header logo's inner markup, with its theme colors written out
