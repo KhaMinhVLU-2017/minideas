@@ -35,7 +35,7 @@ Ask about anything below you can't tell from the request. Ask everything in one 
 
 **Fiction** is welcome. The card stack covers what the book made the reviewer think or feel, not the plot, and leaves out the ending. If the full text gives the ending away, ask the reviewer whether to add a warning before that part (their words, at that spot) or cut it.
 
-**Credit.** A review by anyone other than Duy sets `by` in `book.js`: their name, or `{ name, url }` to link their site (https). It shows as "Review by …" on the page, the share image and the newsletter draft, and the full review shares it. Duy's own reviews leave `by` out. A review sent through the Suggest form comes with an email but no name, so ask for the name they want shown.
+**Credit.** A review by anyone other than Duy sets `by` in `book.js`: their name, or `{ name, url }` to link their site (https). It shows as "Review by …" on the page, the share image and the newsletter draft, and the full review shares it. Duy's own reviews leave `by` out. A review sent through the Suggest form usually has the name and site to show in its `credit` field (“Your name and site”); if it's empty, ask for the name they want shown.
 
 ## 2. Pick the slug
 

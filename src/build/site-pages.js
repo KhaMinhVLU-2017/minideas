@@ -58,9 +58,10 @@ export function confirmedPage(t) {
 }
 
 // Suggest or send an article: a plain form that Web3Forms emails to the owner (a topic, and optionally the link to
-// something the reader wrote about it; the GitHub way to contribute is a note under it). site.js sends it in the background and shows the
-// thanks here; without the script it still posts, and Web3Forms shows its own thank-you page. botcheck is a
-// honeypot: hidden from people, filled in by bots, and Web3Forms drops those. Every field but the topic is optional.
+// something the reader wrote about it, with the name and site to credit them; the GitHub way to contribute is a
+// note under it). site.js sends it in the background and shows the thanks here; without the script it still
+// posts, and Web3Forms shows its own thank-you page. botcheck is a honeypot: hidden from people, filled in by bots,
+// and Web3Forms drops those. Every field but the topic is optional.
 export function suggestPage(t) {
   const to = linker(2), u = t.ui;
   const field = (name, label, input, optional = true, note = "") => `<label for="s-${name}">${E(label)}${optional ? ` <span class="opt">(${E(u.optional)})</span>` : ""}</label>
@@ -80,6 +81,7 @@ export function suggestPage(t) {
   <div class="examples" hidden><p class="field-note">${E(u.suggestExamplesLabel)}</p>${u.suggestExamples.map(q => [].concat(q)).map(([label, start = label]) => `<button type="button" data-example="${E(start)}">${E(label)}</button>`).join("")}</div>
   ${field("details", u.suggestDetails, `<textarea id="s-details" name="details" rows="4" maxlength="2000"></textarea>`)}
   ${field("link", u.suggestLink, `<input id="s-link" name="link" type="url" maxlength="500" placeholder="https://">`)}
+  ${field("credit", u.suggestCredit, `<input id="s-credit" name="credit" type="text" maxlength="300" autocomplete="name" placeholder="${E(u.suggestCreditHint)}">`, true, u.suggestCreditNote)}
   ${field("email", u.suggestEmail, `<input id="s-email" name="email" type="email" maxlength="200" autocomplete="email">`, true, u.suggestEmailNote)}
   <button class="btn primary" type="submit">${E(u.suggestSend)}</button>
   <p class="form-status" role="status" aria-live="polite"></p>

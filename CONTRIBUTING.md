@@ -4,6 +4,23 @@
 
 Thanks for helping! Minideas is a bilingual (English / Vietnamese) site of illustrated explainers and book reviews. You can write in English, Vietnamese or both: a page in one language appears on that language's site, and we can translate it later. Your name goes on what you write, with a link to your site if you like.
 
+## Your name on your work
+
+Everything you write carries your name: on its page and on the preview card people see when they share the link. It also shows in the RSS feed and the newsletter.
+
+**Your name can link to you:** your blog, portfolio, GitHub or LinkedIn, any `https://` page. Readers who like what you wrote can find more of your work. Sending it [without GitHub](#writing-without-github), fill in "Your name and site" on the form; [with GitHub](#writing-with-github), it's the `by` line in your stack.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/byline-page.png" alt="A sample explainer, “How paying by QR code works”, with “By Your Name” and the writer's initials under its title"></td>
+<td width="50%"><img src="docs/images/byline-share.png" alt="The link preview card for the same page, with “By Your Name” above the title"></td>
+</tr>
+<tr>
+<td align="center"><sub>On the page</sub></td>
+<td align="center"><sub>When someone shares it</sub></td>
+</tr>
+</table>
+
 ## Ways to help
 
 | | What | How |
@@ -15,7 +32,7 @@ Thanks for helping! Minideas is a bilingual (English / Vietnamese) site of illus
 
 ## Writing without GitHub
 
-No code needed. Write your draft anywhere (Google Docs, a blog, a note), then send its link through the [Suggest or send an article](https://minideas.com/en/suggest/) page. Minideas turns it into a card stack and gets back to you if you leave your email.
+No code needed. Write your draft anywhere (Google Docs, a blog, a note), then send its link through the [Suggest or send an article](https://minideas.com/en/suggest/) page. Minideas turns it into a card stack and gets back to you if you leave your email. Fill in “Your name and site” too, so the article is credited to you.
 
 ## Writing with GitHub
 
