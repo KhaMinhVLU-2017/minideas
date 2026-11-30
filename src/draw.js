@@ -77,14 +77,15 @@ export function wave(x, y, w, amp, freq, spike) {
 export function brain(cx, cy, k = 1) {
   const q = n => f1(n * k);
   return EL(cx, cy, q(52), q(44), "fb") +
-    P(`M${cx},${f1(cy - 44 * k)} C${f1(cx - 12 * k)},${f1(cy - 14 * k)} ${f1(cx + 12 * k)},${f1(cy + 14 * k)} ${cx},${f1(cy + 44 * k)}`) +
-    P(`M${f1(cx - 40 * k)},${f1(cy - 12 * k)} Q${f1(cx - 26 * k)},${f1(cy - 30 * k)} ${f1(cx - 12 * k)},${f1(cy - 16 * k)}`) +
-    P(`M${f1(cx - 38 * k)},${f1(cy + 16 * k)} Q${f1(cx - 22 * k)},${f1(cy)} ${f1(cx - 10 * k)},${f1(cy + 20 * k)}`) +
-    L(cx + 8 * k, cy - 16 * k, cx + 32 * k, cy - 16 * k, "thin") + C(cx + 35 * k, cy - 16 * k, f1(3.5 * k), "fi") +
-    L(cx + 6 * k, cy + 6 * k, cx + 24 * k, cy + 6 * k, "thin") + L(cx + 24 * k, cy + 6 * k, cx + 30 * k, cy + 20 * k, "thin") + C(cx + 31 * k, cy + 23 * k, f1(3.5 * k), "fi");
+    P(`M${cx},${f1(cy - 44 * k)} C${f1(cx - 12 * k)},${f1(cy - 14 * k)} ${f1(cx + 12 * k)},${f1(cy + 14 * k)} ${cx},${f1(cy + 44 * k)}`, "", "on-s") +
+    P(`M${f1(cx - 40 * k)},${f1(cy - 12 * k)} Q${f1(cx - 26 * k)},${f1(cy - 30 * k)} ${f1(cx - 12 * k)},${f1(cy - 16 * k)}`, "", "on-s") +
+    P(`M${f1(cx - 38 * k)},${f1(cy + 16 * k)} Q${f1(cx - 22 * k)},${f1(cy)} ${f1(cx - 10 * k)},${f1(cy + 20 * k)}`, "", "on-s") +
+    L(cx + 8 * k, cy - 16 * k, cx + 32 * k, cy - 16 * k, "thin on-s") + C(cx + 35 * k, cy - 16 * k, f1(3.5 * k), "fi", "on-s") +
+    L(cx + 6 * k, cy + 6 * k, cx + 24 * k, cy + 6 * k, "thin on-s") + L(cx + 24 * k, cy + 6 * k, cx + 30 * k, cy + 20 * k, "thin on-s") + C(cx + 31 * k, cy + 23 * k, f1(3.5 * k), "fi", "on-s");
 }
 
 /* ---------- shared pictures ---------- */
 export const env = (x, y, w = 48, h = 32) => R(x, y, w, h, "fk", "", 4) + P(`M${x + 3},${y + 4} L${x + w / 2},${y + h * .55} L${x + w - 3},${y + 4}`);
 export const codeChip = (cx, cy, s, w) => R(cx - w / 2, cy - 13, w, 26, "ft", "thin", 6) + T(cx, cy + 5, s, { size: 13, max: w - 12 });
-export const tick = (x, y) => P(`M${x - 8},${y} L${x - 2},${y + 7} L${x + 9},${y - 8}`, "", "blue-s w3");
+// a tick, blue; on a coloured fill it takes "on-s", dark in both themes
+export const tick = (x, y, c = "blue-s") => P(`M${x - 8},${y} L${x - 2},${y + 7} L${x + 9},${y - 8}`, "", `${c} w3`);

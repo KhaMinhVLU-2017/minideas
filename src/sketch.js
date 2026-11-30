@@ -57,6 +57,7 @@ const css = t => `
 .sf.fy,.sf.fb,.sf.fm,.sf.fc,.sf.ft{fill:none}
 .thin{stroke-width:1.2}.w3{stroke-width:2.4}.dash{stroke-dasharray:5 6}.faint{opacity:.28}
 .grid{stroke:${t.ink2};stroke-width:1;opacity:.5}
+.on-s{stroke:${t.on}}.fi.on-s{fill:${t.on}}
 .blue-s{stroke:${t.blue}}.head.blue-s{fill:${t.blue}}.coral-s{stroke:${t.coral}}.head.coral-s{fill:${t.coral}}
 .sq{fill:${t.coral};fill-opacity:.2;stroke:${t.coral};stroke-width:1.4}`;
 

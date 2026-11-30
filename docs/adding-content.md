@@ -119,7 +119,7 @@ The helpers, from `src/draw.js`:
 | `pill(cx, cy, text, fill)` | a rounded label |
 | `fig(x, y, pose)` / `face(x, y, mood)` | a little person (`"walk"`, `"run"`, `"bike"`) / a face (`"up"`, `"down"`, `"flat"`) |
 
-Fills are coloured pencil: `fy` yellow, `fb` blue, `fm` mint, `fc` coral, `ft` a pale tint, `fk` plain paper, `fi` solid ink. Lines take `thin`, `w3` (thick), `dash`, `faint`, `blue-s` or `coral-s`. Labels take `b` (bold), `sm` (small), `mut` (grey), `blu`, `cor`, `on` (for text on a coloured fill) and `halo` (for text that sits on a line, so the line doesn't strike through it).
+Fills are coloured pencil: `fy` yellow, `fb` blue, `fm` mint, `fc` coral, `ft` a pale tint, `fk` plain paper, `fi` solid ink. Lines take `thin`, `w3` (thick), `dash`, `faint`, `blue-s`, `coral-s` or `on-s`: a line, tick or ink dot drawn on top of a coloured fill takes `on-s` (dark in both themes), or it disappears in dark mode, where ink is light (`tick(x, y, "on-s")`, `C(x, y, 3, "fi", "on-s")`). Labels take `b` (bold), `sm` (small), `mut` (grey), `blu`, `cor`, `on` (for text on a coloured fill) and `halo` (for text that sits on a line, so the line doesn't strike through it).
 
 What to draw, and the colours, characters and layouts the site reuses, are in [drawing-style.md](drawing-style.md).
 

@@ -48,7 +48,7 @@ export default {
   },
   sayOnce(lb) {
     const t = lb.clean;
-    const block = (x, y, fill) => R(x, y, 40, 30, fill, "thin", 4) + L(x + 7, y + 10, x + 33, y + 10, "thin") + L(x + 7, y + 20, x + 26, y + 20, "thin");
+    const block = (x, y, fill) => R(x, y, 40, 30, fill, "thin", 4) + L(x + 7, y + 10, x + 33, y + 10, "thin on-s") + L(x + 7, y + 20, x + 26, y + 20, "thin on-s");
     const bug = (x, y) => EL(x, y, 6, 8, "fi") + L(x - 10, y - 4, x + 10, y - 4, "thin") + L(x - 10, y + 3, x + 10, y + 3, "thin") + L(x - 4, y - 8, x - 7, y - 13, "thin") + L(x + 4, y - 8, x + 7, y - 13, "thin");
     const tick = (x, y) => P(`M${x - 7},${y} L${x - 2},${y + 6} L${x + 8},${y - 7}`, "", "blue-s w3");
     let s = L(160, 12, 160, 208, "dash thin faint");
@@ -73,8 +73,8 @@ export default {
     const t = lb.clean;
     const pins = [-10, 0, 10].map(d => L(56, 140 + d, 62, 140 + d, "thin") + L(98, 140 + d, 104, 140 + d, "thin") + L(80 + d, 116, 80 + d, 122, "thin") + L(80 + d, 158, 80 + d, 164, "thin")).join("");
     let s = L(160, 16, 160, 206, "dash thin faint") + editor(32, 16) + pins + R(62, 122, 36, 36, "fb", "", 6);
-    s += R(121, 3, 6, 4, "fk", "thin", 1) + C(124, 18, 11, "fy") + L(124, 18, 124, 11, "thin") + L(124, 18, 129, 21, "thin");
-    s += editor(192, 16) + person(240, 132, "fb") + C(284, 18, 11, "fm") + P("M279,18 L283,23 L290,13", "", "w3");
+    s += R(121, 3, 6, 4, "fk", "thin", 1) + C(124, 18, 11, "fy") + L(124, 18, 124, 11, "thin on-s") + L(124, 18, 129, 21, "thin on-s");
+    s += editor(192, 16) + person(240, 132, "fb") + C(284, 18, 11, "fm") + P("M279,18 L283,23 L290,13", "", "w3 on-s");
     return s + T(80, 146, "AI", { c: "on b" }) + T(80, 196, t.fast, { c: "b", max: 140 }) + T(240, 196, t.you, { c: "b blu", max: 150 });
   },
   littleCleaner(lb) {

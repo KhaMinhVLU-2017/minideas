@@ -8,9 +8,9 @@ const reqLine = (y, s) => R(10, y, 300, 24, "ft", "thin", 6) + T(20, y + 16, s, 
 // the antenna ends in a coral asterisk, a nod to the ✻ Claude Code shows in its terminal (not Anthropic's logo)
 const spark8 = (x, y, r) => [0, 45, 90, 135].map(d => { const c = Math.cos(d * Math.PI / 180) * r, n = Math.sin(d * Math.PI / 180) * r; return L(x - c, y - n, x + c, y + n, "coral-s w3"); }).join("");
 const bot = (x, y) => L(x, y - 18, x, y - 24) + spark8(x, y - 30, 6) + R(x - 22, y - 18, 44, 36, "fb", "", 10) +
-  C(x - 8, y - 3, 3, "fi") + C(x + 8, y - 3, 3, "fi") + L(x - 6, y + 8, x + 6, y + 8, "thin");
+  C(x - 8, y - 3, 3, "fi", "on-s") + C(x + 8, y - 3, 3, "fi", "on-s") + L(x - 6, y + 8, x + 6, y + 8, "thin on-s");
 // a small robot head, for "a call to Claude" inside a box
-const miniBot = (x, y) => R(x - 9, y - 7, 18, 15, "fb", "thin", 4) + C(x - 3.5, y, 1.6, "fi") + C(x + 3.5, y, 1.6, "fi") + L(x, y - 7, x, y - 11, "thin") + C(x, y - 12, 1.8, "fc");
+const miniBot = (x, y) => R(x - 9, y - 7, 18, 15, "fb", "thin", 4) + C(x - 3.5, y, 1.6, "fi", "on-s") + C(x + 3.5, y, 1.6, "fi", "on-s") + L(x, y - 7, x, y - 11, "thin on-s") + C(x, y - 12, 1.8, "fc");
 const ico = {
   search: (x, y) => C(x - 3, y - 3, 9, "ft") + L(x + 4, y + 4, x + 11, y + 11, "w3"),
   sheet: (x, y) => R(x - 14, y - 11, 28, 22, "fk", "thin", 3) + L(x - 14, y - 4, x + 14, y - 4, "thin") + L(x - 14, y + 3, x + 14, y + 3, "thin") + L(x - 4, y - 11, x - 4, y + 11, "thin"),
@@ -22,8 +22,8 @@ const ico = {
 const server = (x, y) => R(x - 9, y - 9, 18, 8, "fk", "thin", 2) + R(x - 9, y + 1, 18, 8, "fk", "thin", 2) + C(x - 4.5, y - 5, 1.4, "fi") + C(x - 4.5, y + 5, 1.4, "fi");
 // a person as head and shoulders: the user, a customer
 const person = (x, y) => C(x, y - 10, 7, "fk") + P(`M${x - 11},${y + 12} Q${x - 11},${y} ${x},${y} Q${x + 11},${y} ${x + 11},${y + 12} Z`, "fk");
-// a fishing hook: eye at (x, y), shank, bend, point and barb
-const fishHook = (x, y) => P(`M${x},${y + 3.5} V${y + 15} a6.5,6.5 0 0 1 -13,0 V${y + 8}`, "", "w3") + P(`M${x - 13},${y + 8} l3.5,4`, "", "w3") + C(x, y, 3.5, "fk", "w3");
+// a fishing hook: eye at (x, y), shank, bend, point and barb; c "on-s" on a coloured fill
+const fishHook = (x, y, c = "") => P(`M${x},${y + 3.5} V${y + 15} a6.5,6.5 0 0 1 -13,0 V${y + 8}`, "", `w3 ${c}`) + P(`M${x - 13},${y + 8} l3.5,4`, "", `w3 ${c}`) + C(x, y, 3.5, "fk", `w3 ${c}`);
 
 export default {
   /* Building with Claude: the API, MCP and skills chapters; running example, a small shop's support assistant */
@@ -178,7 +178,7 @@ export default {
       for (let j = 0; j < 4; j++) {
         const ly = y + 18 + j * 15, over = (j === 0 && i > 0) || (j === 3 && i < 3);
         if (over) s += R(x + 6, ly - 6, 72, 12, "fy", "", 3);
-        s += L(x + 10, ly, x + 74 - (j % 2) * 14, ly, "thin");
+        s += L(x + 10, ly, x + 74 - (j % 2) * 14, ly, over ? "thin on-s" : "thin");
       }
     });
     return s + T(216, 206, t.chunkCap, { c: "sm mut", max: 190 });
@@ -242,7 +242,7 @@ export default {
     for (let i = 0; i < 8; i++) {
       const y = 22 + i * 15, hl = i === 2 || i === 5;
       if (hl) s += R(196, y - 6, 104, 12, "fy", "", 3);
-      s += L(202, y, 294 - (i % 3) * 12, y, "thin");
+      s += L(202, y, 294 - (i % 3) * 12, y, hl ? "thin on-s" : "thin");
     }
     s += L(150, 60, 194, 52, "dash thin blue-s") + L(150, 108, 194, 97, "dash thin blue-s");
     return s + reqLine(152, '{type: "document", …, citations: {enabled: true}}') + T(160, 202, t.citeCap, { c: "sm mut", max: 300 });
@@ -352,7 +352,7 @@ export default {
     let s = R(14, 14, 196, 180, "fk", "", 8) + R(14, 14, 196, 28, "ft", "", 8) + T(24, 33, t.prTitle, { a: "start", c: "sm b", max: 180 });
     [["", 62], ["-", 86], ["+", 110], ["+", 134], ["", 158]].forEach(([k, y]) => {
       if (k) s += R(20, y - 12, 184, 20, k === "+" ? "fm" : "fc", "", 3) + T(28, y + 3, k, { c: "sm b on" });
-      s += L(42, y - 2, 180 - (y % 3) * 14, y - 2, "thin");
+      s += L(42, y - 2, 180 - (y % 3) * 14, y - 2, k ? "thin on-s" : "thin");
     });
     // the comment is Claude's: a speech bubble whose tail points up at the robot, and an arrow to the line it's about
     s += bot(270, 40) + R(218, 82, 92, 70, "fy", "", 10) + P("M252,86 L268,62 L278,86", "fy") + T(264, 117, t.comment, { c: "on", size: 12.5, max: 82 });
@@ -386,11 +386,11 @@ export default {
       const y = 42 + i * 14;
       if (i === 5) s += R(36, y - 7, 150, 13, "fc", "", 2) + T(41, y + 4, "−", { c: "sm b on", size: 11 });
       if (i === 6) s += R(36, y - 7, 150, 13, "fm", "", 2) + T(41, y + 4, "+", { c: "sm b on", size: 11 });
-      s += L(52, y, 176 - (i * 23 % 70), y, "thin");
+      s += L(52, y, 176 - (i * 23 % 70), y, [2, 3, 5, 6].includes(i) ? "thin on-s" : "thin");
     }
-    s += R(104, 160, 36, 18, "fm", "thin", 5) + tick(122, 168) + R(146, 160, 36, 18, "fc", "thin", 5) + L(159, 164, 169, 174, "w3") + L(169, 164, 159, 174, "w3");
+    s += R(104, 160, 36, 18, "fm", "thin", 5) + tick(122, 168, "on-s") + R(146, 160, 36, 18, "fc", "thin", 5) + L(159, 164, 169, 174, "w3 on-s") + L(169, 164, 159, 174, "w3 on-s");
     s += L(192, 28, 192, 184, "thin") + spark(206, 42, 6) + T(216, 47, "Claude Code", { a: "start", c: "sm b", size: 12 });
-    s += R(198, 60, 108, 52, "fb", "", 8) + [74, 86, 98].map((y, i) => L(206, y, 296 - i * 16, y, "thin")).join("");
+    s += R(198, 60, 108, 52, "fb", "", 8) + [74, 86, 98].map((y, i) => L(206, y, 296 - i * 16, y, "thin on-s")).join("");
     s += R(198, 122, 108, 56, "fk", "thin", 6) + T(206, 140, "@cart.js#3-4", { a: "start", c: "sm b blu", size: 11.5, max: 94 }) + T(206, 160, t.vsAsk, { a: "start", size: 12, max: 94 });
     return s + T(160, 206, t.vsCap, { c: "sm mut", max: 300 });
   },
@@ -445,12 +445,12 @@ export default {
     s += T(160, 52, "diff", { c: "sm b", size: 12 }) + A(142, 60, 178, 60, "w3");
     // right: the diff alone, and what the reviewer finds in it
     s += card(180, "fb", t.reviewer) + R(214, 36, 36, 38, "fk", "thin", 4);
-    for (let i = 0; i < 4; i++) s += (i === 1 ? R(218, 43 + i * 8, 28, 6, "fc", "", 1) : i === 2 ? R(218, 43 + i * 8, 28, 6, "fm", "", 1) : "") + L(221, 46 + i * 8, 243 - (i % 2) * 6, 46 + i * 8, "thin");
+    for (let i = 0; i < 4; i++) s += (i === 1 ? R(218, 43 + i * 8, 28, 6, "fc", "", 1) : i === 2 ? R(218, 43 + i * 8, 28, 6, "fm", "", 1) : "") + L(221, 46 + i * 8, 243 - (i % 2) * 6, 46 + i * 8, i === 1 || i === 2 ? "thin on-s" : "thin");
     s += ico.search(276, 54) + R(188, 82, 116, 32, "fc", "", 10) + T(246, 99, t.found, { c: "on b", size: 11.5, max: 108, lh: 1.15 });
     s += T(74, 131, t.whole, { c: "sm mut", max: 140 }) + T(246, 131, t.onlyDiff, { c: "sm mut", max: 140 });
     // the cost
     const clock = y => C(26, y, 8, "fk", "thin") + L(26, y, 26, y - 5, "thin") + L(26, y, 30, y + 2, "thin");
-    const note = y => R(19, y - 9, 14, 18, "fy", "thin", 2) + L(22, y - 3, 30, y - 3, "thin") + L(22, y + 2, 28, y + 2, "thin");
+    const note = y => R(19, y - 9, 14, 18, "fy", "thin", 2) + L(22, y - 3, 30, y - 3, "thin on-s") + L(22, y + 2, 28, y + 2, "thin on-s");
     s += L(14, 148, 306, 148, "dash thin faint") + T(160, 152, t.costL, { c: "b cor halo", size: 13.5 });
     s += clock(168) + T(42, 172, t.costs[0], { a: "start", size: 13, max: 264 }) + note(190) + T(42, 194, t.costs[1], { a: "start", size: 13, max: 264 });
     return s + T(160, 214, t.freshCap, { c: "sm b", max: 300 });
@@ -467,7 +467,7 @@ export default {
   },
   ccPipe(lb) {
     const t = lb.agent;
-    const doc = (x, y, fill) => R(x, y, 44, 54, fill, "thin", 4) + [0, 1, 2, 3].map(i => L(x + 8, y + 13 + i * 10, x + 36 - (i % 2) * 10, y + 13 + i * 10, "thin")).join("");
+    const doc = (x, y, fill) => R(x, y, 44, 54, fill, "thin", 4) + [0, 1, 2, 3].map(i => L(x + 8, y + 13 + i * 10, x + 36 - (i % 2) * 10, y + 13 + i * 10, fill === "fk" ? "thin" : "thin on-s")).join("");
     let s = R(8, 8, 304, 40, "fk", "", 8) + T(20, 33, `$ git diff main | claude -p "${t.pPrompt}" > report.txt`, { a: "start", size: 12, max: 284 });
     s += doc(20, 64, "fk") + T(42, 134, t.pIn, { c: "sm mut", max: 80 }) + A(68, 91, 102, 91, "thin");
     s += R(106, 70, 108, 42, "fb", "", 10) + T(160, 96, "claude -p", { c: "on b", size: 14 }) + A(218, 91, 252, 91, "thin");
@@ -532,7 +532,7 @@ export default {
     const scenes = [
       y => ask(y) + L(86, y, 96, y, "thin dash faint") + chip(100, y, 62, "release", "fk", "dash thin") + T(166, y - 10, "zz", { a: "start", c: "sm b mut", size: 11 }),
       y => ask(y) + chip(92, y, 36, "release", "fk", "thin") + chip(132, y, 38, "review", "fc") + P(`M84,${y - 6} Q118,${y - 30} 146,${y - 13}`, "", "thin coral-s") + head(148, y - 12, .6, "coral-s", 7),
-      y => [0, 1, 2].map(i => R(14 + i * 52, y - 12, 44, 24, ["fm", "fc", "fk"][i], i === 2 ? "dash thin" : "thin", 6) + T(26 + i * 52, y + 4, String(i + 1), { c: `b ${i < 2 ? "on" : "mut"}`, size: 12 })).join("") + tick(46, y) + L(94, y - 4, 102, y + 4, "w3") + L(102, y - 4, 94, y + 4, "w3"),
+      y => [0, 1, 2].map(i => R(14 + i * 52, y - 12, 44, 24, ["fm", "fc", "fk"][i], i === 2 ? "dash thin" : "thin", 6) + T(26 + i * 52, y + 4, String(i + 1), { c: `b ${i < 2 ? "on" : "mut"}`, size: 12 })).join("") + tick(46, y, "on-s") + L(94, y - 4, 102, y + 4, "w3 on-s") + L(102, y - 4, 94, y + 4, "w3 on-s"),
     ];
     const fs = f1(Math.min(12.5, ...t.fixes.map(([, fix]) => 92 / (fix.length * .48))));
     let s = "";
@@ -559,10 +559,10 @@ export default {
   skillWhich(lb) {
     const t = lb.skill;
     const icons = [
-      (x, y) => R(x - 11, y - 14, 22, 28, "fy", "thin", 3) + C(x, y - 14, 3.5, "fc", "thin") + [0, 1, 2].map(i => L(x - 6, y - 5 + i * 7, x + 6 - (i % 2) * 4, y - 5 + i * 7, "thin")).join(""),
+      (x, y) => R(x - 11, y - 14, 22, 28, "fy", "thin", 3) + C(x, y - 14, 3.5, "fc", "thin") + [0, 1, 2].map(i => L(x - 6, y - 5 + i * 7, x + 6 - (i % 2) * 4, y - 5 + i * 7, "thin on-s")).join(""),
       (x, y) => P(`M${x - 15},${y - 9} q7,-4 15,0 q8,-4 15,0 v20 q-7,-4 -15,0 q-8,-4 -15,0 Z`, "fk", "thin") + L(x, y - 9, x, y + 11, "thin") + [0, 1].map(i => L(x - 11, y - 3 + i * 6, x - 4, y - 4 + i * 6, "thin") + L(x + 4, y - 4 + i * 6, x + 11, y - 3 + i * 6, "thin")).join(""),
-      (x, y) => fishHook(x + 6, y - 13),
-      (x, y) => L(x, y - 8, x, y - 13) + spark8(x, y - 17, 4) + R(x - 15, y - 8, 30, 24, "fk", "", 7) + C(x - 6, y + 2, 2.2, "fi") + C(x + 6, y + 2, 2.2, "fi") + L(x - 4, y + 9, x + 4, y + 9, "thin"),
+      (x, y) => fishHook(x + 6, y - 13, "on-s"),
+      (x, y) => L(x, y - 8, x, y - 13, "on-s") + spark8(x, y - 17, 4) + R(x - 15, y - 8, 30, 24, "fk", "", 7) + C(x - 6, y + 2, 2.2, "fi") + C(x + 6, y + 2, 2.2, "fi") + L(x - 4, y + 9, x + 4, y + 9, "thin"),
     ];
     let s = "";
     [[14, 12], [166, 12], [14, 106], [166, 106]].forEach(([x, y], i) => s += R(x, y, 140, 84, ["fk", "fy", "fc", "fb"][i], i ? "" : "thin", 10) + icons[i](x + 26, y + 42) +
@@ -604,7 +604,7 @@ export default {
     const t = lb.agent;
     const icon = [
       (x, y) => R(x - 6, y - 8, 12, 16, "fk", "thin", 2) + L(x - 3, y - 3, x + 3, y - 3, "thin") + L(x - 3, y + 1, x + 3, y + 1, "thin") + L(x - 3, y + 5, x + 1, y + 5, "thin"),
-      (x, y) => R(x - 9, y - 7, 18, 15, "fb", "thin", 3) + P(`M${x - 4},${y - 3} l4,3 l-4,3`, "", "thin"),
+      (x, y) => R(x - 9, y - 7, 18, 15, "fb", "thin", 3) + P(`M${x - 4},${y - 3} l4,3 l-4,3`, "", "thin on-s"),
       (x, y) => P(`M${x - 7},${y + 6} L${x + 4},${y - 5} L${x + 8},${y - 1} L${x - 3},${y + 10} Z`, "fy", "thin") + P(`M${x - 7},${y + 6} L${x - 9},${y + 12} L${x - 3},${y + 10}`, "fk", "thin"),
     ];
     let s = R(10, 10, 240, 166, "fk", "", 10) + R(10, 10, 240, 24, "ft", "", 10) + L(10, 34, 250, 34, "thin");
@@ -615,7 +615,7 @@ export default {
       s += icon[[0, 1, 2, 1][i]](30, y - 4) + T(46, y + 1, act, { a: "start", size: 13, max: 110 });
       if (res) { const w = pillW(res, 12) - 4; s += pill(238 - w / 2, y - 4, res, i === 1 ? "fc" : "fm", { on: true, size: 12, w, h: 20 }); }
     });
-    s += bot(286, 62) + C(286, 124, 17, "fm") + tick(286, 124);
+    s += bot(286, 62) + C(286, 124, 17, "fm") + tick(286, 124, "on-s");
     return s + T(286, 156, t.done, { c: "sm b blu", max: 64 }) + T(160, 202, t.termCap, { c: "sm mut", max: 300 });
   },
   agRewind(lb) {
@@ -679,7 +679,7 @@ export default {
     s += sheet(24, 22, 86, 62, -3, t.desk[0]) + sheet(116, 24, 84, 62, 2.5, t.desk[1]) + sheet(26, 98, 86, 62, 2, t.desk[2]) + sheet(118, 96, 82, 62, -2, t.desk[3]);
     s += `<g transform="rotate(16 214 156)">` + R(188, 128, 52, 38, "fk", "coral-s dash", 4) + "</g>";
     s += A(220, 74, 238, 74, "thin") + R(242, 36, 66, 76, "fy", "", 6) + T(275, 58, t.summary, { c: "on b", size: 13, max: 58 });
-    s += [72, 84, 96].map((y, i) => L(252, y, 298 - i * 10, y, "thin")).join("");
+    s += [72, 84, 96].map((y, i) => L(252, y, 298 - i * 10, y, "thin on-s")).join("");
     return s + T(160, 192, t.deskCap, { c: "sm b", max: 300 }) + T(160, 210, t.full, { c: "sm mut", max: 300 });
   },
   agRules(lb) {

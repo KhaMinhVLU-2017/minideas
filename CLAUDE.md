@@ -81,7 +81,7 @@ What a drawing shows and the site's visual vocabulary (colours that mean somethi
 - Labels that sit on top of lines or dashed outlines need the `halo` class, or the line looks like a strikethrough.
 - `pill()` turns narrow boxes into circles. For word chips, use `R(..., 6)` plus `T`, and allow about 0.52 em per character (Vietnamese diacritics included) so text clears the edges.
 - resvg (share images) handles `<g transform="rotate(…)">`, e.g. for a tilted stamp.
-- Text on pastel fills needs the `on` class (dark in both themes). Every color is a token in `style.css`, with light and dark values (the sketches' shape colours are copied into `sketch.js`).
+- Text on pastel fills needs the `on` class (dark in both themes), and so do marks: a line, tick, cross or ink dot drawn on a coloured fill takes `on-s`, or it vanishes in the dark theme, where ink is light (the robot's face, a hook on a coral card, lines on a yellow note). Every color is a token in `style.css`, with light and dark values (the sketches' shape colours are copied into `sketch.js`).
 - Patrick Hand has no ← → glyphs. Browsers fall back per character, but resvg switches the whole label to another font, so `og.js` swaps arrows for ASCII. If you add other special characters to labels, check them against the font's cmap with fontTools.
 - Fonts must cover Vietnamese: Bricolage Grotesque (display), Lexend (body), Patrick Hand (drawings). The TTFs in `src/fonts/` are only for resvg; pages load the fonts from Google Fonts.
 
