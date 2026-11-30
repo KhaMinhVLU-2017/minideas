@@ -18,17 +18,34 @@ const ico = {
   mail: (x, y) => env(x - 14, y - 10, 28, 20),
   cal: (x, y) => R(x - 12, y - 11, 24, 22, "fk", "thin", 3) + R(x - 12, y - 11, 24, 7, "fc", "thin", 3) + [[-5, 3], [1, 3], [7, 3], [-5, 8]].map(([dx, dy]) => C(x + dx, y + dy, 1.5, "fi")).join(""),
 };
+// a server: two stacked units, each with a status light
+const server = (x, y) => R(x - 9, y - 9, 18, 8, "fk", "thin", 2) + R(x - 9, y + 1, 18, 8, "fk", "thin", 2) + C(x - 4.5, y - 5, 1.4, "fi") + C(x - 4.5, y + 5, 1.4, "fi");
+// a person as head and shoulders: the user, a customer
+const person = (x, y) => C(x, y - 10, 7, "fk") + P(`M${x - 11},${y + 12} Q${x - 11},${y} ${x},${y} Q${x + 11},${y} ${x + 11},${y + 12} Z`, "fk");
 // a fishing hook: eye at (x, y), shank, bend, point and barb
 const fishHook = (x, y) => P(`M${x},${y + 3.5} V${y + 15} a6.5,6.5 0 0 1 -13,0 V${y + 8}`, "", "w3") + P(`M${x - 13},${y + 8} l3.5,4`, "", "w3") + C(x, y, 3.5, "fk", "w3");
 
 export default {
   /* Building with Claude: the API, MCP and skills chapters; running example, a small shop's support assistant */
+  apiWhy(lb) {
+    const t = lb.api;
+    // two ways to the same Claude: you, through Anthropic's apps; a customer, through the shop's own code and the API
+    let s = T(16, 24, t.whyYou, { a: "start", c: "sm b mut", max: 190 }) + T(16, 128, t.whyApp, { a: "start", c: "sm b mut", max: 190 });
+    s += person(36, 68) + A(52, 70, 72, 70, "thin") + R(76, 48, 136, 42, "ft", "", 10) + T(144, 73, t.apps, { size: 12.5, max: 118 });
+    s += L(12, 108, 212, 108, "dash thin faint");
+    s += person(36, 172) + A(52, 174, 72, 174, "thin") + R(76, 152, 136, 42, "fy", "", 10) + server(91, 173) + T(158, 177, t.server, { c: "on", size: 12.5, max: 96 });
+    s += A(216, 72, 248, 98, "thin") + A(216, 172, 248, 134, "thin") + T(246, 172, "API", { c: "b blu", size: 13 });
+    return s + bot(272, 116);
+  },
   apiRequest(lb) {
     const t = lb.api;
-    let s = T(104, 14, t.request, { c: "sm b", max: 170 }) + R(14, 22, 180, 116, "fk", "", 8);
-    ["model: …", "max_tokens: 1024", "messages:", `  user: “${t.ask}”`].forEach((l, i) => s += T(26, 48 + i * 24, l, { a: "start", size: 13, max: 162 }));
-    s += A(198, 80, 236, 80, "thin") + bot(266, 84) + A(262, 106, 250, 146, "thin");
-    s += T(16, 176, t.reply, { a: "start", c: "sm b", max: 74 }) + R(96, 152, 210, 40, "fb", "", 12) + T(108, 177, `“${t.answer}”`, { a: "start", c: "on", size: 13, max: 188 });
+    // the request your server sends, the conversation line highlighted; Claude's reply drops straight below
+    let s = R(10, 10, 200, 146, "fk", "", 10) + R(10, 10, 200, 26, "ft", "", 10) + L(10, 36, 210, 36, "thin");
+    s += server(28, 23) + T(44, 28, t.request, { a: "start", c: "sm b mut", size: 12, max: 156 });
+    ["model: …", "max_tokens: 1024", "messages:"].forEach((l, i) => s += T(24, 60 + i * 24, l, { a: "start", size: 13, max: 176 }));
+    s += R(18, 118, 184, 28, "fy", "", 6) + T(30, 137, `user: “${t.ask}”`, { a: "start", c: "on", size: 13, max: 164 });
+    s += A(214, 84, 244, 84, "thin") + T(229, 76, "API", { c: "sm b blu", size: 11 }) + bot(272, 84) + A(272, 108, 272, 160, "thin");
+    s += T(16, 192, t.reply, { a: "start", c: "sm b", max: 84 }) + R(104, 166, 206, 42, "fb", "", 12) + T(207, 192, `“${t.answer}”`, { c: "on", size: 13.5, max: 188 });
     return s;
   },
   apiMemory(lb) {
@@ -46,11 +63,11 @@ export default {
   },
   apiSystem(lb) {
     const t = lb.api;
-    let s = T(16, 20, t.sysLabel, { a: "start", c: "sm b", max: 200 }) + R(14, 28, 292, 58, "fy", "", 8) + T(26, 57, t.sys, { a: "start", c: "on", size: 12.5, max: 272 });
-    s += R(14, 100, 292, 86, "fk", "", 8) + A(160, 88, 160, 104, "thin");
-    s += R(26, 112, 170, 26, "fb", "", 10) + T(38, 130, t.u1, { a: "start", c: "on", size: 12.5, max: 150 });
-    s += R(124, 148, 170, 26, "fm", "", 10) + T(136, 166, t.a1, { a: "start", c: "on", size: 12.5, max: 150 });
-    return s + T(160, 206, t.sysCap, { c: "sm mut", max: 300 });
+    let s = T(16, 20, t.sysLabel, { a: "start", c: "sm b", max: 200 }) + R(14, 28, 292, 66, "fy", "", 8) + T(26, 65, t.sys, { a: "start", c: "on", size: 12.5, max: 272 });
+    s += R(14, 108, 292, 82, "fk", "", 8) + A(160, 96, 160, 112, "thin");
+    s += R(26, 118, 190, 26, "fb", "", 10) + T(38, 136, t.u1, { a: "start", c: "on", size: 12.5, max: 170 });
+    s += R(84, 154, 210, 26, "fm", "", 10) + T(96, 172, t.a1, { a: "start", c: "on", size: 12.5, max: 190 });
+    return s + T(160, 210, t.sysCap, { c: "sm mut", max: 300 });
   },
   apiTemp(lb) {
     const t = lb.api;
@@ -276,10 +293,10 @@ export default {
   },
   mcpClientServer(lb) {
     const t = lb.mcp;
-    let s = T(160, 26, t.csCap, { c: "sm b", max: 300 }) + bot(36, 96) + T(36, 136, "Claude", { c: "sm b" }) + A(62, 92, 86, 92, "thin");
-    s += R(90, 64, 100, 58, "fb", "", 10) + T(140, 88, t.app, { c: "on b", size: 13, max: 90 }) + T(140, 108, "MCP client", { c: "on", size: 12 });
-    s += A(194, 92, 212, 92, "thin") + R(216, 64, 90, 58, "fy", "", 10) + T(261, 88, "MCP server", { c: "on b", size: 13, max: 80 }) + T(261, 108, t.wraps, { c: "on", size: 12, max: 80 });
-    return s + L(261, 124, 261, 148, "thin") + ico.sheet(261, 162) + T(261, 194, t.orders, { c: "sm mut", max: 110 });
+    let s = T(160, 26, t.csCap, { c: "sm b", max: 300 }) + bot(36, 96) + T(36, 136, "Claude", { c: "sm b" }) + A(62, 92, 82, 92, "thin");
+    s += R(86, 64, 96, 58, "fb", "", 10) + T(134, 88, t.app, { c: "on b", size: 13, max: 86 }) + T(134, 108, "MCP client", { c: "on", size: 12 });
+    s += A(186, 92, 202, 92, "thin") + R(206, 64, 104, 58, "fy", "", 10) + T(258, 88, "MCP server", { c: "on b", size: 13, max: 90 }) + T(258, 108, t.wraps, { c: "on", size: 12, max: 90 });
+    return s + L(258, 124, 258, 148, "thin") + ico.sheet(258, 162) + T(258, 194, t.orders, { c: "sm mut", max: 110 });
   },
   mcpBuild(lb) {
     const t = lb.mcp, sz = 11.5, cw = 5.9; // code font size, and its width per character
@@ -556,13 +573,13 @@ export default {
     const t = lb[ns];
     // the question in plain words that the tool call starts from (the user's message), if there is one
     let s = t.ask ? C(14, 58, 6, "fy") + P("M5,76 Q5,66 14,66 Q23,66 23,76 Z", "fy") +
-      R(16, 4, 66, 40, "fy", "", 10) + P("M24,44 l-6,8 l14,-8", "fy") + T(49, 24, t.ask, { c: "on", size: 11, max: 58, lh: 1.15 }) + A(18, 80, 26, 90, "thin", 6) : "";
+      R(8, 4, 84, 40, "fy", "", 10) + P("M24,44 l-6,8 l14,-8", "fy") + T(50, 24, t.ask, { c: "on", size: 11.5, max: 74, lh: 1.15 }) + A(18, 80, 26, 90, "thin", 6) : "";
     // the point of the card, in the middle of the loop
     if (t.center) s += T(158, 118, t.center, { c: "sm b mut", size: 12.5, max: 120, lh: 1.25 });
-    s += bot(42, 112) + codeChip(172, 40, t.call, 176) + T(172, 72, t.request, { c: "sm mut", max: 176 });
-    s += R(236, 98, 72, 54, "fk", "", 10) + T(272, 125, t.app, { size: 13, max: 64 });
+    s += bot(42, 112) + codeChip(192, 40, t.call, 176) + T(186, 72, t.request, { c: "sm mut", max: 160 });
+    s += R(226, 98, 86, 54, "fk", "", 10) + T(269, 125, t.app, { size: 13, max: 74 });
     s += R(84, 156, 152, 30, "fm", "thin", 6) + T(160, 176, t.result, { c: "on", size: 13, max: 140 }) + T(160, 206, t.back, { c: "sm mut", max: 200 });
-    return s + A(62, 88, 84, 60, "thin") + A(252, 56, 268, 94, "thin") + A(262, 154, 240, 168, "thin") + A(80, 168, 58, 138, "thin");
+    return s + A(62, 88, 100, 58, "thin") + A(276, 56, 290, 94, "thin") + A(258, 154, 240, 168, "thin") + A(80, 168, 58, 138, "thin");
   },
   agLoop(lb, ns = "agent") {
     const t = lb[ns];
@@ -621,11 +638,25 @@ export default {
   },
   agPlugin(lb) {
     const t = lb.agent;
-    const person = (x, y) => C(x, y - 10, 7, "fk") + P(`M${x - 11},${y + 12} Q${x - 11},${y} ${x},${y} Q${x + 11},${y} ${x + 11},${y + 12} Z`, "fk");
     let s = T(90, 22, t.plugin, { c: "b", max: 140 }) + R(16, 32, 148, 140, "fy", "", 10);
     t.parts.forEach((p, i) => s += R(28, 44 + i * 31, 124, 25, "fk", "thin", 6) + T(90, 61 + i * 31, p, { size: 13, max: 112 }));
     [48, 102, 156].forEach(y => s += A(168, 102, 226, y, "thin") + person(246, y) + R(268, y - 10, 18, 22, "fy", "thin", 3));
     return s + T(160, 204, t.pluginCap, { c: "sm mut", max: 300 });
+  },
+  mcpReach(lb) {
+    const t = lb.mcp;
+    // Claude inside your project, with its files and terminal; the services outside are dashed, with no way across
+    const file = (x, y) => R(x - 11, y - 14, 22, 28, "fk", "thin", 3) + L(x - 6, y - 6, x + 6, y - 6, "thin") + L(x - 6, y, x + 6, y, "thin") + L(x - 6, y + 6, x + 2, y + 6, "thin");
+    const term = (x, y) => R(x - 16, y - 12, 32, 24, "fk", "thin", 4) + P(`M${x - 10},${y - 4} l5,4 l-5,4`, "", "thin") + L(x - 1, y + 5, x + 7, y + 5, "thin");
+    let s = T(86, 24, t.project, { c: "sm b mut", max: 140 }) + R(12, 32, 148, 154, "ft", "", 12) + bot(86, 78);
+    s += L(74, 98, 56, 122, "thin") + L(98, 98, 116, 122, "thin") + file(50, 140) + term(122, 140);
+    s += T(50, 174, t.files, { c: "sm", max: 64 }) + T(122, 174, t.terminal, { c: "sm", max: 64 });
+    t.outside.forEach((o, i) => {
+      const y = 58 + i * 50;
+      s += L(171, y - 5, 181, y + 5, "coral-s w3") + L(181, y - 5, 171, y + 5, "coral-s w3");
+      s += R(192, y - 17, 118, 34, "", "dash thin", 8) + T(251, y + 5, o, { size: 13, max: 94 });
+    });
+    return s + T(160, 208, t.reachCap, { c: "sm mut", max: 300 });
   },
   agPlug(lb) {
     const t = lb.agent, ys = [52, 98, 144], svc = ["mail", "cal", "sheet"];

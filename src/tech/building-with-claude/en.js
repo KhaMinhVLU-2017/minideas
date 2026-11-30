@@ -17,6 +17,7 @@ export default {
 
   ideas: {
     "claude-api-basics": { title: "Talking to Claude from code", gist: "Your code sends a list of messages and gets the next one back. Everything else is settings.", panels: [
+      ["Claude inside your own app", "So far you’ve talked to Claude yourself, in Claude Code or the Claude app. The Claude API lets your own software do the talking. Picture a small shop that wants a support assistant on its website: a customer asks a question, the shop’s server sends it to Claude and passes the reply back. The rest of this chapter uses that assistant as its example."],
       ["A request is a list of messages", "A request names the model, caps the length of the reply and carries the conversation so far as a list of messages; Claude returns the next message. It also carries your API key, so send it from your server, never from a visitor’s browser."],
       ["The API is stateless", "Claude keeps nothing between requests. To continue a conversation, your code sends every earlier message again, plus the new one. It’s the “one long document” from “[How a chatbot writes](how-chatbots-write)”, and here your code holds it."],
       ["The system prompt sets the role", "A system prompt sits outside the conversation and shapes every reply: who Claude is here, who it’s talking to and what the rules are. For the shop’s assistant: be brief, and never promise a refund, pass those to a person."],
@@ -56,6 +57,7 @@ export default {
       ["Agents: when nobody knows the steps", "When the route can’t be planned, give Claude tools and a goal and let it choose each step, as in the tool loop. That’s an agent: flexible, but slower, costlier and harder to predict. Start with a workflow and reach for an agent only when you need one."],
     ]},
     "mcp-basics": { title: "MCP: one plug for every tool", gist: "Wrap a service once as an MCP server, and any AI app can use its tools.", panels: [
+      ["Claude only reaches what it’s connected to", "In Claude Code, Claude can read your files and run commands in your terminal. But your open pull requests on GitHub, your team’s notes in Notion and the shop’s orders live elsewhere, out of its reach. Each action Claude can take, like reading a file or looking up an order, is called a tool. MCP is how you give Claude tools for those other services."],
       ["Why a shared standard", "Without one, every AI app writes its own tools for every service, with their schemas and the code behind them. MCP, the Model Context Protocol, is an open standard that works like USB-C: a service is wrapped once, and any app that supports MCP can plug in."],
       ["Clients and servers", "An MCP server wraps a service, like the shop’s order system, and offers its tools. The app, Claude Code for example, runs an MCP client that connects to the server and forwards Claude’s requests to use those tools."],
       ["Add an MCP server", "Run `claude mcp add` with a name and the server’s URL, as shown, or a local server’s start command. It’s only for you by default; `--scope project` saves it to `.mcp.json` for the team. `/mcp` shows status and handles sign-in. Add only servers you trust. Details on the [MCP page](https://code.claude.com/docs/en/mcp)."],
@@ -116,7 +118,11 @@ export default {
   art: {
     api: {
       streamNext: "Arrives Fri…",
-      request: "your request",
+      whyYou: "you talk to Claude",
+      whyApp: "your app talks to Claude",
+      apps: "Claude Code,\nthe Claude app",
+      server: "the shop’s server\n(your code)",
+      request: "request from your server",
       ask: "Where is my order?",
       reply: "reply:",
       answer: "Which order number is it?",
@@ -270,6 +276,11 @@ export default {
       back: "the result goes back in",
     },
     mcp: {
+      project: "your project",
+      files: "files",
+      terminal: "terminal",
+      outside: ["GitHub", "Notion", "the shop’s orders"],
+      reachCap: "outside your project, Claude can’t reach",
       promptRet: "Turn {document} into a report…",
       serverHead: "MCP server: shop",
       panel: "status and sign-in",

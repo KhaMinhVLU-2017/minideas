@@ -17,6 +17,7 @@ export default {
 
   ideas: {
     "claude-api-basics": { title: "Gọi Claude từ code", gist: "Code của bạn gửi đi một danh sách messages và nhận về message tiếp theo. Phần còn lại chỉ là thiết lập.", panels: [
+      ["Đưa Claude vào ứng dụng của bạn", "Đến giờ, bạn tự trò chuyện với Claude, trong Claude Code hay ứng dụng Claude. Claude API cho phép chính phần mềm của bạn làm việc đó. Hãy hình dung một cửa hàng nhỏ muốn có trợ lý hỗ trợ khách trên website: khách đặt câu hỏi, máy chủ của cửa hàng gửi câu hỏi cho Claude rồi chuyển câu trả lời lại cho khách. Các bài còn lại của chương này đều lấy trợ lý đó làm ví dụ."],
       ["Mỗi yêu cầu là một danh sách messages", "Mỗi yêu cầu nêu tên mô hình, giới hạn độ dài câu trả lời và mang theo lịch sử hội thoại dưới dạng danh sách messages; Claude trả về message tiếp theo. Yêu cầu còn kèm API key, nên hãy gửi từ máy chủ của bạn, đừng bao giờ từ trình duyệt của khách."],
       ["API không lưu trạng thái (stateless)", "Claude không giữ lại gì giữa các yêu cầu. Muốn nói tiếp, code của bạn phải gửi lại mọi message cũ, kèm message mới. Đó chính là “văn bản dài” trong bài “[Chatbot tạo ra câu trả lời thế nào](how-chatbots-write)”, chỉ là lần này code của bạn giữ nó."],
       ["System prompt đặt vai trò", "System prompt (lời nhắc hệ thống) nằm ngoài hội thoại và định hướng mọi câu trả lời: ở đây Claude là ai, đang nói chuyện với ai, và có những quy tắc gì. Với trợ lý của cửa hàng: trả lời ngắn gọn, và không bao giờ hứa hoàn tiền, chuyển những yêu cầu đó cho nhân viên."],
@@ -56,6 +57,7 @@ export default {
       ["Agent: khi không ai biết trước các bước", "Khi không thể vạch sẵn đường đi, hãy đưa cho Claude tools và một mục tiêu, để nó tự chọn từng bước như trong vòng lặp tool. Đó là agent: linh hoạt, nhưng chậm hơn, tốn hơn và khó đoán hơn. Hãy bắt đầu bằng quy trình, và chỉ dùng agent khi thật sự cần."],
     ]},
     "mcp-basics": { title: "MCP: một chuẩn cắm cho mọi tool", gist: "Đóng gói một dịch vụ thành MCP server một lần, và ứng dụng AI nào cũng dùng được tools của nó.", panels: [
+      ["Claude chỉ với tới những gì được kết nối", "Trong Claude Code, Claude đọc được các files của bạn và chạy lệnh trong terminal. Nhưng các pull requests (PR) đang mở trên GitHub, ghi chú của nhóm trong Notion hay đơn hàng của cửa hàng thì nằm ở nơi khác, ngoài tầm với của nó. Mỗi hành động Claude làm được, như đọc một file hay tra một đơn hàng, được gọi là một tool. MCP là cách trao cho Claude tools để làm việc với những dịch vụ đó."],
       ["Vì sao cần một chuẩn chung", "Nếu không có chuẩn chung, ứng dụng AI nào cũng phải tự viết tools cho từng dịch vụ, kèm schema và code phía sau. MCP (Model Context Protocol) là một chuẩn mở hoạt động như cổng USB-C: mỗi dịch vụ chỉ cần đóng gói một lần, và ứng dụng nào hỗ trợ MCP cũng cắm vào được."],
       ["Client và server", "MCP server đóng gói một dịch vụ, như hệ thống đơn hàng của cửa hàng, và cung cấp các tools của nó. Ứng dụng, chẳng hạn Claude Code, chạy một MCP client kết nối với server và chuyển các yêu cầu dùng tool của Claude sang đó."],
       ["Thêm một MCP server", "Gõ `claude mcp add` kèm tên và URL của server, như trong hình, hoặc kèm lệnh khởi động một server chạy trên máy. Mặc định chỉ mình bạn dùng; `--scope project` lưu vào `.mcp.json` cho cả nhóm. `/mcp` cho xem trạng thái và đăng nhập. Chỉ thêm server bạn tin tưởng. Chi tiết ở [trang MCP](https://code.claude.com/docs/en/mcp)."],
@@ -116,7 +118,11 @@ export default {
   art: {
     api: {
       streamNext: "Dự kiến T6…",
-      request: "yêu cầu gửi đi",
+      whyYou: "bạn trò chuyện với Claude",
+      whyApp: "ứng dụng của bạn gọi Claude",
+      apps: "Claude Code,\nứng dụng Claude",
+      server: "máy chủ cửa hàng\n(code của bạn)",
+      request: "yêu cầu từ máy chủ của bạn",
       ask: "Đơn của tôi đâu rồi?",
       reply: "trả lời:",
       answer: "Mã đơn hàng của bạn là gì ạ?",
@@ -125,7 +131,7 @@ export default {
       ai: "Claude",
       memCap: "mỗi yêu cầu mang theo cả lịch sử hội thoại",
       sysLabel: "system prompt",
-      sys: "Bạn hỗ trợ khách của một cửa hàng nhỏ. Trả lời ngắn gọn.\nKhông hứa hoàn tiền: chuyển cho nhân viên.",
+      sys: "Bạn hỗ trợ khách của một cửa hàng nhỏ.\nTrả lời ngắn gọn.\nKhông hứa hoàn tiền: chuyển cho nhân viên.",
       u1: "Tôi được hoàn tiền không?",
       a1: "Mình chuyển bạn cho nhân viên nhé.",
       sysCap: "định hướng mọi câu trả lời trong hội thoại",
@@ -262,7 +268,7 @@ export default {
     },
     mcpuse: {
       center: "Claude chỉ chọn\ntool, MCP server\nmới chạy",
-      ask: "PR nào đang mở\ngiao cho tôi?",
+      ask: "PR đang mở\ncủa tôi?",
       call: "github · list_pull_requests",
       request: "Claude chọn tool của server",
       app: "GitHub\nMCP server",
@@ -270,14 +276,19 @@ export default {
       back: "kết quả được đưa trở lại",
     },
     mcp: {
+      project: "dự án của bạn",
+      files: "files",
+      terminal: "terminal",
+      outside: ["GitHub", "Notion", "hệ thống đơn hàng"],
+      reachCap: "ngoài dự án, Claude không với tới được",
       promptRet: "Chuyển {document} thành báo cáo…",
       serverHead: "MCP server: shop",
       panel: "trạng thái và đăng nhập",
       needsAuth: "needs authentication → đăng nhập",
       addCap: "mặc định chỉ bạn · --scope project: .mcp.json cho cả nhóm",
-      csCap: "code của công cụ nằm ở server",
+      csCap: "code của tools nằm ở server",
       app: "ứng dụng",
-      wraps: "công cụ đơn hàng",
+      wraps: "tools đơn hàng",
       orders: "hệ thống đơn hàng",
       doc: "Tra cứu đơn hàng.",
       schema: "schema",
