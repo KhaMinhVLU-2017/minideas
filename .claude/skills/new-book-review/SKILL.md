@@ -70,7 +70,7 @@ One panel per idea of the review, in the review's order, usually 5–10. Show a 
 
 - `slug`, `author` (the book's author), `by` (the reviewer, unless it's Duy), `cover`, `related` (optional: suggest one stack to read next), `full` (if any).
 - `added`: the day it goes on Minideas (today; tell the owner to change it if it goes live later). `date`: when the review was written (A: `full.date`, from Sâu Sách; B: ask, or leave it out to use `added`).
-- Per language: `title`, `abstract` (one or two sentences in the reviewer's words), `panels` (`[heading, text]`, 2–3 sentences each), `labels` for the drawings and `captions`. With a full review, reuse its title, labels and captions as `outliers/book.js` does.
+- Per language: `title`, `abstract` (one or two sentences in the reviewer's words), `panels` (`[heading, text]`, 2–3 sentences each, about 40–50 words in English and 50–65 in Vietnamese; an idea that needs more becomes two panels), `labels` for the drawings and `captions`. With a full review, reuse its title, labels and captions as `outliers/book.js` does.
 - A rating only if the reviewer gave one, kept in their words in the text.
 - Vietnamese follows "Vietnamese text" in CLAUDE.md. English is a faithful translation.
 

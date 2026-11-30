@@ -36,6 +36,7 @@ Before writing any panel, show an outline: for each panel, a heading, the one po
 - It answers what a curious reader would actually wonder, even if the source skips it.
 - No vendor catalogues, logo lists or a vendor's own frameworks; no claims that date.
 - One scene per panel rather than a list of definitions; each piece of jargon introduced once, plain words first.
+- Short cards: about 40–50 words in English (50–65 in Vietnamese). A panel that needs more becomes two panels, each with its own drawing.
 - The first panel stands on its own: it's also the home tile and the share image.
 - Each drawing idea follows `docs/drawing-style.md`: one point, shown as a scene or the real thing, not a list.
 - Chapters are balanced; a chapter with a single idea usually means the grouping came from the source.

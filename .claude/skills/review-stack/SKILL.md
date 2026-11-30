@@ -37,11 +37,13 @@ Read the stack start to finish, in English, then in Vietnamese.
 - **Links.** References back ("the same trick as…") and forward where one idea builds on another. Cross-references quote other ideas' titles exactly as they are now, in both languages.
 - **Accuracy.** Flag claims that are wrong, or simplified so far they mislead. Say what's actually true.
 - **Writing rules** from "Writing explainers": one scene per panel rather than a list of definitions; jargon once, plain words first, never several terms in one panel; no claims that date; no vendor catalogues, logo lists or a vendor's own frameworks; the questions a curious reader would ask are answered; chapters balanced.
+- **Card length:** count each panel's words. About 40–50 in English and 50–65 in Vietnamese is the norm; flag any past about 60 (75 in Vietnamese) and say where it splits into two cards. This applies to book panels too.
 - **First panel** makes sense alone: it's the home tile and the share image.
 - **Go deeper links:** fetch each one. It must open without an account and say what its description claims.
 
 ## 3. Books: faithful to the reviewer
 
+- **Card length** as for explainers (section 2): flag a panel past about 60 words (75 in Vietnamese).
 - **Every sentence of every panel** comes from something the reviewer wrote. Quote the source sentence for any that doesn't. No new opinions, verdicts, comparisons, ratings they didn't give, or reading-time claims. No rating at all in Duy's reviews.
 - **The full review** keeps the reviewer's sections, paragraphs, quotes and order. Typos in the original are listed, not fixed silently.
 - **English** is a faithful translation, with the note that quotes are translated back from the Vietnamese edition (when the original is Vietnamese).
