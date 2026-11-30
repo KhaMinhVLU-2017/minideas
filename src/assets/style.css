@@ -193,9 +193,11 @@ figure.book-photo img { display: block; width: 100%; height: auto; border-radius
 .tile-by { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
 .tile-by .avatar { width: 24px; height: 24px; font-size: 10px; line-height: 24px; }
 .tile-caption .count { display: block; margin: 0 0 2px; font-family: var(--hand); font-size: 17px; color: var(--ink); }
-/* home shelves: when the last row would hold one tile alone, the first (newest) tile takes the whole row instead, with
-   its picture beside the words. The column counts follow .tile-grid: 3 across from 928px, 2 from 614px */
+/* home shelves: the newest stack on the site (first tile of the .lead shelf) always takes the whole row, with its
+   picture beside the words. On the other shelf, the first tile does so only when the last row would hold one tile
+   alone. The column counts follow .tile-grid: 3 across from 928px, 2 from 614px */
 .shelves { container: shelves / inline-size; }
+@container shelves (min-width: 614px) { .shelf-grid.lead > :first-child { grid-column: 1 / -1; } }
 @container shelves (min-width: 928px) { .shelf-grid > :first-child:nth-last-child(3n+1) { grid-column: 1 / -1; } }
 @container shelves (614px <= width < 928px) { .shelf-grid > :first-child:nth-last-child(2n+1) { grid-column: 1 / -1; } }
 .tile .tile-go { display: none; } /* .tile: beats .btn, which comes later */

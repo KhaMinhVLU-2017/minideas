@@ -4,7 +4,7 @@ import { LANGS } from "../content.js";
 import { HOME_PREVIEW } from "./config.js";
 import { tile, tileBy, newMark, relatedCard, linker, shell, shareButton, deeper, rich, linked, dateline, byline, readMinutes } from "./layout.js";
 import { BRAND_MARK, SHELF_ICONS, SERIES_ICON } from "./icons.js";
-import { shelfIn, langsOf, photoSource, jpegSize, booksIn } from "./shelves.js";
+import { shelfIn, langsOf, photoSource, jpegSize, booksIn, siteDate } from "./shelves.js";
 import { art, sketchPicture, drawing, images, ideaImage, bookArt, bookImage, homePreviewTile, collectionImage, tileDrawing, bookTileArt } from "./pictures.js";
 
 // home-page tiles, for a page `depth` folders below the site root: one per shelf item (a collection's ideas are on its
@@ -17,21 +17,23 @@ export function shelfTile(t, item, depth) {
   const pic = tileDrawing(art(t, first, `${t.lang}/${item.id || item.slug} tile`));
   if (!item.ideas) {
     const it = t.ideas[item.slug];
-    return tile(to(t.lang, item.slug), pic, it.title, tileCaption(t.ui.panelCount(item.panels.length), E(it.gist)) + tileGo(t), newMark(t, item));
+    return tile(to(t.lang, item.slug), pic, it.title, tileCaption(t.ui.panelCount(item.panels.length), E(it.gist)) + tileBy(t, item.by) + tileGo(t), newMark(t, item));
   }
   const ct = t.collections[item.id];
-  return tile(to(t.lang, item.id), pic, ct.title, tileCaption(t.ui.ideaCount(item.ideas.length), E(ct.lede), SERIES_ICON) + tileGo(t), newMark(t, item));
+  return tile(to(t.lang, item.id), pic, ct.title, tileCaption(t.ui.ideaCount(item.ideas.length), E(ct.lede), SERIES_ICON) + tileBy(t, item.by) + tileGo(t), newMark(t, item));
 }
 export const bookTile = (t, b, depth) => tile(linker(depth)(t.lang, b.slug), bookTileArt(t, b, "../".repeat(depth)), b[t.lang].title,
-  tileCaption(b.panels ? `${b.author} · ${t.ui.panelCount(b.panels.length)}` : b.author, rich(b[t.lang].abstract)) + tileGo(t), newMark(t, b));
+  tileCaption(b.panels ? `${b.author} · ${t.ui.panelCount(b.panels.length)}` : b.author, rich(b[t.lang].abstract)) + tileBy(t, b.by, t.ui.reviewBy) + tileGo(t), newMark(t, b));
 
 export function homePage(t) {
-  const ideaTiles = shelfIn(t).map(item => shelfTile(t, item, 1)).join("");
-  const books = booksIn(t);
+  const shelf = shelfIn(t), books = booksIn(t);
+  const ideaTiles = shelf.map(item => shelfTile(t, item, 1)).join("");
   const bookTiles = books.map(b => bookTile(t, b, 1)).join("");
-  const tiles = !books.length ? `<ul class="tile-grid shelf-grid shelf">${ideaTiles}</ul>` :
-    `<h2 class="shelf-label">${SHELF_ICONS.tech}<span>${E(t.ui.shelfTech)}</span></h2><ul class="tile-grid shelf-grid">${ideaTiles}</ul>
-<h2 class="shelf-label">${SHELF_ICONS.books}<span>${E(t.ui.shelfBooks)}</span></h2><ul class="tile-grid shelf-grid">${bookTiles}</ul>`;
+  // the newest stack on the site leads: its tile is always wide (.lead in style.css); Tech wins a tie
+  const booksLead = books.length && (!shelf.length || siteDate(books[0]) > siteDate(shelf[0]));
+  const tiles = !books.length ? `<ul class="tile-grid shelf-grid shelf lead">${ideaTiles}</ul>` :
+    `<h2 class="shelf-label">${SHELF_ICONS.tech}<span>${E(t.ui.shelfTech)}</span></h2><ul class="tile-grid shelf-grid${booksLead ? "" : " lead"}">${ideaTiles}</ul>
+<h2 class="shelf-label">${SHELF_ICONS.books}<span>${E(t.ui.shelfBooks)}</span></h2><ul class="tile-grid shelf-grid${booksLead ? " lead" : ""}">${bookTiles}</ul>`;
   const body = `<main class="shelves">
 <section class="hero">
   <h1 class="visually-hidden">${E(t.ui.site)}</h1>

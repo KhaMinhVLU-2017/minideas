@@ -147,7 +147,8 @@ export function dateline(t, { date, by, author, source }, ...extra) {
   return (by ? byline(author ? t.ui.reviewBy : t.ui.by, by) : "") + `<p class="dateline">${[line, ...extra.map(E)].join(" · ")}</p>`;
 }
 // "By Anna Nguyen" with small initials, in a tile's caption: an idea someone else wrote in a collection
-export const tileBy = (t, by) => `<span class="tile-by">${avatar(by)}${E(t.ui.by(by.name))}</span>`;
+// a contributor's name on a tile ("Review by …" on a book's, say: t.ui.reviewBy); nothing for the owner's own stacks
+export const tileBy = (t, by, say = t.ui.by) => by ? `<span class="tile-by">${avatar(by)}${E(say(by.name))}</span>` : "";
 // a circle with a contributor's initials (of their name's first and last word)
 function avatar(by) {
   const words = by.name.trim().split(/\s+/), initials = [words[0], ...(words.length > 1 ? [words.at(-1)] : [])].map(w => Array.from(w)[0]).join("");
