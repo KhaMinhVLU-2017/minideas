@@ -11,4 +11,4 @@
 //                  collections[id] the collection's title, chapter names and link descriptions, and art the labels
 //                  inside the drawings. A topic is published in each language that has its words.
 // A folder that isn't listed here isn't published. Book reviews live in src/books/.
-export const SHELF = ["software-foundations", "jev", "building-with-claude", "ai-fundamentals", "clean-code-refactoring", "graph-databases"];
+export const SHELF = ["wolverine-outbox", "software-foundations", "jev", "building-with-claude", "ai-fundamentals", "clean-code-refactoring", "graph-databases"];
