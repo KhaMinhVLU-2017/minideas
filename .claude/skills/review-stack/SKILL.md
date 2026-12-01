@@ -57,7 +57,7 @@ Against "Vietnamese text" in CLAUDE.md. Read it as a Vietnamese reader would, no
 
 - Titles and headings that read as translations ("Gia đình AI", "Biến mô hình thành của bạn").
 - Words that mean something else: "ý tưởng" for an idea in a collection (it's "bài"), "mã" for code, "tệp" for file, and any other word a reader would take another way.
-- English nouns: plural "s" when more than one ("các files", "hàng chục skills"), singular after "mọi", "mỗi", "từng", "một".
+- English nouns: plural "s" when more than one and nothing else shows it ("2.000 files", "hàng chục skills"), singular after "các", "những", "mọi", "mỗi", "từng", "một" ("các file", "mỗi skill").
 - Terms: the Vietnamese term with the English in brackets the first time, and the same term the site already uses elsewhere (grep the other topics' `vi.js`).
 - Terms introduced plainly, not "Giới lập trình gọi đây là…" or "Dân lập trình…".
 - Short labels that can be misread ("không có lý do để kiểm tra", "Máy học như thế nào").
