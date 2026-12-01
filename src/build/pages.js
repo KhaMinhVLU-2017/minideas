@@ -142,7 +142,7 @@ export function ideaPage(t, idea, c = null, i = 0) {
   <a class="home" href="${to(t.lang, c.id)}">← ${E(ct.title)}</a>
   ${c.chapters
     ? c.chapters.map(ch => `<h2>${E(ct.chapters[ch])}</h2><ol>${c.ideas.map((s, k) => s.chapter === ch ? item(s, k) : "").join("")}</ol>`).join("")
-    : `<h2>${E(ct.title)}</h2><ol>${c.ideas.map(item).join("")}</ol>`}
+    : `<ol>${c.ideas.map(item).join("")}</ol>`}
 </nav>`;
   const pager = [
     before ? `<a class="prev" href="${to(t.lang, before.slug)}"><small>${E(t.ui.pagerPrev)}</small><strong>${E(t.ideas[before.slug].title)}</strong></a>` : "",

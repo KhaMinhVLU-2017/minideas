@@ -323,12 +323,14 @@ figure.book-photo img { display: block; width: 100%; height: auto; border-radius
 /* contents rail */
 .toc .home { display: inline-block; font-weight: 700; font-size: 14.5px; color: var(--ink); text-decoration: none; padding: 8px 10px; border-radius: 10px; }
 .toc .home:hover { background: var(--card); }
-.toc h2 { font: 700 12px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--green); margin: 20px 10px 8px; }
+.toc h2 { font: 700 12px/1.3 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--green); margin: 20px 10px 8px; }
 .toc ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.toc .home + ol { margin-top: 10px; }
 .toc ol a {
   display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: baseline; gap: 6px; padding: 8px 10px; border-radius: 10px;
   color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14.5px; line-height: 1.35;
 }
+.toc ol a > span:only-child { grid-column: 1 / -1; }
 .toc ol a .n { font-family: var(--hand); font-weight: 400; font-size: 17px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .toc ol a:hover { background: var(--card); }
 .toc ol a[aria-current="page"] { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--ink); }
