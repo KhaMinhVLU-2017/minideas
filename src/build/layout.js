@@ -137,7 +137,7 @@ export const linked = (s, t) => E(s).replace(/`([^`]+)`/g, "<code>$1</code>")
   .replace(/\[([^\]]+)\]\(([a-z0-9-]+)\)/g, (_, words, slug) => { siteLinks.push([t.lang, slug]); return `<a href="${linker(2)(t.lang, slug)}">${words}</a>`; });
 
 // "By Anna Nguyen" (say: t.ui.by), with the name linked to the writer's site if `by` has one
-export const writer = (say, by) => E(say("\0")).replace("\0", by.url ? `<a href="${E(by.url)}" rel="author">${E(by.name)}</a>` : E(by.name));
+export const writer = (say, by) => E(say("\0")).replace("\0", by.url ? `<a href="${E(by.url)}" target="_blank" rel="author noopener">${E(by.name)}</a>` : E(by.name));
 // "Published 8 November 2026" (or where a review first appeared), plus any extras such as reading time, after the
 // writer's byline when a contributor wrote it.
 // item: a collection, standalone idea or book, with its date, its writer (`by`, set only when it isn't Duy; "Review by"
