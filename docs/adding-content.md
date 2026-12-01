@@ -39,8 +39,11 @@ export default {
   by: { name: "Your Name", url: "https://your.site" },  // you: "By Your Name", linked (url is optional)
   related: "graph-databases",          // optional: one stack to read next
   panels: [["qrScan"], ["qrBank", 1], ["qrBank", 2]],
-  resources: [                         // "Go deeper" links; pages must open without an account
-    { key: "napas", name: "NAPAS", url: "https://napas.com.vn/" },
+  resources: [                         // "Go deeper" links; pages must open without an account.
+                                       // name: the page’s title (add “– Site” if it’s generic), or the site’s name for a home page;
+                                       // about: what’s there. Both stay in English on every language’s page
+    { name: "NAPAS", url: "https://napas.com.vn/",
+      about: "Who runs the network behind Vietnam’s QR payments" },
   ],
 };
 ```
@@ -62,7 +65,6 @@ export default {
         ["Your bank sends the money", "…"],
         ["The shop hears back in seconds", "…"],
       ],
-      links: { napas: "Who runs the network behind Vietnam’s QR payments" },
     },
   },
 
@@ -145,7 +147,7 @@ The drawings appear as pencil sketches, and that look is applied at build time, 
 > [!IMPORTANT]
 > Talk to us in an issue before starting one.
 
-A collection groups several stacks that build on each other. Its folder is named after its `id`. In `stack.js` it has an `id`, a `date`, optional `chapters`, `resources` and a list of `ideas` (each a `slug`, a `chapter` and `panels`). In `en.js` / `vi.js` it gets `collections[id]` (`title`, `lede`, `chapters`, `links`) plus one `ideas[slug]` entry per idea. See `src/tech/ai-fundamentals/` for the full shape. A collection you write takes `by` like a standalone idea; to add one idea to someone else's collection, put `by` on that idea in `ideas` (`{ slug, chapter, by, panels }`), and your name shows on its page, its share image and its tile on the collection page. An idea's title can start with its chapter's name, like “Claude Code: getting started”, so it still makes sense on its own in a link preview; under the chapter's heading (the collection page, its contents list, the idea's own heading) the site leaves that part out.
+A collection groups several stacks that build on each other. Its folder is named after its `id`. In `stack.js` it has an `id`, a `date`, optional `chapters`, `resources` and a list of `ideas` (each a `slug`, a `chapter` and `panels`). In `en.js` / `vi.js` it gets `collections[id]` (`title`, `lede`, `chapters`) plus one `ideas[slug]` entry per idea. See `src/tech/ai-fundamentals/` for the full shape. A collection you write takes `by` like a standalone idea; to add one idea to someone else's collection, put `by` on that idea in `ideas` (`{ slug, chapter, by, panels }`), and your name shows on its page, its share image and its tile on the collection page. An idea's title can start with its chapter's name, like “Claude Code: getting started”, so it still makes sense on its own in a link preview; under the chapter's heading (the collection page, its contents list, the idea's own heading) the site leaves that part out.
 
 ## A book review
 

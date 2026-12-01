@@ -5,12 +5,6 @@ export default {
       title: "Building with Claude",
       lede: "Claude Code, skills, MCP and the Claude API, as taught in the Claude Partner Network learning path.",
       chapters: { code: "Claude Code", skills: "Skills", mcp: "MCP", api: "The Claude API" },
-      links: {
-        academy: "Build with Claude: the free courses these notes come from, and more for developers",
-        code: "The Claude Code docs: installing it, and everything in the Claude Code and Skills chapters",
-        mcp: "What MCP is and how apps and services connect through it",
-        api: "The Claude API docs: requests, tool use, caching, citations and more",
-      },
       source: "Notes on the Claude Partner Network learning path on Anthropic Academy.",
     },
   },

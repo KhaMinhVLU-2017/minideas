@@ -12,12 +12,7 @@ export default {
       ["Dọn từng bước nhỏ, có kiểm thử đi kèm", "Đổi tên một thứ, hoặc tách một đoạn ra thành hàm riêng, rồi chạy bộ kiểm thử tự động. Nếu đạt, lưu lại và làm bước tiếp theo. Nếu có gì hỏng, chỉ cần hoàn tác đúng bước đó. Nhiều bước nhỏ an toàn hơn một bước nhảy lớn."],
       ["Khi AI viết code", "Trợ lý AI có thể viết code trong vài giây, nhưng vẫn cần một người đọc, hiểu và chịu trách nhiệm về nó. AI cũng bắt chước phong cách của phần code xung quanh: code sẵn có gọn gàng thì nó viết gọn gàng, code đã rối thì nó viết càng rối thêm. Hãy bảo nó viết cho chạy rồi viết cho gọn, từng bước nhỏ có kiểm thử, như khi bạn tự viết."],
       ["Mỗi lần ghé qua, dọn một chút", "Chẳng ai viết được bản nháp đầu tiên hoàn hảo, nên code sạch là một thói quen chứ không phải vạch đích. Mỗi lần động vào code cũ, hãy sửa một chỗ nhỏ. Giống như sửa nhà từng phòng một trong khi vẫn ở, chẳng cần đập đi viết lại từ đầu."],
-    ], links: {
-      guru: "Code sạch trông như thế nào, và tái cấu trúc giúp bạn đạt được điều đó ra sao (tiếng Anh)",
-      catalog: "Danh sách các phép tái cấu trúc của Martin Fowler, kèm ví dụ (tiếng Anh)",
-      stamina: "Giả thuyết “sức bền thiết kế”: vì sao code gọn gàng có lợi về lâu dài (tiếng Anh)",
-      yagni: "YAGNI: vì sao làm sẵn tính năng chưa cần lại tốn kém hơn ta tưởng (tiếng Anh)",
-    }},
+    ]},
   },
 
   /* words inside the drawings (draw.js) */

@@ -53,9 +53,9 @@ Wait for an OK (or changes) before going on.
 Copy `src/tech/graph-databases/` to `src/tech/<slug>/` (a new topic) or work in the existing folder (a new idea).
 
 - `stack.js`: `slug`, `date` (the day it goes on the site: today; tell the owner to change it if it goes live later), `by` (a contributor's name), `panels`, `resources`, optional `related` (suggest one stack to read next). For a collection: `id`, `chapters` and `ideas` instead (see `ai-fundamentals`).
-- `en.js` / `vi.js`: `ideas[slug]` with `title`, `gist`, one `[heading, text]` per panel and `links` (one description per resource), plus `art` for the drawing labels and, for a collection, `collections[id]`. Keep the two files line-aligned so they read side by side.
+- `en.js` / `vi.js`: `ideas[slug]` with `title`, `gist`, and one `[heading, text]` per panel, plus `art` for the drawing labels and, for a collection, `collections[id]`. Keep the two files line-aligned so they read side by side.
 - Vietnamese follows "Vietnamese text" in CLAUDE.md, written as a Vietnamese tech writer would rather than translated word for word, titles especially.
-- **Go deeper links:** every page must open without an account. Fetch each URL to confirm it loads and says what the description claims. No vendor training portals behind a login.
+- **Go deeper links:** every page must open without an account. Fetch each URL to confirm it loads and says what the description claims. No vendor training portals behind a login. Name each link after its page’s title, adding “– Site” when the title alone is generic (“Graph database – Wikipedia”); a site’s home page goes by the site’s name. Its `about` line says what’s there; both stay in English in every language, in `stack.js`. Several links to one site shouldn’t all read “Neo4j”.
 - **Cross-references:** if this idea refers to another (or another should now point to it), quote titles exactly as they are now, in both languages.
 
 ## 5. Drawings

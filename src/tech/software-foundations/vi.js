@@ -4,11 +4,6 @@ export default {
     "software-foundations": {
       title: "Kiến thức nền tảng lập trình",
       lede: "Những khái niệm lập trình viên nào rồi cũng gặp, giải thích từ đầu.",
-      links: {
-        stripe: "Stripe giới hạn API của họ thế nào: token bucket và các kiểu giới hạn khác họ dùng",
-        mdn429: "Mã trạng thái 429 và header Retry-After, trong tài liệu web của MDN",
-        backoff: "Vì sao thử lại cần chờ lâu dần và cộng thêm chút ngẫu nhiên (jitter), có biểu đồ minh họa",
-      },
     },
   },
 

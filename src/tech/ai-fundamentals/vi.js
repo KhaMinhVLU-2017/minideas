@@ -5,11 +5,6 @@ export default {
       title: "Nền tảng AI",
       lede: "Máy tính học như thế nào, chatbot tạo câu trả lời ra sao, và dùng AI thế nào cho đúng.",
       chapters: { big: "AI là gì", learn: "Máy tính học như thế nào", work: "Đưa vào thực tế", gen: "AI tạo sinh", use: "Dùng AI đúng cách" },
-      links: {
-        coursera: "Khóa Machine Learning Specialization của Andrew Ng",
-        kaggle: "Thực hành với dữ liệu thật cùng cộng đồng khoa học dữ liệu",
-        dlai: "Các khóa học ngắn về học sâu và AI tạo sinh",
-      },
     },
   },
 

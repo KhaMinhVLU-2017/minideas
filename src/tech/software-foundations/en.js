@@ -4,11 +4,6 @@ export default {
     "software-foundations": {
       title: "Software foundations",
       lede: "Patterns every developer meets sooner or later, explained from the start.",
-      links: {
-        stripe: "How Stripe limits its API: the token bucket and the other limiters it runs",
-        mdn429: "The 429 status code and the Retry-After header, in MDN’s web reference",
-        backoff: "Why retries need backoff and a random extra (jitter), with charts",
-      },
     },
   },
 

@@ -14,12 +14,7 @@ export default {
       ["Thêm dữ liệu mà không tạo bản trùng", "CREATE luôn thêm một nút mới, kể cả khi nút y hệt đã có sẵn: chạy hai lần là có hai Toy Story. MERGE thì tìm trước nguyên cụm cần thêm, chưa có mới thêm, nên chạy lại cũng không thay đổi gì. Khi không chắc trong đồ thị đã có những gì, hãy dùng MERGE."],
       ["Tìm điểm xuất phát thật nhanh", "Lần theo đường nối thì nhanh, nhưng trước hết cơ sở dữ liệu phải tìm ra chỗ bắt đầu, chẳng hạn nút Tom Hanks. Nếu không có gì hỗ trợ, nó phải xét từng nút một, như đọc hết cả cuốn sách để tìm một cái tên. Chỉ mục (index) giống phần tra cứu ở cuối sách, giúp nhảy thẳng tới đúng chỗ."],
       ["Khi nào nên chọn đồ thị", "Hãy chọn đồ thị khi câu hỏi xoay quanh các mối liên hệ: ai quen ai, cái gì nối với cái gì, đi từ A tới B thế nào. Các đội chống gian lận dùng nó để phát hiện những nhóm tài khoản dùng chung một số điện thoại và một địa chỉ. Còn nếu chủ yếu là cộng dồn các cột, như doanh số từng tháng, thì cơ sở dữ liệu dạng bảng đơn giản hơn."],
-    ], links: {
-      intro: "Cơ sở dữ liệu đồ thị là gì: nút, quan hệ và thuộc tính, và vì sao nên dùng (tiếng Anh)",
-      cheat: "Toàn bộ ngôn ngữ truy vấn Cypher trên một trang, kèm ví dụ ngắn (tiếng Anh)",
-      manual: "Cypher hoạt động thế nào, từ nút và quan hệ tới hình mẫu, qua một ví dụ xuyên suốt (tiếng Anh)",
-      wiki: "Cơ sở dữ liệu đồ thị khác cơ sở dữ liệu dạng bảng ra sao, và ra đời thế nào (tiếng Anh)",
-    }},
+    ]},
   },
 
   /* words inside the drawings (draw.js) */

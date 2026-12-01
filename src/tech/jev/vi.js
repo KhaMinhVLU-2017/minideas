@@ -9,12 +9,7 @@ export default {
       ["Tư duy nhanh, tư duy chậm", "Những người làm ra Jev mượn hai kiểu tư duy trong cuốn “Tư duy nhanh và chậm” của nhà tâm lý học Daniel Kahneman, “Hệ thống 1” (System 1) nhanh, theo trực giác và “Hệ thống 2” (System 2) chậm, cân nhắc kỹ, và gọi Jev là mô hình Hệ thống 1. LLM là Hệ thống 2: chậm hơn, nhưng biết suy luận và viết."],
       ["Ứng dụng 1: chọn đúng mô hình", "Trước khi agent bắt đầu, Jev đọc yêu cầu rồi chọn mô hình: một mô hình nhanh, rẻ cho câu tra cứu đơn giản như “Đơn 418 tới đâu rồi?”, một mô hình mạnh cho việc khó, hệ trọng. Đây cùng ý tưởng với bước định tuyến trong “[Quy trình và agent](workflows-and-agents)”, chỉ khác là Jev phân loại thay cho một lần gọi LLM."],
       ["Ứng dụng 2: chặn lệnh nguy hiểm", "Trước khi chạy một lệnh, agent hỏi Jev “lệnh này có rủi ro không?”. `npm test` được chạy luôn; một lệnh xóa files thì bị chặn lại, và agent nhận về một thông báo lỗi thay cho kết quả. Các agent viết code đã có sẵn bước kiểm tra kiểu này, như chế độ auto trong “[Claude Code: những quy tắc nó tuân theo](claude-code-rules)”; Jev giúp bạn gắn bước đó vào agent của riêng mình."],
-    ], links: {
-      langchain: "Cách gắn Jev vào agent: chọn mô hình và chặn các lệnh gọi tool rủi ro",
-      intro: "Nhóm làm ra Jev giải thích mô hình Hệ thống 1 (System 1) là gì, khác LLM ở đâu, và cái tên từ đâu mà có",
-      quickstart: "Cài đặt Jev và hỏi câu đầu tiên, bằng code hoặc ngay trên trình duyệt (đang mở thử nghiệm, cần tài khoản TypeSafe)",
-      integration: "Dùng Jev trong LangChain, với các bước chọn mô hình và kiểm tra an toàn làm sẵn cho agents",
-    }},
+    ]},
   },
 
   /* words inside the drawings (draw.js) */

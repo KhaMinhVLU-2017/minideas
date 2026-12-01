@@ -14,12 +14,7 @@ export default {
       ["Add data without making copies", "CREATE always adds a new node, even if the same one is already there: run it twice and you have two Toy Storys. MERGE looks for the whole thing first and adds it only if it isn’t there, so running it again changes nothing. When you’re not sure what’s already in the graph, use MERGE."],
       ["Find the starting point fast", "Following lines is quick, but first the database has to find where to start, such as the node for Tom Hanks. Without help it checks every node, like reading a whole book to find one name. An index works like the one at the back of a book and jumps straight there."],
       ["When a graph is the right choice", "Pick a graph when your questions are about connections: who knows whom, what links to what, how to get from A to B. Fraud teams use one to spot groups of accounts that share a phone number and an address. If you mostly add up columns, like monthly sales, a table database is simpler."],
-    ], links: {
-      intro: "What a graph database is: nodes, relationships and properties, and why use one",
-      cheat: "Every part of the Cypher query language on one page, with short examples",
-      manual: "How Cypher works, from nodes and relationships to patterns, with one running example",
-      wiki: "How graph databases differ from table databases, and where they came from",
-    }},
+    ]},
   },
 
   /* words inside the drawings (draw.js) */

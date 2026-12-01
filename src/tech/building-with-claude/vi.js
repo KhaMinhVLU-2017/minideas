@@ -5,12 +5,6 @@ export default {
       title: "Lập trình với Claude",
       lede: "Claude Code, skills, MCP và Claude API: những gì lộ trình học Claude Partner Network dạy.",
       chapters: { code: "Claude Code", skills: "Skills", mcp: "MCP", api: "Claude API" },
-      links: {
-        academy: "Build with Claude: các khóa học miễn phí làm nguồn cho những ghi chép này, và thêm nhiều khóa cho lập trình viên",
-        code: "Tài liệu Claude Code: cách cài đặt, và mọi thứ trong chương Claude Code và Skill",
-        mcp: "MCP là gì, và ứng dụng kết nối với các dịch vụ qua MCP ra sao",
-        api: "Tài liệu Claude API: gửi yêu cầu, dùng công cụ, bộ nhớ đệm, trích dẫn và hơn thế nữa",
-      },
       source: "Ghi chép từ lộ trình học Claude Partner Network trên Anthropic Academy.",
     },
   },

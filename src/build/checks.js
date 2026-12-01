@@ -19,20 +19,20 @@ export function checkContent() {
     if (seen.has(name) || ["home", "follow", "suggest"].includes(name)) problems.push(`the name "${name}" is used twice or is taken by the site (collections and ideas need different names)`);
     seen.add(name);
   }
+  // "Go deeper" links are in English on every language's page: a name, an address and one line on what's there
+  for (const item of SHELF) for (const r of item.resources || []) if (!r.name || !r.url || !r.about) problems.push(`"${item.id || item.slug}": a link needs a name, a url and an about line (${r.url || r.name})`);
   for (const item of SHELF) if (!langsOf(item).length) problems.push(`"${item.id || item.slug}": no text in any language (src/tech/<topic>/en.js or vi.js)`);
   for (const t of LANGS) {
     if (!KIT_FORMS[t.lang]) problems.push(`${t.lang}: no Kit form for the email sign-up (KIT_FORMS in src/build/config.js)`);
     for (const c of COLLECTIONS.filter(c => inLang(t, c))) {
       const ct = t.collections[c.id];
       for (const ch of c.chapters || []) if (!ct.chapters?.[ch]) problems.push(`${t.lang}/${c.id}: no name for chapter "${ch}"`);
-      for (const r of c.resources) if (!ct.links?.[r.key]) problems.push(`${t.lang}/${c.id}: no description for link "${r.key}"`);
     }
     for (const idea of shelfIn(t).flatMap(item => item.ideas || [item])) {
       const it = t.ideas[idea.slug];
       if (!it) problems.push(`${t.lang}: no text for "${idea.slug}"`);
       else if (it.panels.length !== idea.panels.length) problems.push(`${t.lang}/${idea.slug}: ${it.panels.length} panels of text, ${idea.panels.length} drawings`);
     }
-    for (const idea of STANDALONE.filter(i => inLang(t, i))) for (const r of idea.resources || []) if (!t.ideas[idea.slug].links?.[r.key]) problems.push(`${t.lang}/${idea.slug}: no description for link "${r.key}"`);
   }
   // each shelf item shows when it was published: a collection on its own page (not on each idea), a standalone idea on its page
   const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;

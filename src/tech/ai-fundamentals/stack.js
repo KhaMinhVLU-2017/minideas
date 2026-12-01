@@ -4,9 +4,12 @@ export default {
   related: "the-shallows",
   chapters: ["big", "learn", "work", "gen", "use"],
   resources: [
-    { key: "coursera", name: "Coursera", url: "https://www.coursera.org/specializations/machine-learning-introduction" },
-    { key: "kaggle", name: "Kaggle", url: "https://www.kaggle.com/" },
-    { key: "dlai", name: "DeepLearning.AI", url: "https://www.deeplearning.ai/" },
+    { name: "Machine Learning – Coursera", url: "https://www.coursera.org/specializations/machine-learning-introduction",
+      about: "Machine Learning Specialization by Andrew Ng" },
+    { name: "Kaggle", url: "https://www.kaggle.com/",
+      about: "Practice on real datasets with a data science community" },
+    { name: "DeepLearning.AI", url: "https://www.deeplearning.ai/",
+      about: "Short courses on deep learning and generative AI" },
   ],
   ideas: [
     { slug: "ai-family", chapter: "big", panels: [["nested", -1], ["nested", 0], ["nested", 1], ["nested", 2], ["nested", 3]] },

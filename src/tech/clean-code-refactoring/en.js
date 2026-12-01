@@ -12,12 +12,7 @@ export default {
       ["Tidy in tiny steps, with tests", "Rename something, or pull a chunk out into its own function, then run the automated tests. If they pass, save and take the next step. If anything fails, undo just that step. Many tiny steps are safer than one big leap."],
       ["When an AI writes the code", "An AI assistant can write code in seconds, but a person still has to read it, understand it and answer for it. It copies the style of the code around it: tidy code gets tidy suggestions, messy code gets more mess. Ask it to make it work, then make it right, in small steps with tests, as you would yourself."],
       ["Leave it a little cleaner", "Nobody writes a perfect first draft, so clean code is a habit, not a finish line. Each time you touch older code, fix one small thing. Like fixing a house one room at a time while you live in it, there’s no need to tear it down and rewrite."],
-    ], links: {
-      guru: "What clean code looks like, and how refactoring gets you there",
-      catalog: "Martin Fowler’s list of refactorings, each with a worked example",
-      stamina: "The Design Stamina Hypothesis: why tidy code pays off over time",
-      yagni: "YAGNI: why building features before you need them costs more than it seems",
-    }},
+    ]},
   },
 
   /* words inside the drawings (draw.js) */

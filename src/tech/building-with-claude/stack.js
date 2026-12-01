@@ -4,10 +4,14 @@ export default {
   related: "clean-code-refactoring",
   chapters: ["code", "skills", "mcp", "api"],
   resources: [
-    { key: "academy", name: "Claude Academy", url: "https://academy.claude.com/collections/build-with-claude" },
-    { key: "code", name: "Claude Code docs", url: "https://code.claude.com/docs/en/overview" },
-    { key: "mcp", name: "Model Context Protocol", url: "https://modelcontextprotocol.io/docs/getting-started/intro" },
-    { key: "api", name: "Claude API docs", url: "https://platform.claude.com/docs/en/intro" },
+    { name: "Build with Claude – Claude Academy", url: "https://academy.claude.com/collections/build-with-claude",
+      about: "The free courses these notes come from, and more for developers" },
+    { name: "Claude Code docs", url: "https://code.claude.com/docs/en/overview",
+      about: "The Claude Code docs: installing it, and everything in the Claude Code and Skills chapters" },
+    { name: "What is the Model Context Protocol (MCP)?", url: "https://modelcontextprotocol.io/docs/getting-started/intro",
+      about: "How apps and services connect through it" },
+    { name: "Claude API docs", url: "https://platform.claude.com/docs/en/intro",
+      about: "The Claude API docs: requests, tool use, caching, citations and more" },
   ],
   ideas: [
     { slug: "claude-code-start", chapter: "code", panels: [["agTerminal"], ["ccInstall"], ["ccVSCode"]] },
