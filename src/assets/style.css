@@ -108,12 +108,14 @@ a:focus-visible, button:focus-visible, .track:focus-visible { outline: 3px solid
 .dateline { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
 .gist + .dateline { margin-top: 8px; }
 /* a contributor's name, above the date, after a circle with their initials */
-.byline { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; font-size: 15px; color: var(--ink-2); }
+.byline { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; font-size: 15px; color: var(--ink-2); }
+.writer { margin: 0; }
+.byline .dateline { margin-top: 3px; }
 .avatar { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--f-blue); color: var(--on); font: 700 13px/36px var(--body); text-align: center; letter-spacing: .03em; }
+.byline > .avatar { width: 44px; height: 44px; font-size: 15px; line-height: 44px; }
 .byline a, .byline b { color: var(--ink); font-weight: 700; font-size: 16px; }
 .byline a { text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .byline a:hover { text-decoration-color: currentColor; }
-.byline + .dateline { margin-top: 8px; }
 .hero .lede + .dateline { margin-top: 10px; }
 
 /* book review: one article in the reviewer's words */

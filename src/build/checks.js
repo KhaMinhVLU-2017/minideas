@@ -34,9 +34,12 @@ export function checkContent() {
       else if (it.panels.length !== idea.panels.length) problems.push(`${t.lang}/${idea.slug}: ${it.panels.length} panels of text, ${idea.panels.length} drawings`);
     }
   }
-  // each shelf item shows when it was published: a collection on its own page (not on each idea), a standalone idea on its page
+  // each shelf item shows when it was published, on its own page and on each of a collection's ideas: the idea's own
+  // `date` if it was added later, or else the collection's
   const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
   for (const item of SHELF) if (!ISO_DATE.test(item.date || "")) problems.push(`"${item.id || item.slug}": no date (YYYY-MM-DD)`);
+  for (const c of SHELF) for (const idea of c.ideas || []) if (idea.date && !(ISO_DATE.test(idea.date) && idea.date >= c.date))
+    problems.push(`"${idea.slug}": its date should be YYYY-MM-DD, no earlier than its collection's (${c.date})`);
   // A book needs text in one language at least (the other can be translated later); a translation must match the
   // original's panels and sections.
   for (const b of BOOK_PARTS) {

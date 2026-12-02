@@ -140,12 +140,13 @@ export const linked = (s, t) => E(s).replace(/`([^`]+)`/g, "<code>$1</code>")
 const nameLink = by => by.url ? `<a href="${E(by.url)}" target="_blank" rel="author noopener">${E(by.name)}</a>` : E(by.name);
 // "By Anna Nguyen" (say: t.ui.by)
 export const writer = (say, by) => E(say("\0")).replace("\0", nameLink(by));
-// "Published 8 November 2026" (or where a review first appeared), plus any extras such as reading time, after the
-// writer's byline.
-// item: a collection, standalone idea or book, with its date, its writer (`by`) and, for a book, any `source`.
+// "Published 8 November 2026" (or where a review first appeared), plus any extras such as reading time, under the
+// writer's name, beside their initials.
+// item: a collection, idea or book, with its date, its writer (`by`) and, for a book, any `source`.
 export function dateline(t, { date, by, author, source }, ...extra) {
   const line = E(source ? t.ui.publishedOn(source, "\0") : t.ui.published("\0")).replace("\0", `<time datetime="${date}">${E(t.ui.date(date))}</time>`);
-  return (by ? byline(t, by, author ? t.ui.reviewBy : t.ui.by) : "") + `<p class="dateline">${[line, ...extra.map(E)].join(" · ")}</p>`;
+  const when = `<p class="dateline">${[line, ...extra.map(E)].join(" · ")}</p>`;
+  return by ? byline(t, by, author ? t.ui.reviewBy : t.ui.by, when) : when;
 }
 // The initials mean "who wrote this" everywhere on the site, so next to them a writer's name stands alone, a book's
 // reviewer's too (a book's page and tile name its author in plain text, without initials). Text without the initials
@@ -159,9 +160,9 @@ function avatar(by) {
   const words = by.name.trim().split(/\s+/), initials = [words[0], ...(words.length > 1 ? [words.at(-1)] : [])].map(w => Array.from(w)[0]).join("");
   return `<span class="avatar" aria-hidden="true">${E(initials.toLocaleUpperCase("vi"))}</span>`;
 }
-// The writer's name on its own line (above the date, if there is one), after their initials
-export function byline(t, by, say = t.ui.by) {
-  return `<p class="byline">${avatar(by)}<span>${unseen(say, by.url ? nameLink(by) : `<b>${E(by.name)}</b>`)}</span></p>`;
+// The writer's initials, and beside them their name with the date line (when) under it
+function byline(t, by, say, when) {
+  return `<div class="byline">${avatar(by)}<div><p class="writer">${unseen(say, by.url ? nameLink(by) : `<b>${E(by.name)}</b>`)}</p>${when}</div></div>`;
 }
 // minutes to read an article, at the language's reading speed in words per minute
 export function readMinutes(t, bl) {
