@@ -42,18 +42,27 @@ export default {
   },
   wolvRecover(lb) {
     const t = lb.wolv;
-    let s = server(12, 36, 64, 52) + T(44, 108, t.restart, { c: "sm b", max: 84 }) + A(80, 62, 100, 62, "thin", 7);
-    s += R(104, 22, 112, 86, "ft", "", 6) + T(160, 38, "wolverine outgoing", { c: "sm mut", size: 10.5, max: 102 });
-    s += R(112, 48, 96, 22, "fk", "thin", 4) + T(160, 63, t.sent, { size: 11.5, max: 86 }) + tick(194, 58);
-    s += R(112, 76, 96, 24, "fy", "", 4) + T(160, 92, t.unsent, { c: "on b", size: 12, max: 86 });
-    s += A(210, 88, 240, 70, "thin", 7) + queue(244, 44, 70, 38) + T(279, 98, "RabbitMQ", { c: "sm b" });
-    s += T(14, 138, t.retry, { a: "start", c: "sm b", max: 220 });
-    [["200 ms", 14, 54], ["1 s", 84, 40], ["3 s", 140, 40]].forEach(([k, x, w], i) => {
-      s += R(x, 150, w, 26, "fk", "thin", 6) + T(x + w / 2, 168, k, { size: 12.5 });
-      s += A(x + w + 2, 163, x + w + (i < 2 ? 14 : 20), 163, "thin", 6);
+    let s = server(12, 72, 68, 56) + bolt(84, 58) + T(46, 148, t.restart, { c: "sm b", max: 88 }) + A(84, 100, 104, 100, "thin", 7);
+    s += R(108, 26, 132, 146, "ft", "", 8) + T(174, 46, "Postgres · " + t.outbox, { c: "sm b", max: 120 });
+    [56, 88].forEach(y => { s += R(116, y, 116, 24, "fk", "thin", 4) + T(166, y + 16, t.sent, { size: 12, max: 90 }) + tick(216, y + 11); });
+    s += R(116, 128, 116, 26, "fy", "", 4) + T(174, 146, t.unsent, { c: "on b", size: 12.5, max: 104 });
+    s += A(236, 140, 252, 124, "thin", 7) + queue(252, 86, 62, 36) + T(283, 138, "RabbitMQ", { c: "sm b", max: 62 });
+    return s + T(160, 204, t.recCap, { c: "sm mut", max: 300 });
+  },
+  wolvRetry(lb) {
+    const t = lb.wolv;
+    let s = queue(10, 18, 60, 34) + T(40, 68, "RabbitMQ", { c: "sm b" }) + A(74, 35, 96, 35, "thin", 7);
+    s += db(130, 12, 56, 40) + T(130, 40, "inbox", { c: "sm b" }) + T(130, 74, "Postgres", { c: "sm b" }) + A(162, 35, 184, 35, "thin", 7);
+    s += R(188, 17, 124, 36, "ft", "", 6) + T(250, 40, t.handle, { c: "b", size: 13, max: 112 });
+    s += T(14, 100, t.retry, { a: "start", c: "sm b", max: 290 });
+    [["200 ms", 14, 52], ["1 s", 82, 36], ["3 s", 134, 36]].forEach(([k, x, w], i) => {
+      s += R(x, 108, w, 26, "fk", "thin", 6) + T(x + w / 2, 126, k, { size: 12.5 });
+      s += A(x + w + 2, 121, i < 2 ? x + w + 14 : 244, 121, "thin", 6);
     });
-    s += R(200, 148, 116, 30, "fc", "", 8) + T(258, 168, t.dead, { c: "on b", size: 12, max: 96 });
-    return s + T(160, 206, t.recCap, { c: "sm mut", max: 300 });
+    s += R(248, 108, 64, 26, "fm", "", 6) + T(280, 126, t.done, { c: "on b", size: 12.5, max: 56 });
+    s += T(14, 162, t.rule, { a: "start", c: "sm b cor", max: 290 });
+    s += R(14, 170, 124, 30, "fc", "", 8) + T(76, 190, t.dead, { c: "on b", size: 12, max: 108 }) + A(142, 185, 170, 185, "thin", 7);
+    return s + bust(188, 174) + T(208, 190, t.person, { a: "start", c: "sm", max: 104 });
   },
   wolvTimer(lb) {
     const t = lb.wolv;

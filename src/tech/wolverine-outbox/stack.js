@@ -3,7 +3,7 @@ export default {
   date: "2026-12-01",
   by: { name: "Minh Nguyen", url: "https://www.mnlifeblog.com" },
   related: "software-foundations",
-  panels: [["wolvCrash"], ["wolvOutbox"], ["wolvRecover"], ["wolvTimer"], ["wolvStack"]],
+  panels: [["wolvCrash"], ["wolvOutbox"], ["wolvRecover"], ["wolvRetry"], ["wolvTimer"], ["wolvStack"]],
   resources: [
     { name: "MOP · Cờ Tỷ Phú", url: "https://game.mnlifeblog.com",
       about: "Play the game from this story: Cờ Tỷ Phú, a Monopoly-style board game in the browser (sign up with a username)" },
