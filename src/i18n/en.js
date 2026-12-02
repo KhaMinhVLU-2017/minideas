@@ -95,6 +95,16 @@ export default {
     rssLine: "Use a feed reader (RSS)?",
     copyFeed: "Copy",
     copiedShort: "Copied",
+    // the Privacy page: what the site collects and who sees it; [words](https://…) links, as in card text
+    privacyTitle: "Privacy",
+    privacyLede: "Minideas collects as little as it can: no ads, no tracking, no cookies.",
+    privacyUpdated: "Last updated \0",
+    privacy: [
+      ["What you send us", "If you sign up for emails, your address is kept by [Kit](https://kit.com/privacy), the service that sends them. It is only used for Minideas emails, and every email has a one-click unsubscribe link. If you use the Suggest form, what you write in it (the topic, and any details, link, name, site and email) is emailed to us through [Web3Forms](https://web3forms.com). We use it only to read your suggestion, reply to you and credit you if your article is published."],
+      ["What we don’t collect", "No accounts, no ads, no analytics, no cookies. The site remembers your light or dark theme and your language in your own browser, and they never leave it."],
+      ["Hosting", "[Cloudflare](https://www.cloudflare.com/privacypolicy/) hosts the site, fonts included. Like any web host, it sees each request (your IP address and the page) so that it can deliver the page and protect the site. Apart from sending the two forms above, your browser contacts no other service."],
+      ["Questions or deletion", "To have your email address or a suggestion deleted, or to ask anything about your data, write to us at \0."],
+    ],
     notFound: "This page doesn’t exist",
     notFoundText: "The link may be old or mistyped.",
     homeLink: "Home page (English)",

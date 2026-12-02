@@ -7,9 +7,6 @@ import { BRAND_MARK, THEME_ICONS, SHARE_ICONS, MAIL_ICON, SUGGEST_ICON, GITHUB_I
 import { COLLECTIONS, siteDate, LAUNCH, NEW_DAYS } from "./shelves.js";
 import { ogUrl } from "./pictures.js";
 
-export const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Lexend:wght@400;600;700&family=Patrick+Hand&display=swap">`;
 // The icon (src/assets/icon.svg, a bulb with an "m" filament) becomes the favicon, app icons and web manifest
 // (written by build.mjs); every page links them.
 // Sets the saved light or dark theme before the page draws, so it doesn't flash the other one first.
@@ -72,7 +69,6 @@ ${SITE_URL ? `<meta property="og:url" content="${SITE_URL}/${[t.lang, ...segs].j
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">` : ""}
 ${alternates}${segs.length ? "" : `\n${SITE_LD}`}
-${FONTS}
 ${THEME_SCRIPT}
 ${iconLinks("../".repeat(depth))}
 <link rel="stylesheet" href="${"../".repeat(depth)}assets/style.css">
@@ -94,7 +90,7 @@ ${body}
   ${segs[0] === "suggest" ? "" : `<a class="more-card" href="${to(t.lang, "suggest")}">${SUGGEST_ICON}<span><strong>${E(t.ui.suggestTitle)}</strong><small>${E(t.ui.suggestShort)}</small></span></a>`}
 </aside>
 <footer class="site-foot">
-  <a class="foot-link" href="${REPO_URL}" target="_blank" rel="noopener">${GITHUB_ICON}<span>GitHub</span></a>
+  <div class="foot-links"><a class="foot-link" href="${REPO_URL}" target="_blank" rel="noopener">${GITHUB_ICON}<span>GitHub</span></a><a class="foot-link" href="${to(t.lang, "privacy")}"><span>${E(t.ui.privacyTitle)}</span></a></div>
   <p>© ${new Date().getUTCFullYear()} ${E(t.ui.site)}</p>
 </footer>
 </div>

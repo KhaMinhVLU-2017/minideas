@@ -15,6 +15,8 @@ export const SUGGEST_KEY = "5981853d-1fdd-4f7f-9c1b-21ab1c13822a";
 // The newsletter: one Kit (kit.com) sign-up form per language, so each email goes only to readers of its language
 // (Kit's free plan sends a broadcast to the subscribers of chosen forms). Form ids are public, like the key above.
 export const KIT_FORMS = { en: 10201800, vi: 10201799 };
+// Where readers write about their data (named on the Privacy page)
+export const CONTACT_EMAIL = "hello@minideas.com";
 // The site's code, public on GitHub (linked from the footer), and its guide for writing for Minideas (linked from the
 // bottom of the Suggest page, whose form also takes the link to an article someone wrote)
 export const REPO_URL = "https://github.com/duyhthai/minideas";

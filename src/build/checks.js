@@ -16,7 +16,7 @@ export function checkContent() {
   problems.push(...LOAD_PROBLEMS);
   const seen = new Set(); // collections and ideas share one URL space
   for (const name of [...SHELF.flatMap(item => item.ideas ? [item.id, ...item.ideas.map(i => i.slug)] : [item.slug]), ...BOOKS.map(b => b.slug)]) {
-    if (seen.has(name) || ["home", "follow", "suggest"].includes(name)) problems.push(`the name "${name}" is used twice or is taken by the site (collections and ideas need different names)`);
+    if (seen.has(name) || ["home", "follow", "suggest", "privacy"].includes(name)) problems.push(`the name "${name}" is used twice or is taken by the site (collections and ideas need different names)`);
     seen.add(name);
   }
   // "Go deeper" links are in English on every language's page: a name, an address and one line on what's there
