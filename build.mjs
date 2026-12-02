@@ -33,6 +33,7 @@ import { BOOKS, LANGS, en } from "./src/content.js";
 import { Resvg } from "@resvg/resvg-js";
 import { mkdir, rm, writeFile, copyFile, rename, cp } from "node:fs/promises";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join, relative } from "node:path";
 import { ROOT, OUT, TMP, SITE_URL, SUGGEST_KEY, MOVED } from "./src/build/config.js";
 import { siteLinks } from "./src/build/layout.js";
@@ -87,13 +88,22 @@ for (const [from, to] of Object.entries(MOVED)) {
 }
 if (moves.length) files["_redirects"] = moves.join("\n") + "\n";
 // Cloudflare reads _headers (it isn't served): https only, no guessing file types, no framing by other sites, and only
-// the site's address sent to the sites it links to. Sketches are named after their shapes and renderer, so a changed
+// the site's address sent to the sites it links to. The Content-Security-Policy lets pages run only the site's own
+// scripts: site.js, and the few written inside pages (the theme, the root page's language pick), each allowed by its
+// fingerprint, collected here so the list always matches the pages. Forms send only to Kit and Web3Forms (connect-src;
+// without the script the browser posts them itself, and Kit's and Web3Forms' own pages take over, so form-action is
+// left open). Inline styles stay allowed: sketches set their pictures with style="…". Sketches are named after their shapes and renderer, so a changed
 // picture gets a new address and browsers can keep each one for a year; so do the fonts, whose names carry their
 // version. Everything else is checked on every visit.
+const inlineScripts = new Set();
+for (const [path, html] of Object.entries(files)) if (path.endsWith(".html"))
+  for (const [, js] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) inlineScripts.add(`'sha256-${createHash("sha256").update(js).digest("base64")}'`);
+const csp = ["default-src 'self'", `script-src 'self' ${[...inlineScripts].join(" ")}`, "style-src 'self' 'unsafe-inline'",
+  "connect-src 'self' https://app.kit.com https://api.web3forms.com", "object-src 'none'", "base-uri 'self'", "frame-ancestors 'self'"].join("; ");
 files["_headers"] = `/*
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
-  Content-Security-Policy: frame-ancestors 'self'
+  Content-Security-Policy: ${csp}
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
 /sketch/*
