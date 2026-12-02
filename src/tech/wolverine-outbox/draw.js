@@ -75,15 +75,16 @@ export default {
   },
   wolvStack(lb) {
     const t = lb.wolv;
-    let s = bust(30, 48) + bust(30, 110) + T(30, 156, t.players, { c: "sm", max: 58 });
-    s += A(54, 66, 102, 66, "thin", 7) + A(102, 72, 54, 120, "thin", 7);
-    s += R(92, 18, 140, 178, "ft", "", 10) + T(162, 38, "C# · .NET 10", { c: "b", size: 14 });
-    [["SignalR", "fk"], ["ASP.NET Core", "fk"], ["Mediator", "fk"], ["EF Core", "fk"], ["Wolverine", "fy"]].forEach(([k, f], i) => {
-      const y = 52 + i * 28;
-      s += R(104, y, 116, 24, f, f === "fk" ? "thin" : "", 6) + T(162, y + 17, k, { c: f === "fk" ? "" : "on", size: 13, max: 104 });
+    let s = bust(34, 40) + T(34, 82, t.roller, { c: "sm", max: 62 }) + A(56, 52, 86, 60, "thin", 7);
+    s += bust(18, 140) + bust(54, 140) + bust(36, 146) + T(36, 190, t.players, { c: "sm", max: 66 }) + A(86, 66, 50, 128, "thin dash", 7);
+    s += R(78, 8, 160, 206, "", "dash", 10) + T(158, 25, "C# · .NET 10", { c: "b", size: 14 }) + T(158, 39, "ASP.NET Core", { c: "sm mut", size: 11 });
+    [["SignalR", "fk"], ["Mediator", "fk"], [t.logic, "ft"], ["EF Core", "fk"], ["Wolverine", "fy"]].forEach(([k, f], i) => {
+      const y = 48 + i * 34;
+      s += R(88, y, 140, 20, f, f === "fy" ? "" : "thin", 6) + T(158, y + 15, k, { c: f === "fy" ? "on b" : f === "ft" ? "b" : "", size: 12.5, max: 128 });
+      if (i < 4) s += A(158, y + 22, 158, y + 32, "thin", 6);
     });
-    s += A(222, 148, 252, 104, "thin", 7) + db(282, 54, 58, 44) + T(282, 120, "Postgres", { c: "sm b" });
-    s += A(222, 176, 246, 170, "thin", 7) + queue(250, 150, 64, 34) + T(282, 198, "RabbitMQ", { c: "sm b" });
-    return s + T(160, 214, t.stackCap, { c: "sm mut", max: 300 });
+    s += db(284, 150, 52, 40) + T(284, 212, "Postgres", { c: "sm b" }) + A(232, 160, 254, 168, "thin", 7) + A(232, 194, 254, 184, "thin", 7);
+    s += A(284, 146, 284, 72, "thin dash", 7) + T(302, 104, t.after, { c: "sm mut", size: 10.5, max: 30 });
+    return s + T(283, 28, "RabbitMQ", { c: "sm b" }) + queue(254, 36, 58, 30);
   },
 };

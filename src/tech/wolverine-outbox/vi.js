@@ -19,7 +19,7 @@ export default {
       restart: "chạy lại\nsau khi sập", sent: "đã gửi", unsent: "chưa gửi", recCap: "outbox nằm trong Postgres, nên sập cũng không mất",
       handle: "xử lý lượt đổ", retry: "trục trặc thoáng qua? thử lại:", done: "xong", rule: "đổ khi chưa tới lượt? chờ cũng vô ích:", dead: "dead-letter queue", person: "người kiểm tra",
       click: "bấm Đổ đúng\ngiây cuối", timer: "hết giờ: tự đổ thay", first: "tới trước: được tính", second: "tới sau: bỏ qua",
-      players: "người chơi", stackCap: "một ngôn ngữ phía server, từ hub tới database",
+      roller: "một người\nđổ xúc xắc", logic: "game logic", players: "mọi người\nthấy nước đi",
     },
   },
 };

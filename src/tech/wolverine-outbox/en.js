@@ -19,7 +19,7 @@ export default {
       restart: "back up after\na crash", sent: "sent", unsent: "not sent yet", recCap: "the outbox is in Postgres, so a crash can’t wipe it",
       handle: "handle the roll", retry: "a passing hiccup? try again:", done: "done", rule: "a roll out of turn? waiting won’t help:", dead: "dead-letter queue", person: "a person checks",
       click: "clicks Roll at\nthe last second", timer: "time’s up: auto roll", first: "1st: counts", second: "2nd: skipped",
-      players: "players", stackCap: "one server language, from the hub to the database",
+      roller: "a player\nrolls", logic: "game logic", players: "everyone\nsees the move",
     },
   },
 };
