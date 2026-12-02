@@ -126,6 +126,7 @@ a:focus-visible, button:focus-visible, .track:focus-visible { outline: 3px solid
 .writer { margin: 0; }
 .byline .dateline { margin-top: 3px; }
 .avatar { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--f-blue); color: var(--on); font: 700 13px/36px var(--body); text-align: center; letter-spacing: .03em; }
+.avatar.owner { background: none; box-shadow: inset 0 0 0 1.5px var(--ink-2); color: var(--ink); }
 .byline > .avatar { width: 44px; height: 44px; font-size: 15px; line-height: 44px; }
 .byline a, .byline b { color: var(--ink); font-weight: 700; font-size: 16px; }
 .byline a { text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: 4px; }

@@ -2,7 +2,7 @@
 // from: links, tiles, the share button, "Go deeper", datelines and text formatting.
 import { E } from "../draw.js";
 import { BOOKS, LANGS, en } from "../content.js";
-import { INDEX, SITE_URL, REPO_URL } from "./config.js";
+import { INDEX, SITE_URL, REPO_URL, OWNER } from "./config.js";
 import { BRAND_MARK, THEME_ICONS, SHARE_ICONS, MAIL_ICON, SUGGEST_ICON, GITHUB_ICON, SHARE_ICON } from "./icons.js";
 import { COLLECTIONS, siteDate, LAUNCH, NEW_DAYS } from "./shelves.js";
 import { ogUrl } from "./pictures.js";
@@ -151,10 +151,11 @@ export function dateline(t, { date, by, author, source }, ...extra) {
 const unseen = (say, name) => say("\0").split("\0").map(s => s && `<span class="visually-hidden">${E(s)}</span>`).join(name);
 // the writer's name with small initials, in a tile's caption
 export const tileBy = (t, by, say = t.ui.by) => by ? `<span class="tile-by">${avatar(by)}${unseen(say, E(by.name))}</span>` : "";
-// a circle with the writer's initials (of their name's first and last word)
+// a circle with the writer's initials (of their name's first and last word), outlined for the site's owner and filled
+// for a contributor, so writers with similar initials (Duy Thai, Duy Chung) still look different
 function avatar(by) {
   const words = by.name.trim().split(/\s+/), initials = [words[0], ...(words.length > 1 ? [words.at(-1)] : [])].map(w => Array.from(w)[0]).join("");
-  return `<span class="avatar" aria-hidden="true">${E(initials.toLocaleUpperCase("vi"))}</span>`;
+  return `<span class="avatar${by.name.trim() === OWNER.name ? " owner" : ""}" aria-hidden="true">${E(initials.toLocaleUpperCase("vi"))}</span>`;
 }
 // The writer's initials, and beside them their name with the date line (when) under it
 function byline(t, by, say, when) {
