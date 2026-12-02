@@ -121,7 +121,7 @@ export function deeper(t, resources, text) {
   <h2>${E(t.ui.deeperTitle)}</h2>
   <p>${E(t.ui.deeperIntro)}</p>
   <div class="links">
-    ${resources.map(r => `<a href="${r.url}" target="_blank" rel="noopener"><strong>${E(r.name)}</strong><span>${E(r.about)}</span></a>`).join("\n    ")}
+    ${resources.map(r => `<a href="${E(r.url)}" target="_blank" rel="noopener"><strong>${E(r.name)}</strong><span>${E(r.about)}</span></a>`).join("\n    ")}
   </div>
   ${text.source ? `<p class="source">${E(text.source)}</p>` : ""}
 </section>`;

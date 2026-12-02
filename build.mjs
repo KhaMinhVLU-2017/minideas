@@ -14,6 +14,7 @@
 //   404.html                         for addresses that don't exist (hosts serve it at any depth)
 //   sitemap.xml, robots.txt          every page's address, for search engines
 //   _redirects                       old addresses of pages whose slug changed (MOVED in config.js), for Cloudflare
+//   _headers                         security headers on every response, and a year's caching for the sketches, for Cloudflare
 //   Outside dist/, never deployed: node_modules/.cache/newsletter.html, ready-to-paste emails for the newest stacks
 //   (the dev server shows it at /newsletter/)
 //
@@ -83,6 +84,18 @@ for (const [from, to] of Object.entries(MOVED)) {
   }
 }
 if (moves.length) files["_redirects"] = moves.join("\n") + "\n";
+// Cloudflare reads _headers (it isn't served): https only, no guessing file types, no framing by other sites, and only
+// the site's address sent to the sites it links to. Sketches are named after their shapes and renderer, so a changed
+// picture gets a new address and browsers can keep each one for a year; everything else is checked on every visit.
+files["_headers"] = `/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+/sketch/*
+  Cache-Control: public, max-age=31536000, immutable
+`;
 if (problems.length) fail();
 
 /* ---------- write ---------- */

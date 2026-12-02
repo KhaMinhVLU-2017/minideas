@@ -20,7 +20,10 @@ export function checkContent() {
     seen.add(name);
   }
   // "Go deeper" links are in English on every language's page: a name, an address and one line on what's there
-  for (const item of SHELF) for (const r of item.resources || []) if (!r.name || !r.url || !r.about) problems.push(`"${item.id || item.slug}": a link needs a name, a url and an about line (${r.url || r.name})`);
+  for (const item of SHELF) for (const r of item.resources || []) {
+    if (!r.name || !r.url || !r.about) problems.push(`"${item.id || item.slug}": a link needs a name, a url and an about line (${r.url || r.name})`);
+    else if (!/^https:\/\/\S+$/.test(r.url)) problems.push(`"${item.id || item.slug}": a link should start with https:// (${r.url})`);
+  }
   for (const item of SHELF) if (!langsOf(item).length) problems.push(`"${item.id || item.slug}": no text in any language (src/tech/<topic>/en.js or vi.js)`);
   for (const t of LANGS) {
     if (!KIT_FORMS[t.lang]) problems.push(`${t.lang}: no Kit form for the email sign-up (KIT_FORMS in src/build/config.js)`);
