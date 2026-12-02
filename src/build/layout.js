@@ -7,9 +7,6 @@ import { BRAND_MARK, THEME_ICONS, SHARE_ICONS, MAIL_ICON, SUGGEST_ICON, GITHUB_I
 import { COLLECTIONS, siteDate, LAUNCH, NEW_DAYS } from "./shelves.js";
 import { ogUrl } from "./pictures.js";
 
-export const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Lexend:wght@400;600;700&family=Patrick+Hand&display=swap">`;
 // The icon (src/assets/icon.svg, a bulb with an "m" filament) becomes the favicon, app icons and web manifest
 // (written by build.mjs); every page links them.
 // Sets the saved light or dark theme before the page draws, so it doesn't flash the other one first.
@@ -72,7 +69,6 @@ ${SITE_URL ? `<meta property="og:url" content="${SITE_URL}/${[t.lang, ...segs].j
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">` : ""}
 ${alternates}${segs.length ? "" : `\n${SITE_LD}`}
-${FONTS}
 ${THEME_SCRIPT}
 ${iconLinks("../".repeat(depth))}
 <link rel="stylesheet" href="${"../".repeat(depth)}assets/style.css">
@@ -94,8 +90,8 @@ ${body}
   ${segs[0] === "suggest" ? "" : `<a class="more-card" href="${to(t.lang, "suggest")}">${SUGGEST_ICON}<span><strong>${E(t.ui.suggestTitle)}</strong><small>${E(t.ui.suggestShort)}</small></span></a>`}
 </aside>
 <footer class="site-foot">
-  <a class="foot-link" href="${REPO_URL}" target="_blank" rel="noopener">${GITHUB_ICON}<span>GitHub</span></a>
-  <p>© ${new Date().getUTCFullYear()} ${E(t.ui.site)} · by ${E(OWNER)}</p>
+  <div class="foot-links"><a class="foot-link" href="${REPO_URL}" target="_blank" rel="noopener">${GITHUB_ICON}<span>GitHub</span></a><a class="foot-link" href="${to(t.lang, "privacy")}"><span>${E(t.ui.privacyTitle)}</span></a></div>
+  <p>© ${new Date().getUTCFullYear()} ${E(t.ui.site)}</p>
 </footer>
 </div>
 </body>
@@ -121,7 +117,7 @@ export function deeper(t, resources, text) {
   <h2>${E(t.ui.deeperTitle)}</h2>
   <p>${E(t.ui.deeperIntro)}</p>
   <div class="links">
-    ${resources.map(r => `<a href="${r.url}" target="_blank" rel="noopener"><strong>${E(r.name)}</strong><span>${E(r.about)}</span></a>`).join("\n    ")}
+    ${resources.map(r => `<a href="${E(r.url)}" target="_blank" rel="noopener"><strong>${E(r.name)}</strong><span>${E(r.about)}</span></a>`).join("\n    ")}
   </div>
   ${text.source ? `<p class="source">${E(text.source)}</p>` : ""}
 </section>`;
@@ -136,27 +132,34 @@ export const linked = (s, t) => E(s).replace(/`([^`]+)`/g, "<code>$1</code>")
   .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>')
   .replace(/\[([^\]]+)\]\(([a-z0-9-]+)\)/g, (_, words, slug) => { siteLinks.push([t.lang, slug]); return `<a href="${linker(2)(t.lang, slug)}">${words}</a>`; });
 
-// "By Anna Nguyen" (say: t.ui.by), with the name linked to the writer's site if `by` has one
-export const writer = (say, by) => E(say("\0")).replace("\0", by.url ? `<a href="${E(by.url)}" target="_blank" rel="author noopener">${E(by.name)}</a>` : E(by.name));
-// "Published 8 November 2026" (or where a review first appeared), plus any extras such as reading time, after the
-// writer's byline when a contributor wrote it.
-// item: a collection, standalone idea or book, with its date, its writer (`by`, set only when it isn't Duy; "Review by"
-// for a book, so it isn't mistaken for the book's author) and, for a book, any `source`.
+// the writer's name, linked to their site if `by` has one
+const nameLink = by => by.url ? `<a href="${E(by.url)}" target="_blank" rel="author noopener">${E(by.name)}</a>` : E(by.name);
+// "By Anna Nguyen" (say: t.ui.by)
+export const writer = (say, by) => E(say("\0")).replace("\0", nameLink(by));
+// "Published 8 November 2026" (or where a review first appeared), plus any extras such as reading time, under the
+// writer's name, beside their initials.
+// item: a collection, idea or book, with its date, its writer (`by`) and, for a book, any `source`.
 export function dateline(t, { date, by, author, source }, ...extra) {
   const line = E(source ? t.ui.publishedOn(source, "\0") : t.ui.published("\0")).replace("\0", `<time datetime="${date}">${E(t.ui.date(date))}</time>`);
-  return (by ? byline(author ? t.ui.reviewBy : t.ui.by, by) : "") + `<p class="dateline">${[line, ...extra.map(E)].join(" · ")}</p>`;
+  const when = `<p class="dateline">${[line, ...extra.map(E)].join(" · ")}</p>`;
+  return by ? byline(t, by, author ? t.ui.reviewBy : t.ui.by, when) : when;
 }
-// "By Anna Nguyen" with small initials, in a tile's caption: an idea someone else wrote in a collection
-// a contributor's name on a tile ("Review by …" on a book's, say: t.ui.reviewBy); nothing for the owner's own stacks
-export const tileBy = (t, by, say = t.ui.by) => by ? `<span class="tile-by">${avatar(by)}${E(say(by.name))}</span>` : "";
-// a circle with a contributor's initials (of their name's first and last word)
+// The initials mean "who wrote this" everywhere on the site, so next to them a writer's name stands alone, a book's
+// reviewer's too (a book's page and tile name its author in plain text, without initials). Text without the initials
+// (share images, newsletter drafts, the feed) says "By …", or "Review by …" for a book. Screen readers skip the
+// initials, so they still hear that (say: t.ui.by, or t.ui.reviewBy for a book), hidden on screen.
+const unseen = (say, name) => say("\0").split("\0").map(s => s && `<span class="visually-hidden">${E(s)}</span>`).join(name);
+// the writer's name with small initials, in a tile's caption
+export const tileBy = (t, by, say = t.ui.by) => by ? `<span class="tile-by">${avatar(by)}${unseen(say, E(by.name))}</span>` : "";
+// a circle with the writer's initials (of their name's first and last word), outlined for the site's owner and filled
+// for a contributor, so writers with similar initials (Duy Thai, Duy Chung) still look different
 function avatar(by) {
   const words = by.name.trim().split(/\s+/), initials = [words[0], ...(words.length > 1 ? [words.at(-1)] : [])].map(w => Array.from(w)[0]).join("");
-  return `<span class="avatar" aria-hidden="true">${E(initials.toLocaleUpperCase("vi"))}</span>`;
+  return `<span class="avatar${by.name.trim() === OWNER.name ? " owner" : ""}" aria-hidden="true">${E(initials.toLocaleUpperCase("vi"))}</span>`;
 }
-// A contributor's name on its own line (above the date, if there is one), after their initials
-export function byline(say, by) {
-  return `<p class="byline">${avatar(by)}<span>${by.url ? writer(say, by) : E(say("\0")).replace("\0", `<b>${E(by.name)}</b>`)}</span></p>`;
+// The writer's initials, and beside them their name with the date line (when) under it
+function byline(t, by, say, when) {
+  return `<div class="byline">${avatar(by)}<div><p class="writer">${unseen(say, by.url ? nameLink(by) : `<b>${E(by.name)}</b>`)}</p>${when}</div></div>`;
 }
 // minutes to read an article, at the language's reading speed in words per minute
 export function readMinutes(t, bl) {

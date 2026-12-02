@@ -26,7 +26,7 @@ Read `CLAUDE.md` first: "Writing explainers", "Vietnamese text", "Drawing pitfal
 ## 1. The shape
 
 - On the shelf (`SHELF` in `src/tech/index.js`, `BOOKS` in `src/books/index.js`), or in its collection's `ideas`.
-- `date` (explainers) or `added` (books) set; `by` set for a contributor and left out for Duy's own; `related`, if set, points to a stack that exists.
+- `date` (explainers) or `added` (books) set, and an idea added to an existing collection after it was published has its own `date`; `by` set for a contributor and left out for Duy's own; `related`, if set, points to a stack that exists.
 - Slug and drawing names: English, not `home`, `follow` or `suggest`, and not clashing with anything else in `src/`.
 
 ## 2. Explainers: the learning path and the writing

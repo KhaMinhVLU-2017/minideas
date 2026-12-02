@@ -23,7 +23,7 @@ Ask about anything below you can't tell from the request. Ask everything in one 
 
 - **The topic** and the source material: none, the owner's slides or notes, a course, or a contributor's draft. Read all of it.
 - **Its form.** Most new explainers are a *standalone idea* (3–12 panels). A *collection* (several stacks that build on each other, in chapters) needs the owner's agreement; a contributor talks to the owner in an issue first. A *new idea in an existing collection* goes in that topic's folder, and needs text in every language the collection already has, because a collection in a language needs all its ideas in it.
-- **Credit.** A contributor's collection or standalone idea sets `by` in `stack.js`: their name, or `{ name, url }` to link their site (https). An idea they add to an existing collection sets `by` on that idea in `ideas`. Duy's own leave it out. A draft sent through the Suggest form usually has the name and site to show in its `credit` field (“Your name and site”); if it's empty, ask for the name they want shown.
+- **Credit.** A contributor's collection or standalone idea sets `by` in `stack.js`: their name, or `{ name, url }` to link their site (https). An idea they add to an existing collection sets `by` on that idea in `ideas`. Duy's own leave it out; the build credits them to him. A draft sent through the Suggest form usually has the name and site to show in its `credit` field (“Your name and site”); if it's empty, ask for the name they want shown.
 - **Languages.** The owner's stacks go out in both. A contributor can write one, and the other is translated later.
 - **A contributor's draft:** keep their explanations and examples, reshape them into panels, and list every change of substance for them.
 
@@ -52,7 +52,7 @@ Wait for an OK (or changes) before going on.
 
 Copy `src/tech/graph-databases/` to `src/tech/<slug>/` (a new topic) or work in the existing folder (a new idea).
 
-- `stack.js`: `slug`, `date` (the day it goes on the site: today; tell the owner to change it if it goes live later), `by` (a contributor's name), `panels`, `resources`, optional `related` (suggest one stack to read next). For a collection: `id`, `chapters` and `ideas` instead (see `ai-fundamentals`).
+- `stack.js`: `slug`, `date` (the day it goes on the site: today; tell the owner to change it if it goes live later), `by` (a contributor's name), `panels`, `resources`, optional `related` (suggest one stack to read next). For a collection: `id`, `chapters` and `ideas` instead (see `ai-fundamentals`). A new idea in an existing collection gets its own `date` (today), since it would otherwise show the collection's.
 - `en.js` / `vi.js`: `ideas[slug]` with `title`, `gist`, and one `[heading, text]` per panel, plus `art` for the drawing labels and, for a collection, `collections[id]`. Keep the two files line-aligned so they read side by side.
 - Vietnamese follows "Vietnamese text" in CLAUDE.md, written as a Vietnamese tech writer would rather than translated word for word, titles especially.
 - **Go deeper links:** every page must open without an account. Fetch each URL to confirm it loads and says what the description claims. No vendor training portals behind a login. Name each link after its page’s title, adding “– Site” when the title alone is generic (“Graph database – Wikipedia”); a site’s home page goes by the site’s name. Its `about` line says what’s there; both stay in English in every language, in `stack.js`. Several links to one site shouldn’t all read “Neo4j”.

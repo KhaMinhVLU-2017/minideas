@@ -1,8 +1,8 @@
-// The site's other pages: Follow, You're subscribed, Suggest, 404 and the root page that picks a language.
+// The site's other pages: Follow, You're subscribed, Suggest, Privacy, 404 and the root page that picks a language.
 import { E } from "../draw.js";
 import { LANGS, en, vi } from "../content.js";
-import { INDEX, SITE_URL, SUGGEST_KEY, KIT_FORMS, CONTRIBUTE_URL } from "./config.js";
-import { FONTS, iconLinks, SITE_LD, linker, shell, feedTitle, THEME_SCRIPT } from "./layout.js";
+import { INDEX, SITE_URL, SUGGEST_KEY, KIT_FORMS, CONTRIBUTE_URL, CONTACT_EMAIL } from "./config.js";
+import { iconLinks, SITE_LD, linker, shell, feedTitle, THEME_SCRIPT, linked } from "./layout.js";
 import { BRAND_MARK, DONE_ICON, MAIL_ICON, RSS_ICON, GITHUB_ICON } from "./icons.js";
 import { shelfIn, booksIn } from "./shelves.js";
 import { ogUrl } from "./pictures.js";
@@ -30,7 +30,7 @@ export function followPage(t) {
       <button class="btn primary" type="submit">${E(u.emailSubscribe)}</button>
     </div>
     <p class="form-status" role="status" aria-live="polite"></p>
-    <p class="field-note">${E(u.emailVia)}</p>
+    <p class="field-note">${E(u.emailVia)} <a href="${to(t.lang, "privacy")}">${E(u.privacyTitle)}</a></p>
   </form>
   <div class="form-thanks" id="email-thanks" hidden>${DONE_ICON}<p>${E(u.emailThanks)}</p></div>
 </section>
@@ -85,7 +85,7 @@ export function suggestPage(t) {
   ${field("email", u.suggestEmail, `<input id="s-email" name="email" type="email" maxlength="200" autocomplete="email">`, true, u.suggestEmailNote)}
   <button class="btn primary" type="submit">${E(u.suggestSend)}</button>
   <p class="form-status" role="status" aria-live="polite"></p>
-  <p class="field-note">${E(u.suggestVia)}</p>
+  <p class="field-note">${E(u.suggestVia)} <a href="${to(t.lang, "privacy")}">${E(u.privacyTitle)}</a></p>
 </form>
 <div class="suggest-thanks" id="suggest-thanks" hidden>
   ${DONE_ICON}
@@ -94,6 +94,26 @@ export function suggestPage(t) {
 <p class="write-own">${GITHUB_ICON}<span><strong>${E(u.writeGit[0])}</strong> ${E(u.writeGit[1])} <a href="${CONTRIBUTE_URL}" target="_blank" rel="noopener">${E(u.writeHow)}</a></span></p>
 </main>`;
   return shell({ t, depth: 2, segs: ["suggest"], title: `${u.suggestTitle} · ${u.site}`, desc: u.suggestLede, body, og: `og/${t.lang}/home.png` });
+}
+
+// Privacy: what the site collects (the two forms' fields), what it doesn't, the services a reader's browser talks to,
+// and where to write to have data deleted. Linked from the footer and from under each form. Change PRIVACY_DATE when
+// the text changes, and the page whenever the site starts using a new service.
+const PRIVACY_DATE = "2026-12-02";
+export function privacyPage(t) {
+  const to = linker(2), u = t.ui, mail = `<a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>`;
+  const body = `<main>
+<a class="back" href="${to(t.lang)}">← ${E(u.allTopics)}</a>
+<section class="hero">
+  <h1>${E(u.privacyTitle)}</h1>
+  <p class="lede">${E(u.privacyLede)}</p>
+  <p class="dateline">${E(u.privacyUpdated).replace("\0", `<time datetime="${PRIVACY_DATE}">${E(u.date(PRIVACY_DATE))}</time>`)}</p>
+</section>
+<article class="review">
+${u.privacy.map(([h, text]) => `<h2>${E(h)}</h2>\n<p>${linked(text, t).replace("\0", mail)}</p>`).join("\n")}
+</article>
+</main>`;
+  return shell({ t, depth: 2, segs: ["privacy"], title: `${u.privacyTitle} · ${u.site}`, desc: u.privacyLede, body, og: `og/${t.lang}/home.png` });
 }
 
 // 404.html: the host serves it for any address that doesn't exist, at any depth, so every link starts at the site
@@ -106,7 +126,6 @@ export function notFoundPage() {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>${E(vi.ui.notFound)} · ${E(vi.ui.site)}</title>
-${FONTS}
 ${THEME_SCRIPT}
 ${iconLinks("/")}
 <link rel="stylesheet" href="/assets/style.css">
@@ -164,7 +183,6 @@ ${SITE_URL ? `<meta property="og:url" content="${SITE_URL}/">
 <noscript><meta http-equiv="refresh" content="0; url=vi/${INDEX}"></noscript>
 ${SITE_LD}
 ${[vi, en].map(t => `<link rel="alternate" type="application/rss+xml" title="${E(feedTitle(t))}" href="${t.lang}/feed.xml">`).join("\n")}
-${FONTS}
 ${THEME_SCRIPT}
 ${iconLinks("")}
 <link rel="stylesheet" href="assets/style.css">

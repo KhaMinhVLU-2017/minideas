@@ -2,7 +2,7 @@
 import { E } from "../draw.js";
 import { LANGS } from "../content.js";
 import { join } from "node:path";
-import { ROOT, SITE_URL, OWNER } from "./config.js";
+import { ROOT, SITE_URL } from "./config.js";
 import { feedTitle, writer } from "./layout.js";
 import { shelfIn, booksIn } from "./shelves.js";
 import { ogUrl, ideaImage, bookImage, collectionImage } from "./pictures.js";
@@ -38,7 +38,7 @@ ${items.map(x => `<item>
   <link>${home}${x.name}/</link>
   <guid isPermaLink="true">${home}${x.name}/</guid>
   <pubDate>${new Date(`${x.date}T00:00:00Z`).toUTCString()}</pubDate>
-  <dc:creator>${E(x.by?.name || OWNER)}</dc:creator>
+  <dc:creator>${E(x.by.name)}</dc:creator>
   <description>${E(`<p><img src="${ogUrl(x.og)}" alt="" width="1200" height="630"></p><p>${E(x.text)}</p>`)}</description>
 </item>`).join("\n")}
 </channel>

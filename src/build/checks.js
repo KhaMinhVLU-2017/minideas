@@ -16,11 +16,14 @@ export function checkContent() {
   problems.push(...LOAD_PROBLEMS);
   const seen = new Set(); // collections and ideas share one URL space
   for (const name of [...SHELF.flatMap(item => item.ideas ? [item.id, ...item.ideas.map(i => i.slug)] : [item.slug]), ...BOOKS.map(b => b.slug)]) {
-    if (seen.has(name) || ["home", "follow", "suggest"].includes(name)) problems.push(`the name "${name}" is used twice or is taken by the site (collections and ideas need different names)`);
+    if (seen.has(name) || ["home", "follow", "suggest", "privacy"].includes(name)) problems.push(`the name "${name}" is used twice or is taken by the site (collections and ideas need different names)`);
     seen.add(name);
   }
   // "Go deeper" links are in English on every language's page: a name, an address and one line on what's there
-  for (const item of SHELF) for (const r of item.resources || []) if (!r.name || !r.url || !r.about) problems.push(`"${item.id || item.slug}": a link needs a name, a url and an about line (${r.url || r.name})`);
+  for (const item of SHELF) for (const r of item.resources || []) {
+    if (!r.name || !r.url || !r.about) problems.push(`"${item.id || item.slug}": a link needs a name, a url and an about line (${r.url || r.name})`);
+    else if (!/^https:\/\/\S+$/.test(r.url)) problems.push(`"${item.id || item.slug}": a link should start with https:// (${r.url})`);
+  }
   for (const item of SHELF) if (!langsOf(item).length) problems.push(`"${item.id || item.slug}": no text in any language (src/tech/<topic>/en.js or vi.js)`);
   for (const t of LANGS) {
     if (!KIT_FORMS[t.lang]) problems.push(`${t.lang}: no Kit form for the email sign-up (KIT_FORMS in src/build/config.js)`);
@@ -34,9 +37,12 @@ export function checkContent() {
       else if (it.panels.length !== idea.panels.length) problems.push(`${t.lang}/${idea.slug}: ${it.panels.length} panels of text, ${idea.panels.length} drawings`);
     }
   }
-  // each shelf item shows when it was published: a collection on its own page (not on each idea), a standalone idea on its page
+  // each shelf item shows when it was published, on its own page and on each of a collection's ideas: the idea's own
+  // `date` if it was added later, or else the collection's
   const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
   for (const item of SHELF) if (!ISO_DATE.test(item.date || "")) problems.push(`"${item.id || item.slug}": no date (YYYY-MM-DD)`);
+  for (const c of SHELF) for (const idea of c.ideas || []) if (idea.date && !(ISO_DATE.test(idea.date) && idea.date >= c.date))
+    problems.push(`"${idea.slug}": its date should be YYYY-MM-DD, no earlier than its collection's (${c.date})`);
   // A book needs text in one language at least (the other can be translated later); a translation must match the
   // original's panels and sections.
   for (const b of BOOK_PARTS) {

@@ -10,10 +10,12 @@
 //   <lang>/follow/index.html         how to follow new card stacks: an email sign-up (Kit), then the RSS feed
 //   <lang>/follow/confirmed/index.html  where Kit sends new subscribers after they confirm (not in the sitemap)
 //   <lang>/suggest/index.html        a form for suggesting a topic or sending an article's link (Web3Forms emails it)
+//   <lang>/privacy/index.html        what the site collects and who sees it
 //   <lang>/feed.xml                  RSS: everything on the shelves, newest first
 //   404.html                         for addresses that don't exist (hosts serve it at any depth)
 //   sitemap.xml, robots.txt          every page's address, for search engines
 //   _redirects                       old addresses of pages whose slug changed (MOVED in config.js), for Cloudflare
+//   _headers                         security headers on every response, and a year's caching for sketches and fonts, for Cloudflare
 //   Outside dist/, never deployed: node_modules/.cache/newsletter.html, ready-to-paste emails for the newest stacks
 //   (the dev server shows it at /newsletter/)
 //
@@ -29,8 +31,9 @@
 import { E } from "./src/draw.js";
 import { BOOKS, LANGS, en } from "./src/content.js";
 import { Resvg } from "@resvg/resvg-js";
-import { mkdir, rm, writeFile, copyFile, rename } from "node:fs/promises";
+import { mkdir, rm, writeFile, copyFile, rename, cp } from "node:fs/promises";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join, relative } from "node:path";
 import { ROOT, OUT, TMP, SITE_URL, SUGGEST_KEY, MOVED } from "./src/build/config.js";
 import { siteLinks } from "./src/build/layout.js";
@@ -38,7 +41,7 @@ import { COLLECTIONS, ALL_IDEAS, shelfIn, BOOK_PARTS, bookPhotos, photoSource, b
 import { problems, fail, checkContent } from "./src/build/checks.js";
 import { sketches, images, writePictures } from "./src/build/pictures.js";
 import { homePage, collectionPage, bookStackPage, ideaPage, bookPage } from "./src/build/pages.js";
-import { followPage, confirmedPage, suggestPage, notFoundPage, rootPage } from "./src/build/site-pages.js";
+import { followPage, confirmedPage, suggestPage, privacyPage, notFoundPage, rootPage } from "./src/build/site-pages.js";
 import { feed, NEWSLETTER, newsletterPage } from "./src/build/feed.js";
 
 /* ---------- check ---------- */
@@ -52,6 +55,7 @@ for (const t of LANGS) {
   files[`${t.lang}/follow/index.html`] = followPage(t);
   files[`${t.lang}/follow/confirmed/index.html`] = confirmedPage(t);
   files[`${t.lang}/suggest/index.html`] = suggestPage(t);
+  files[`${t.lang}/privacy/index.html`] = privacyPage(t);
   for (const item of shelfIn(t)) {
     if (!item.ideas) { files[`${t.lang}/${item.slug}/index.html`] = ideaPage(t, item); continue; }
     files[`${t.lang}/${item.id}/index.html`] = collectionPage(t, item);
@@ -83,6 +87,30 @@ for (const [from, to] of Object.entries(MOVED)) {
   }
 }
 if (moves.length) files["_redirects"] = moves.join("\n") + "\n";
+// Cloudflare reads _headers (it isn't served): https only, no guessing file types, no framing by other sites, and only
+// the site's address sent to the sites it links to. The Content-Security-Policy lets pages run only the site's own
+// scripts: site.js, and the few written inside pages (the theme, the root page's language pick), each allowed by its
+// fingerprint, collected here so the list always matches the pages. Forms send only to Kit and Web3Forms (connect-src;
+// without the script the browser posts them itself, and Kit's and Web3Forms' own pages take over, so form-action is
+// left open). Inline styles stay allowed: sketches set their pictures with style="…". Sketches are named after their shapes and renderer, so a changed
+// picture gets a new address and browsers can keep each one for a year; so do the fonts, whose names carry their
+// version. Everything else is checked on every visit.
+const inlineScripts = new Set();
+for (const [path, html] of Object.entries(files)) if (path.endsWith(".html"))
+  for (const [, js] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) inlineScripts.add(`'sha256-${createHash("sha256").update(js).digest("base64")}'`);
+const csp = ["default-src 'self'", `script-src 'self' ${[...inlineScripts].join(" ")}`, "style-src 'self' 'unsafe-inline'",
+  "connect-src 'self' https://app.kit.com https://api.web3forms.com", "object-src 'none'", "base-uri 'self'", "frame-ancestors 'self'"].join("; ");
+files["_headers"] = `/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: ${csp}
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+/sketch/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+`;
 if (problems.length) fail();
 
 /* ---------- write ---------- */
@@ -93,6 +121,7 @@ for (const [path, html] of Object.entries(files)) {
 }
 await mkdir(join(TMP, "assets"), { recursive: true });
 for (const f of ["style.css", "site.js"]) await copyFile(join(ROOT, "src/assets", f), join(TMP, "assets", f));
+await cp(join(ROOT, "src/assets/fonts"), join(TMP, "assets/fonts"), { recursive: true });
 // icons at the site root, where browsers and phones look for them
 const iconSvg = readFileSync(join(ROOT, "src/assets/icon.svg"));
 const iconPng = size => new Resvg(iconSvg, { fitTo: { mode: "width", value: size } }).render().asPng();

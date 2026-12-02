@@ -95,6 +95,16 @@ export default {
     rssLine: "Dùng ứng dụng đọc tin (RSS)?",
     copyFeed: "Sao chép",
     copiedShort: "Đã sao chép",
+    // the Privacy page: what the site collects and who sees it; [words](https://…) links, as in card text
+    privacyTitle: "Quyền riêng tư",
+    privacyLede: "Minideas thu thập ít thông tin nhất có thể: không quảng cáo, không theo dõi, không cookie.",
+    privacyUpdated: "Cập nhật lần cuối \0",
+    privacy: [
+      ["Thông tin bạn gửi", "Khi bạn đăng ký nhận email, địa chỉ của bạn được lưu ở [Kit](https://kit.com/privacy), dịch vụ gửi email của Minideas. Địa chỉ này chỉ dùng để gửi email của Minideas, và cuối mỗi email đều có link hủy đăng ký chỉ với một cú nhấp. Khi bạn dùng trang Gợi ý hoặc gửi bài, nội dung bạn nhập (chủ đề, và nếu có, chi tiết, link, tên, trang web và email) được gửi đến email của chúng tôi qua [Web3Forms](https://web3forms.com). Chúng tôi chỉ dùng nó để đọc gợi ý, trả lời bạn và ghi tên bạn nếu bài của bạn được đăng."],
+      ["Những gì chúng tôi không thu thập", "Không tài khoản, không quảng cáo, không công cụ thống kê, không cookie. Giao diện sáng/tối và ngôn ngữ bạn chọn được lưu ngay trên trình duyệt của bạn và không được gửi đi đâu cả."],
+      ["Lưu trữ trang web", "[Cloudflare](https://www.cloudflare.com/privacypolicy/) lưu trữ trang web, kể cả phông chữ. Như mọi dịch vụ lưu trữ web, Cloudflare thấy từng lượt truy cập (địa chỉ IP của bạn và trang bạn mở) để gửi trang đến bạn và bảo vệ trang web. Ngoài lúc gửi hai biểu mẫu kể trên, trình duyệt của bạn không kết nối tới dịch vụ nào khác."],
+      ["Xóa dữ liệu hoặc đặt câu hỏi", "Muốn xóa email hay gợi ý của bạn, hoặc có câu hỏi về dữ liệu của mình, hãy viết cho chúng tôi tại \0."],
+    ],
     notFound: "Không tìm thấy trang này",
     notFoundText: "Có thể liên kết đã cũ hoặc bị gõ sai.",
     homeLink: "Về trang chủ",

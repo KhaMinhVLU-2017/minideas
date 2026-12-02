@@ -25,11 +25,13 @@ export function art(t, [fn, ...args], where) {
 // (style.css, .sk): every card shows at once (Chrome doesn't reliably load lazy images in a sideways scroller) and
 // only the current theme's picture downloads; its path starts at the site root, because a url() in a custom property
 // resolves against the stylesheet that uses it. Elsewhere (lazy) it's a pair of lazy images, and the hidden theme's
-// one never loads.
+// one never loads. The name also covers the renderer, so a change to src/sketch.js gives every picture a new address:
+// browsers keep them for a year (_headers in build.mjs).
+const SKETCHER = readFileSync(join(ROOT, "src/sketch.js"), "utf8");
 export const sketches = {}; // path → what to render; written after the pages, cached like the preview images
 export function sketchPicture(svg, { viewBox = "0 0 320 220", label = "", lazy = false } = {}) {
   const [, , w, h] = viewBox.split(" ").map(Number), shapes = sketchShapes(svg), url = {};
-  const id = createHash("sha1").update(viewBox + shapes).digest("hex").slice(0, 12);
+  const id = createHash("sha1").update(SKETCHER + viewBox + shapes).digest("hex").slice(0, 12);
   for (const theme of ["light", "dark"]) {
     const path = `sketch/${id}-${theme}.webp`;
     sketches[path] = { drawing: shapes, theme, viewBox };
@@ -110,9 +112,8 @@ export async function writePictures(dir) {
     await mkdir(dirname(join(dir, path)), { recursive: true });
     await writeFile(join(dir, path), await readFile(cached));
   }
-  const sketcher = readFileSync(join(ROOT, "src/sketch.js"), "utf8");
   for (const [path, o] of Object.entries(sketches)) {
-    const key = createHash("sha1").update(sketcher + JSON.stringify(o)).digest("hex");
+    const key = createHash("sha1").update(SKETCHER + JSON.stringify(o)).digest("hex");
     const cached = join(CACHE, `${key}.webp`);
     if (!existsSync(cached)) { await writeFile(cached, await renderSketch(o.drawing, o.theme, o.viewBox)); rendered++; }
     await mkdir(dirname(join(dir, path)), { recursive: true });
