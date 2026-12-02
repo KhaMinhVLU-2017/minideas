@@ -12,7 +12,7 @@ Everything you write carries your name: on its page and on the preview card peop
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/byline-page.png" alt="A sample explainer, “How paying by QR code works”, with “By Your Name” and the writer's initials under its title"></td>
+<td width="50%"><img src="docs/images/byline-page.png" alt="A sample explainer, “How paying by QR code works”, with the writer's initials and “Your Name” under its title"></td>
 <td width="50%"><img src="docs/images/byline-share.png" alt="The link preview card for the same page, with “By Your Name” above the title"></td>
 </tr>
 <tr>

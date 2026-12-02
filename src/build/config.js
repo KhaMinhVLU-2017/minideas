@@ -19,9 +19,8 @@ export const KIT_FORMS = { en: 10201800, vi: 10201799 };
 // bottom of the Suggest page, whose form also takes the link to an article someone wrote)
 export const REPO_URL = "https://github.com/duyhthai/minideas";
 export const CONTRIBUTE_URL = `${REPO_URL}/blob/main/CONTRIBUTING.md`;
-// Who wrote everything without a `by`: pages don't say so (only other writers get a byline), but the footer
-// ("© 2026 Minideas · by Duy Thai", in both languages) and feed items name him
-export const OWNER = "Duy Thai";
+// Who wrote every stack without a `by` (src/content.js gives them this one): a name, or { name, url }
+export const OWNER = { name: "Duy Thai", url: "https://github.com/duyhthai/" };
 // The home page's preview shows these three stacks (a collection, standalone idea or book each), chosen by hand so the
 // picture says what the site is, tech and books, and doesn't change with every new stack (apps cache previews for weeks)
 export const HOME_PREVIEW = ["ai-fundamentals", "the-shallows", "graph-databases"];

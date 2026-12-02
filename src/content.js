@@ -7,6 +7,7 @@
 import { existsSync } from "node:fs";
 import { SHELF as TOPICS } from "./tech/index.js";
 import { BOOKS as BOOK_NAMES } from "./books/index.js";
+import { OWNER } from "./build/config.js";
 import enUi from "./i18n/en.js";
 import viUi from "./i18n/vi.js";
 
@@ -48,13 +49,15 @@ for (const name of BOOK_NAMES) {
   BOOKS.push(book);
   for (const [n, draw] of Object.entries(await load(`./books/${name}/draw.js`) || {})) add(ART, n, draw, "drawings", `src/books/${name}/draw.js`);
 }
+// A collection, standalone idea or book without a `by` is Duy's, and says so like everyone else's.
+for (const item of [...SHELF, ...BOOKS]) item.by ??= OWNER;
 // A book's `date` is when the review was written, if not the day it went on the site (`added`); a full review shares
 // its card stack's slug, author, date, cover and writer unless it sets its own.
 for (const b of BOOKS) {
   b.date ||= b.added;
   if (b.full) for (const k of ["slug", "author", "date", "cover", "by"]) b.full[k] ??= b[k];
 }
-// `by`: who wrote a collection, an idea (standalone, or one in someone else's collection) or a book, set only when it
-// isn't Duy: a name, or { name, url } with a link to their site. A name on its own becomes { name } here.
+// `by`: who wrote a collection, an idea (standalone, or one in someone else's collection) or a book, set in its files
+// only when it isn't Duy: a name, or { name, url } with a link to their site. A name on its own becomes { name } here.
 for (const item of [...SHELF, ...SHELF.flatMap(c => c.ideas || []), ...BOOKS, ...BOOKS.map(b => b.full).filter(Boolean)]) if (typeof item.by === "string") item.by = { name: item.by };
 export const [en, vi] = LANGS;

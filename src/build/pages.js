@@ -157,7 +157,7 @@ export function ideaPage(t, idea, c = null, i = 0) {
   const eyebrow = !c ? "" : total > 1 ? [t.ui.ideaOf(i + 1, total), ...(c.chapters ? [ct.chapters[idea.chapter]] : [])].map(E).join(" · ") : E(ct.title);
   const top = c ? `<p class="eyebrow">${eyebrow}</p>` : `<a class="back" href="${to(t.lang)}">← ${E(t.ui.allTopics)}</a>`;
   const body = `<div class="layout${c ? "" : " solo"}">
-${cardStack({ t, slides, data, top, title: total > 1 ? titleIn(t, it.title, ct.chapters?.[idea.chapter]) : it.title, gist: it.gist, meta: !c ? dateline(t, idea) : (idea.by || c.by) ? byline(t.ui.by, idea.by || c.by) : "", pager: pager && `<nav class="pager">${pager}</nav>` })}
+${cardStack({ t, slides, data, top, title: total > 1 ? titleIn(t, it.title, ct.chapters?.[idea.chapter]) : it.title, gist: it.gist, meta: !c ? dateline(t, idea) : (idea.by || c.by) ? byline(t, idea.by || c.by) : "", pager: pager && `<nav class="pager">${pager}</nav>` })}
 ${toc}
 </div>
 ${c ? deeper(t, c.resources, ct) : idea.resources?.length ? deeper(t, idea.resources, it) : ""}`;
