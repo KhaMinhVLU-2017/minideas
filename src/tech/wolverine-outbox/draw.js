@@ -67,11 +67,11 @@ export default {
   wolvTimer(lb) {
     const t = lb.wolv;
     let s = bust(40, 34) + T(40, 82, t.click, { c: "sm", max: 78 });
-    s += clock(40, 128) + T(40, 166, t.timer, { c: "sm", max: 76 });
-    s += A(68, 62, 194, 90, "thin") + R(92, 28, 96, 22, "fm", "", 6) + T(140, 43, t.first, { c: "on sm", size: 11.5, max: 88 });
-    s += A(60, 130, 194, 120, "thin dash") + R(92, 150, 96, 22, "fc", "", 6) + T(140, 165, t.second, { c: "on sm", size: 11.5, max: 88 });
-    s += R(198, 72, 116, 64, "ft", "", 8) + T(256, 96, "DiceRollAsync", { c: "b", size: 13, max: 106 }) + T(256, 120, "DiceValues.Any()?", { c: "sm", size: 11, max: 106 });
-    return s + T(176, 208, t.timerCap, { c: "sm mut", max: 270 });
+    s += db(40, 110, 60, 50) + clock(40, 140, 12) + T(40, 186, "Postgres", { c: "sm b" });
+    s += A(68, 62, 194, 90, "thin") + R(84, 28, 116, 22, "fm", "", 6) + T(142, 43, t.first, { c: "on sm", size: 11.5, max: 106 });
+    s += T(130, 126, t.timer, { c: "sm halo", max: 116 }) + A(74, 146, 194, 130, "thin dash") + R(84, 150, 116, 22, "fc", "", 6) + T(142, 165, t.second, { c: "on sm", size: 11.5, max: 106 });
+    s += R(198, 72, 116, 64, "ft", "", 8) + T(256, 96, t.handle, { c: "b", size: 13, max: 106 }) + T(256, 120, "DiceValues.Any()?", { c: "sm", size: 11, max: 106 });
+    return s;
   },
   wolvStack(lb) {
     const t = lb.wolv;
