@@ -1,6 +1,6 @@
 export default {
   slug: "wolverine-outbox",
-  date: "2026-12-01",
+  date: "2026-12-03",
   by: { name: "Minh Nguyen", url: "https://www.mnlifeblog.com" },
   related: "software-foundations",
   panels: [["wolvCrash"], ["wolvOutbox"], ["wolvRecover"], ["wolvRetry"], ["wolvTimer"], ["wolvStack"]],
